@@ -69,7 +69,7 @@
     <jetty.version>12.1.15</jetty.version>
     <log4j.version>2.26.1</log4j.version>
     
-    <ph-commons.version>12.7.1</ph-commons.version>
+    <ph-commons.version>12.8.0</ph-commons.version>
     <ph-db.version>8.5.3</ph-db.version>
     <ph-poi.version>7.2.0</ph-poi.version>
   </properties>
@@ -131,7 +131,7 @@
       <dependency>
         <groupId>com.helger.masterdata</groupId>
         <artifactId>ph-masterdata-bom</artifactId>
-        <version>8.2.2</version>
+        <version>8.3.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
