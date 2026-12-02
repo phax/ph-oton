@@ -68,7 +68,15 @@ Note: prior to v10.8.1 there was no dedicated BOM and `ph-oton-parent-pom` had t
 
 Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
+## Documentation
+
+* [Running ph-oton on Spring Boot (embedded Tomcat)](docs/spring-boot.md)
+
 ## News and noteworthy
+
+v10.9.1 - work in progress
+* Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
+  See [#60](https://github.com/phax/ph-oton/issues/60)
 
 v10.9.0 - 2026-11-18
 * `AuditorJDBC`, `AuditManagerJDBC` and `PhotonSecurityManagerFactoryJDBC` (including `install`) now require the database system type as a constructor parameter.
