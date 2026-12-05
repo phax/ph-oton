@@ -38,7 +38,7 @@ public final class ThirdPartyModuleProvider_ph_oton_jetty implements IThirdParty
                                                                 .displayName ("Jetty")
                                                                 .copyrightOwner ("Eclipse")
                                                                 .license (ELicense.APACHE2)
-                                                                .version (new Version (12, 1, 15))
+                                                                .version (new Version (12, 1, 16))
                                                                 .webSiteUrl ("https://eclipse.org/jetty/")
                                                                 .build ();
 
