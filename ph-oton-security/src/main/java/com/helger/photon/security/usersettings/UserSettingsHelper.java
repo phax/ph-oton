@@ -57,6 +57,15 @@ public final class UserSettingsHelper
   public static final int SETTING_KEY_MAX_LENGTH = 255;
 
   /**
+   * The maximum length of a setting value in characters (4 Mi). It is derived from the smallest value
+   * column of the SQL backend - <code>CLOB(16M)</code> on DB2, which is 16,777,216 bytes. A Java
+   * character (UTF-16 code unit) needs at most 3 bytes in UTF-8, so up to 5,592,405 characters
+   * would fit. The value also fits into the DB2 audit column, which receives it as part of the
+   * audit entry.
+   */
+  public static final int SETTING_VALUE_MAX_LENGTH = 4 * 1024 * 1024;
+
+  /**
    * The regular expression a unified setting key must match: dot separated parts consisting of
    * lower case ASCII letters, digits, '_' and '-', starting with a letter.
    */
@@ -132,7 +141,7 @@ public final class UserSettingsHelper
    *
    * @param sRawKey
    *        The setting key. Must be valid according to
-   *        {@link IUserSettingsManager#getUnifiedKey(String)}.
+   *        {@link #getUnifiedKey(String)}.
    * @param sValue
    *        The value to set. If it is <code>null</code> the session specific value is removed.
    * @throws IllegalArgumentException

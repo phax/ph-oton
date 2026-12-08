@@ -83,6 +83,7 @@ v10.10.0 - work in progress
   Changes are audited with the object type `UserSettings.OT` and reported to the new `IUserSettingsModificationCallback`s.
   Setting keys follow the naming of configuration properties: they are trimmed and lower cased, so they are case insensitive, and must match `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` (e.g. `ui.help.extended`).
   Setting an invalid key throws an `IllegalArgumentException`, reading or removing it returns `null` respectively `UNCHANGED`.
+  Setting values may be at most `UserSettingsHelper.SETTING_VALUE_MAX_LENGTH` (4,194,304) characters long, which fits all supported databases; longer values throw an `IllegalArgumentException`.
   Settings survive the (soft) deletion of a user - use `removeAllUserSettings (String)` to remove them explicitly.
   The new class `UserSettingsHelper` resolves the effective value of a setting with the fallback chain session &rarr; logged in user &rarr; global default.
   See [#62](https://github.com/phax/ph-oton/issues/62)

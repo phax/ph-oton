@@ -20,7 +20,7 @@
 
 CREATE TABLE secusersetting (
   userid         VARCHAR(45) NOT NULL,                                   -- IUser.USER_ID_MAX_LENGTH
-  settingkey     VARCHAR(255) NOT NULL,                                  -- IUserSettingsManager.SETTING_KEY_MAX_LENGTH
+  settingkey     VARCHAR(255) NOT NULL,                                  -- UserSettingsHelper.SETTING_KEY_MAX_LENGTH
   settingvalue   LONGTEXT,
   lastmoddt      DATETIME(6),
   lastmoduserid  VARCHAR(45),

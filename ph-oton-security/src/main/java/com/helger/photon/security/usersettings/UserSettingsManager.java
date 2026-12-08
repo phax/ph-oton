@@ -101,6 +101,15 @@ public class UserSettingsManager extends AbstractPhotonMapBasedWALDAO <IUserSett
     if (sValue == null)
       return removeUserSetting (sUserID, sKey);
 
+    ValueEnforcer.isTrue (() -> sValue.length () <= UserSettingsHelper.SETTING_VALUE_MAX_LENGTH,
+                          () -> "The value of user setting '" +
+                                sKey +
+                                "' may not be longer than " +
+                                UserSettingsHelper.SETTING_VALUE_MAX_LENGTH +
+                                " characters but has " +
+                                sValue.length () +
+                                " characters");
+
     if (m_aUserMgr.getUserOfID (sUserID) == null)
     {
       AuditHelper.onAuditModifyFailure (UserSettings.OT, "set", sUserID, sKey, "no-such-user");

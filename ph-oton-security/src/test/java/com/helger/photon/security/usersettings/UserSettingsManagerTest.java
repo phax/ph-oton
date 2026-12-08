@@ -233,10 +233,35 @@ public final class UserSettingsManagerTest
       // Reads and removals don't throw
       assertNull (aMgr.getUserSetting (sUserID, sKey));
       assertTrue (aMgr.removeUserSetting (sUserID, sKey).isUnchanged ());
-      assertNull (UserSettingsHelper.getSessionValue (sKey));
+      if (!sKey.isEmpty ())
+        assertNull (UserSettingsHelper.getSessionValue (sKey));
     }
     assertNull (aMgr.getUserSetting (sUserID, null));
     assertTrue (aMgr.removeUserSetting (sUserID, null).isUnchanged ());
+  }
+
+  @Test
+  public void testValueMaxLength ()
+  {
+    PhotonSecurityManager.getUserMgr ().createDefaultsForTest ();
+    final IUserSettingsManager aMgr = PhotonSecurityManager.getUserSettingsMgr ();
+    final String sUserID = CSecurity.USER_USER_ID;
+
+    final String sMax = "x".repeat (UserSettingsHelper.SETTING_VALUE_MAX_LENGTH);
+    assertTrue (aMgr.setUserSetting (sUserID, "big", sMax).isChanged ());
+    assertEquals (sMax, aMgr.getUserSetting (sUserID, "big"));
+
+    try
+    {
+      aMgr.setUserSetting (sUserID, "big", sMax + "y");
+      fail ("Value is too long");
+    }
+    catch (final IllegalArgumentException ex)
+    {
+      // expected
+    }
+    // Unchanged
+    assertEquals (sMax, aMgr.getUserSetting (sUserID, "big"));
   }
 
   @Test

@@ -98,7 +98,7 @@ Every `VARCHAR` length is taken from the constant that
 | `secuser.pwalgo` | 100 | `PasswordHash.ALGORITHM_NAME_MAX_LENGTH` |
 | `secuser.loginname`, `secuser.email` | 200 | `IUser.LOGIN_NAME_MAX_LENGTH`, `IUser.EMAIL_ADDRESS_MAX_LENGTH` |
 | `secuser.locale` | 20 | `IUser.DESIRED_LOCALE_MAX_LENGTH` |
-| `secusersetting.settingkey` | 255 | `IUserSettingsManager.SETTING_KEY_MAX_LENGTH` |
+| `secusersetting.settingkey` | 255 | `UserSettingsHelper.SETTING_KEY_MAX_LENGTH` |
 | `secrole.name`, `secusergroup.name` | 255 | `IRole.ROLE_NAME_MAX_LENGTH`, `IUserGroup.USER_GROUP_NAME_MAX_LENGTH` |
 | `sys_migration.migration_id` | 256 | `ISystemMigrationManager.MIGRATION_ID_MAX_LENGTH` |
 | `sys_message.messagetype` | 1 | `ESystemMessageType` IDs are a single character |
@@ -167,9 +167,16 @@ written without an explicit `NULL` keyword.
   as an empty string. `secusersetting.userid` references `secuser.id`
   logically, but - as for all other tables - without a foreign key, because
   user settings intentionally survive the soft deletion of a user.
+* **`secusersetting.settingvalue` is limited by the DB2 column.**
+  `UserSettingsManagerJDBC` rejects values longer than
+  `UserSettingsHelper.SETTING_VALUE_MAX_LENGTH` (4,194,304 characters). The
+  limit is derived from the smallest value column, `CLOB(16M)` on DB2 (16,777,216
+  bytes): a Java character needs at most 3 bytes in UTF-8, so the longest
+  allowed value takes at most 12,582,912 bytes. All other dialects use an
+  unbounded text type.
 * **`secusersetting.settingkey` holds unified keys only.**
   `UserSettingsManagerJDBC` trims and lower cases every key and only accepts
-  keys matching `IUserSettingsManager.KEY_REGEX` (lower case ASCII letters,
+  keys matching `UserSettingsHelper.KEY_REGEX` (lower case ASCII letters,
   digits, `_`, `-` and single dots). The case and accent insensitive default
   collations of MySQL and SQL Server, the trailing space handling of SQL Server
   and DB2, and the byte based `VARCHAR` length of DB2 therefore make no

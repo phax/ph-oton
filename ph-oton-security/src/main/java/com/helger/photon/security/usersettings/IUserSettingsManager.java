@@ -116,7 +116,8 @@ public interface IUserSettingsManager
    * @return {@link EChange#CHANGED} if the setting was changed, {@link EChange#UNCHANGED} if the
    *         value was the same, the user does not exist or an error occurred.
    * @throws IllegalArgumentException
-   *         if the key is invalid
+   *         if the key is invalid or if the value is longer than
+   *         {@link UserSettingsHelper#SETTING_VALUE_MAX_LENGTH} characters
    */
   @NonNull
   EChange setUserSetting (@Nullable String sUserID, @NonNull @Nonempty String sKey, @Nullable String sValue);

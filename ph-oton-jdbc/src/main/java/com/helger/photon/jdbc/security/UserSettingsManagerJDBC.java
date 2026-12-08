@@ -61,7 +61,7 @@ import com.helger.photon.security.usersettings.UserSettingsHelper;
  * Note: Oracle stores an empty string as <code>NULL</code>. An existing row with a
  * <code>NULL</code> value is therefore always read back as an empty string, on all databases.<br>
  * Note: setting keys are always stored in their unified form (trimmed, lower case ASCII - see
- * {@link IUserSettingsManager#getUnifiedKey(String)}), so the collation of the database has no
+ * {@link UserSettingsHelper#getUnifiedKey(String)}), so the collation of the database has no
  * influence on the key comparison.
  *
  * @author Philip Helger
@@ -157,6 +157,15 @@ public class UserSettingsManagerJDBC extends AbstractJDBCEnabledSecurityManager 
 
     if (sValue == null)
       return removeUserSetting (sUserID, sKey);
+
+    ValueEnforcer.isTrue (() -> sValue.length () <= UserSettingsHelper.SETTING_VALUE_MAX_LENGTH,
+                          () -> "The value of user setting '" +
+                                sKey +
+                                "' may not be longer than " +
+                                UserSettingsHelper.SETTING_VALUE_MAX_LENGTH +
+                                " characters but has " +
+                                sValue.length () +
+                                " characters");
 
     if (StringHelper.isEmpty (sUserID) || m_aUserMgr.getUserOfID (sUserID) == null)
     {
