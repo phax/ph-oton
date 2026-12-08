@@ -74,7 +74,7 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 ## News and noteworthy
 
-v10.10.0 - work in progress
+v10.10.0 - 2026-12-09
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
   See [#60](https://github.com/phax/ph-oton/issues/60)
 * Added generic per-user settings (preferences) in the new package `com.helger.photon.security.usersettings` (ph-oton-security).
@@ -630,7 +630,7 @@ v9.1.0 - 2023-02-24
 * Updated to Jetty 11.0.13
 * Incorporated UserToken JDBC manager from v8.4.5
 
-v9.0.1 - 2025-05-06 [backport]
+v9.0.1 - 2025-05-06 (backport)
 * Updated to ph-commons 11.2.1
 * Updated to ph-web 10.0.2
 * Updated to Jetty 10.0.25
