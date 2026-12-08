@@ -30,6 +30,7 @@ import com.helger.photon.security.role.Role;
 import com.helger.photon.security.token.user.IUserTokenManager;
 import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.usergroup.IUserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
 
 /**
  * Test class for class {@link Role}.
@@ -54,6 +55,8 @@ public final class PhotonSecurityManagerTest
     assertNotNull (aUserGroupMgr);
     final IUserTokenManager aUserTokenMgr = PhotonSecurityManager.getUserTokenMgr ();
     assertNotNull (aUserTokenMgr);
+    final IUserSettingsManager aUserSettingsMgr = PhotonSecurityManager.getUserSettingsMgr ();
+    assertNotNull (aUserSettingsMgr);
 
     aRoleMgr.createDefaultsForTest ();
     aUserMgr.createDefaultsForTest ();

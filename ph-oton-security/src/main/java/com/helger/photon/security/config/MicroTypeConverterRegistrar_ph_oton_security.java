@@ -35,6 +35,8 @@ import com.helger.photon.security.user.User;
 import com.helger.photon.security.user.UserMicroTypeConverter;
 import com.helger.photon.security.usergroup.UserGroup;
 import com.helger.photon.security.usergroup.UserGroupMicroTypeConverter;
+import com.helger.photon.security.usersettings.UserSettings;
+import com.helger.photon.security.usersettings.UserSettingsMicroTypeConverter;
 import com.helger.tenancy.tenant.ITenantResolver;
 import com.helger.xml.microdom.convert.IMicroTypeConverterRegistrarSPI;
 import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
@@ -56,6 +58,7 @@ public final class MicroTypeConverterRegistrar_ph_oton_security implements IMicr
     aRegistry.registerMicroElementTypeConverter (User.class, new UserMicroTypeConverter ());
     aRegistry.registerMicroElementTypeConverter (UserGroup.class, new UserGroupMicroTypeConverter ());
     aRegistry.registerMicroElementTypeConverter (UserToken.class, new UserTokenMicroTypeConverter ());
+    aRegistry.registerMicroElementTypeConverter (UserSettings.class, new UserSettingsMicroTypeConverter ());
   }
 
   public static void registerSpecialMicroTypeConverter (@NonNull final IMicroTypeConverterRegistry aRegistry,

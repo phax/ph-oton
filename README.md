@@ -74,9 +74,23 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 ## News and noteworthy
 
-v10.9.1 - work in progress
+v10.10.0 - work in progress
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
   See [#60](https://github.com/phax/ph-oton/issues/60)
+* Added generic per-user settings (preferences) in the new package `com.helger.photon.security.usersettings` (ph-oton-security).
+  A single setting (string key/value) can be read, set and removed without touching the other user data, via the new interface `IUserSettingsManager` and the new method `PhotonSecurityManager.getUserSettingsMgr ()`.
+  Implementations are `UserSettingsManager` (XML backend, file `security/usersettings.xml`) and `UserSettingsManagerJDBC` (SQL backend, ph-oton-jdbc).
+  Changes are audited with the object type `UserSettings.OT` and reported to the new `IUserSettingsModificationCallback`s.
+  Setting keys follow the naming of configuration properties: they are trimmed and lower cased, so they are case insensitive, and must match `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` (e.g. `ui.help.extended`).
+  Setting an invalid key throws an `IllegalArgumentException`, reading or removing it returns `null` respectively `UNCHANGED`.
+  Settings survive the (soft) deletion of a user - use `removeAllUserSettings (String)` to remove them explicitly.
+  The new class `UserSettingsHelper` resolves the effective value of a setting with the fallback chain session &rarr; logged in user &rarr; global default.
+  See [#62](https://github.com/phax/ph-oton/issues/62)
+* **Breaking API change**: added the new method `createUserSettingsMgr (IUserManager)` to `PhotonSecurityManager.IFactory`.
+  All custom factory implementations need to implement it.
+* **Breaking SQL schema change**: `UserSettingsManagerJDBC` needs the new table `secusersetting`.
+  Added the new Flyway script `V4__user_settings.sql` in `docs/flyway/<dialect>/` for that.
+  See `docs/README.md` for details.
 
 v10.9.0 - 2026-11-18
 * `AuditorJDBC`, `AuditManagerJDBC` and `PhotonSecurityManagerFactoryJDBC` (including `install`) now require the database system type as a constructor parameter.

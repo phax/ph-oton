@@ -50,6 +50,8 @@ import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.user.UserManager;
 import com.helger.photon.security.usergroup.IUserGroupManager;
 import com.helger.photon.security.usergroup.UserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
+import com.helger.photon.security.usersettings.UserSettingsManager;
 import com.helger.scope.IScope;
 import com.helger.scope.singleton.AbstractGlobalSingleton;
 
@@ -63,6 +65,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  * <li>{@link RoleManager}</li>
  * <li>{@link UserGroupManager}</li>
  * <li>{@link UserTokenManager}</li>
+ * <li>{@link UserSettingsManager}</li>
  * </ul>
  *
  * @author Philip Helger
@@ -142,6 +145,17 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
      */
     @NonNull
     IUserTokenManager createUserTokenMgr (@NonNull final IUserManager aUserMgr) throws Exception;
+
+    /**
+     * @param aUserMgr
+     *        The user manager. Never <code>null</code>.
+     * @return A new instance of {@link IUserSettingsManager}
+     * @throws Exception
+     *         In case of error
+     * @since 10.10.0
+     */
+    @NonNull
+    IUserSettingsManager createUserSettingsMgr (@NonNull IUserManager aUserMgr) throws Exception;
   }
 
   /**
@@ -159,6 +173,8 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
     public static final String FILENAME_ROLES_XML = "roles.xml";
     public static final String FILENAME_USERGROUPS_XML = "usergroups.xml";
     public static final String FILENAME_USERTOKENS_XML = "usertokens.xml";
+    /** @since 10.10.0 */
+    public static final String FILENAME_USERSETTINGS_XML = "usersettings.xml";
 
     @NonNull
     public IAuditManager createAuditMgr () throws DAOException
@@ -191,6 +207,12 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
     public IUserTokenManager createUserTokenMgr (@NonNull final IUserManager aUserMgr) throws DAOException
     {
       return new UserTokenManager (DIRECTORY_SECURITY + FILENAME_USERTOKENS_XML);
+    }
+
+    @NonNull
+    public IUserSettingsManager createUserSettingsMgr (@NonNull final IUserManager aUserMgr) throws DAOException
+    {
+      return new UserSettingsManager (DIRECTORY_SECURITY + FILENAME_USERSETTINGS_XML, aUserMgr);
     }
   }
 
@@ -247,6 +269,7 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   private IRoleManager m_aRoleMgr;
   private IUserGroupManager m_aUserGroupMgr;
   private IUserTokenManager m_aUserTokenMgr;
+  private IUserSettingsManager m_aUserSettingsMgr;
 
   @Deprecated (forRemoval = false)
   @UsedViaReflection
@@ -294,6 +317,7 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
       m_aRoleMgr = s_aFactory.createRoleMgr ();
       m_aUserGroupMgr = s_aFactory.createUserGroupMgr (m_aUserMgr, m_aRoleMgr);
       m_aUserTokenMgr = s_aFactory.createUserTokenMgr (m_aUserMgr);
+      m_aUserSettingsMgr = s_aFactory.createUserSettingsMgr (m_aUserMgr);
       INITED.set (true);
 
       // Init callbacks after all managers
@@ -389,5 +413,16 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   public static IUserTokenManager getUserTokenMgr ()
   {
     return getInstance ().m_aUserTokenMgr;
+  }
+
+  /**
+   * @return The user settings manager created by the installed {@link IFactory}. Never
+   *         <code>null</code>.
+   * @since 10.10.0
+   */
+  @NonNull
+  public static IUserSettingsManager getUserSettingsMgr ()
+  {
+    return getInstance ().m_aUserSettingsMgr;
   }
 }

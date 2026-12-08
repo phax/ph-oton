@@ -30,6 +30,7 @@ import com.helger.photon.jdbc.audit.AuditManagerJDBC;
 import com.helger.photon.jdbc.security.RoleManagerJDBC;
 import com.helger.photon.jdbc.security.UserGroupManagerJDBC;
 import com.helger.photon.jdbc.security.UserManagerJDBC;
+import com.helger.photon.jdbc.security.UserSettingsManagerJDBC;
 import com.helger.photon.jdbc.security.UserTokenManagerJDBC;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
 import com.helger.photon.security.mgr.PhotonSecurityManager.IFactory;
@@ -37,6 +38,7 @@ import com.helger.photon.security.role.IRoleManager;
 import com.helger.photon.security.token.user.IUserTokenManager;
 import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.usergroup.IUserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
 
 /**
  * An implementation of {@link IFactory} for JDBC based managers.
@@ -90,6 +92,12 @@ public class PhotonSecurityManagerFactoryJDBC implements PhotonSecurityManager.I
   public IUserTokenManager createUserTokenMgr (@NonNull final IUserManager aUserMgr) throws DAOException
   {
     return new UserTokenManagerJDBC (m_aDBExecSupplier, m_aTableNameCustomizer, aUserMgr);
+  }
+
+  @NonNull
+  public IUserSettingsManager createUserSettingsMgr (@NonNull final IUserManager aUserMgr)
+  {
+    return new UserSettingsManagerJDBC (m_aDBExecSupplier, m_aTableNameCustomizer, aUserMgr);
   }
 
   /**
