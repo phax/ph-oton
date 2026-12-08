@@ -59,6 +59,7 @@ Bootstrap 4 UI binding lives in a separate repository: https://github.com/phax/p
 - **JDBC schema**: `ph-oton-jdbc` never creates tables. The DDL for all its tables lives as Flyway migrations in `docs/flyway/<dialect>/` (mysql, postgresql, db2, sqlserver, oracle) and is described in `docs/README.md`. A new or changed JDBC table needs a new `V<n>__*.sql` for all five dialects plus an update of `docs/README.md`.
 - **Security manager factory**: adding a manager to `PhotonSecurityManager.IFactory` breaks downstream factories (e.g. phoss-SMP's `PhotonSecurityManagerFactoryMongoDB` and `SMPReadOnlyPhotonSecurityManagerFactory`), so it requires a new minor version.
 - **Menu tree**: Navigation is built via `MenuTree` with `MenuItemPage` entries. Pages extend `AbstractWebPage`.
+- **Page help** (10.10.0+): `AbstractWebPage.getContent` calls `addPageHelp` before `beforeFillContent`. It uses the global `WebPageHelpSettings` (package `com.helger.photon.uicore.page.help`): no help unless an `IWebPageHelpProvider` is set (e.g. `MarkdownClassPathWebPageHelpProvider`), rendered by the `IWebPageHelpRenderer` (ph-oton-bootstrap5 has `BootstrapWebPageHelpRenderer`).
 - **Execution contexts**: Request processing flows through `ISimpleWebExecutionContext` → `ILayoutExecutionContext` carrying locale, menu state, and logged-in user.
 - **HC (HTML Component) model**: HTML is built programmatically using `HC*` classes (e.g., `HCDiv`, `HCTable`, `HCA`) rather than templates.
 

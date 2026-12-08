@@ -43,6 +43,7 @@ public enum EWebPageText implements IHasDisplayTextWithArgs
   LOCKING_FAILED ("Auf das Objekt{0} kann nicht exklusiv zugegriffen werden, da es derzeit von {1} gesperrt ist.",
                   "Failed to exclusively access object{0} because it is currently locked by {1}!"),
   LOCKING_OTHER_USER ("einem anderen Benutzer", "another user"),
+  PAGE_HELP_HEADER ("Hilfe zu dieser Seite", "Help on this page"),
   PAGE_NAME_CHANGE_PASSWORD ("Passwort ändern", "Change Password"),
   PAGE_NAME_SECURITY ("Sicherheit", "Security"),
   PAGE_NAME_SECURITY_ROLES ("Rollenverwaltung", "Role Management"),

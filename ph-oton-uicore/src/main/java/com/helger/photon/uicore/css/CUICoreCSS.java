@@ -52,6 +52,13 @@ public final class CUICoreCSS
   /** Data group header in a web page */
   public static final ICSSClassProvider CSS_CLASS_DATAGROUP_HEADER = DefaultCSSClassProvider.create ("datagroup-header");
 
+  /**
+   * The help of a web page, as created by the default help renderer.
+   *
+   * @since 10.10.0
+   */
+  public static final ICSSClassProvider CSS_CLASS_PAGE_HELP = DefaultCSSClassProvider.create ("page-help");
+
   private CUICoreCSS ()
   {}
 }

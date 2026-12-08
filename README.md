@@ -92,6 +92,11 @@ v10.10.0 - work in progress
 * **Breaking SQL schema change**: `UserSettingsManagerJDBC` needs the new table `secusersetting`.
   Added the new Flyway script `V4__user_settings.sql` in `docs/flyway/<dialect>/` for that.
   See `docs/README.md` for details.
+* Added generic help texts for web pages in the new package `com.helger.photon.uicore.page.help` (ph-oton-uicore).
+  `AbstractWebPage` now adds the help of a page above its content, via the new overridable method `addPageHelp`.
+  The help is only shown if an `IWebPageHelpProvider` is set in `WebPageHelpSettings`, and is rendered by the `IWebPageHelpRenderer` set there (default: `DefaultWebPageHelpRenderer`).
+  The new `MarkdownClassPathWebPageHelpProvider` reads the help of a page from the Markdown file `{basePath}{language}/{pageID}.md` in the class path, with a fallback language and replaceable `${Name}` placeholders.
+  This also covers the pages provided by ph-oton, e.g. the security pages.
 
 v10.9.0 - 2026-11-18
 * `AuditorJDBC`, `AuditManagerJDBC` and `PhotonSecurityManagerFactoryJDBC` (including `install`) now require the database system type as a constructor parameter.

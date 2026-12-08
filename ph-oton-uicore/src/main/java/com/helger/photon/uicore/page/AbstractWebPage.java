@@ -27,6 +27,7 @@ import com.helger.base.state.IValidityIndicator;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.html.css.ICSSClassProvider;
+import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.traits.IHCTrait;
 import com.helger.photon.ajax.GlobalAjaxInvoker;
 import com.helger.photon.ajax.decl.AjaxFunctionDeclaration;
@@ -34,6 +35,7 @@ import com.helger.photon.ajax.executor.IAjaxExecutor;
 import com.helger.photon.core.page.AbstractPage;
 import com.helger.photon.uicore.CUICoreTelemetry;
 import com.helger.photon.uicore.css.CUICoreCSS;
+import com.helger.photon.uicore.page.help.WebPageHelpSettings;
 import com.helger.telemetry.ETelemetrySpanKind;
 import com.helger.telemetry.ITelemetrySpan;
 import com.helger.telemetry.Telemetry;
@@ -108,6 +110,26 @@ public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext
   }
 
   /**
+   * Add the help of this page to the node list. This is called after
+   * {@link #isValidToDisplayPage(IWebPageExecutionContext)} returned <code>true</code> and before
+   * {@link #beforeFillContent(IWebPageExecutionContext)}. By default the help is created via
+   * {@link WebPageHelpSettings#createPageHelpNode(IWebPageExecutionContext, String)}, so nothing is
+   * added unless a help provider is set. Override this method to change or suppress the help of a
+   * page.
+   *
+   * @param aWPEC
+   *        The web page execution context. Never <code>null</code>.
+   * @since 10.10.0
+   */
+  @OverrideOnDemand
+  protected void addPageHelp (@NonNull final WPECTYPE aWPEC)
+  {
+    final IHCNode aHelpNode = WebPageHelpSettings.createPageHelpNode (aWPEC, getID ());
+    if (aHelpNode != null)
+      aWPEC.getNodeList ().addChild (aHelpNode);
+  }
+
+  /**
    * This method is called before the main {@link #fillContent(IWebPageExecutionContext)} method is
    * called.
    *
@@ -151,8 +173,7 @@ public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext
   {}
 
   /**
-   * Default implementation calling the abstract fillContent method and creating the help node if
-   * desired.
+   * Default implementation adding the help of the page and calling the abstract fillContent method.
    */
   public final void getContent (@NonNull final WPECTYPE aWPEC)
   {
@@ -170,6 +191,9 @@ public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext
         {
           bDisplayed = true;
           WebPageTelemetry.onContentDisplayed (aSpan, true);
+
+          // Add the help of the page (if any)
+          addPageHelp (aWPEC);
 
           // "before"-callback
           beforeFillContent (aWPEC);
