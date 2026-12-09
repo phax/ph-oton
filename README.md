@@ -76,6 +76,9 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 v10.10.1 - work in progress
 * Documented that the characters a user setting value may contain depend on the storage, in `IUserSettingsManager` and in the [database documentation](docs/README.md).
+* Added the composite help provider `WebPageHelpProviderList`, that asks several `IWebPageHelpProvider`s in order and uses the first help found, so that libraries can ship help texts for their own pages.
+  See [#63](https://github.com/phax/ph-oton/issues/63)
+* Added `IWebPage.getHelpID ()` (default: the page ID), which `AbstractWebPage` now uses to look up the page help.
 
 v10.10.0 - 2026-12-09
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.

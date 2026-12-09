@@ -113,9 +113,9 @@ public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext
    * Add the help of this page to the node list. This is called after
    * {@link #isValidToDisplayPage(IWebPageExecutionContext)} returned <code>true</code> and before
    * {@link #beforeFillContent(IWebPageExecutionContext)}. By default the help is created via
-   * {@link WebPageHelpSettings#createPageHelpNode(IWebPageExecutionContext, String)}, so nothing is
-   * added unless a help provider is set. Override this method to change or suppress the help of a
-   * page.
+   * {@link WebPageHelpSettings#createPageHelpNode(IWebPageExecutionContext, String)} with the
+   * result of {@link #getHelpID()}, so nothing is added unless a help provider is set. Override this
+   * method to change or suppress the help of a page.
    *
    * @param aWPEC
    *        The web page execution context. Never <code>null</code>.
@@ -124,7 +124,7 @@ public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext
   @OverrideOnDemand
   protected void addPageHelp (@NonNull final WPECTYPE aWPEC)
   {
-    final IHCNode aHelpNode = WebPageHelpSettings.createPageHelpNode (aWPEC, getID ());
+    final IHCNode aHelpNode = WebPageHelpSettings.createPageHelpNode (aWPEC, getHelpID ());
     if (aHelpNode != null)
       aWPEC.getNodeList ().addChild (aHelpNode);
   }

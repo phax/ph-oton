@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.Nonempty;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.sections.HCH1;
@@ -40,6 +41,21 @@ public interface IWebPage <WPECTYPE extends IWebPageExecutionContext> extends IP
    */
   @NonNull
   IWebPageCSRFHandler getCSRFHandler ();
+
+  /**
+   * Get the ID under which the help of this page is looked up. By default it is equal to the page
+   * ID. Library pages may return a fixed help ID, so that their help is also found if an
+   * application creates them with a custom page ID.
+   *
+   * @return The help ID of the page. May neither be <code>null</code> nor empty.
+   * @since 10.10.1
+   */
+  @NonNull
+  @Nonempty
+  default String getHelpID ()
+  {
+    return getID ();
+  }
 
   /**
    * Get the headline of the page. By default it is equal to the page name.
