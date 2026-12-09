@@ -33,6 +33,14 @@ import com.helger.collection.commons.ICommonsOrderedMap;
  * individually, without touching the other user data or other settings.<br>
  * Settings are not removed when a user is deleted, because deleting a user is a soft deletion that
  * can be undone. Use {@link #removeAllUserSettings(String)} to remove them explicitly.
+ * <p>
+ * The characters a setting value may contain depend on the storage. The XML backend and the SQL
+ * scripts of ph-oton (MySQL <code>utf8mb4</code>, SQL Server <code>NVARCHAR</code>) store all
+ * Unicode characters. Applications that create the table with their own scripts may restrict the
+ * range, e.g. to characters of up to 3 bytes in UTF-8 (MySQL <code>utf8</code>) or to the code
+ * page of the database collation (SQL Server <code>VARCHAR</code>). The value range is not checked
+ * by the implementations - values outside of it are rejected or altered by the database.
+ * </p>
  *
  * @author Philip Helger
  * @since 10.10.0
@@ -112,7 +120,8 @@ public interface IUserSettingsManager
    *        The setting key. Must be valid according to
    *        {@link UserSettingsHelper#getUnifiedKey(String)}.
    * @param sValue
-   *        The new value. If it is <code>null</code> the setting is removed.
+   *        The new value. If it is <code>null</code> the setting is removed. The characters it
+   *        may contain depend on the storage - see the class description.
    * @return {@link EChange#CHANGED} if the setting was changed, {@link EChange#UNCHANGED} if the
    *         value was the same, the user does not exist or an error occurred.
    * @throws IllegalArgumentException

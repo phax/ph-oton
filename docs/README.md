@@ -174,6 +174,15 @@ written without an explicit `NULL` keyword.
   bytes): a Java character needs at most 3 bytes in UTF-8, so the longest
   allowed value takes at most 12,582,912 bytes. All other dialects use an
   unbounded text type.
+* **The value range of `secusersetting.settingvalue` depends on the schema.**
+  The scripts here store all Unicode characters (`utf8mb4` on MySQL,
+  `NVARCHAR(MAX)` on SQL Server, the database encoding elsewhere). An
+  application that creates the table with its own scripts may restrict the range
+  - phoss-SMP deliberately uses MySQL `utf8` (characters of up to 3 bytes in
+  UTF-8) and SQL Server `varchar` (the code page of the database collation).
+  `UserSettingsManagerJDBC` does not check the characters, so a value outside of
+  the range is rejected or altered by the database. Document the range of your
+  schema for the users of your application.
 * **`secusersetting.settingkey` holds unified keys only.**
   `UserSettingsManagerJDBC` trims and lower cases every key and only accepts
   keys matching `UserSettingsHelper.KEY_REGEX` (lower case ASCII letters,

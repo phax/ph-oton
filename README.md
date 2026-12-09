@@ -74,6 +74,9 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 ## News and noteworthy
 
+v10.10.1 - work in progress
+* Documented that the characters a user setting value may contain depend on the storage, in `IUserSettingsManager` and in the [database documentation](docs/README.md).
+
 v10.10.0 - 2026-12-09
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
   See [#60](https://github.com/phax/ph-oton/issues/60)
