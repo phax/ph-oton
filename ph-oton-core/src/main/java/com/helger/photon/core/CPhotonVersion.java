@@ -16,13 +16,8 @@
  */
 package com.helger.photon.core;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
-import com.helger.io.resource.ClassPathResource;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * Contains the version number details
@@ -37,32 +32,11 @@ public final class CPhotonVersion
   /** Build timestamp - from properties file */
   public static final String BUILD_TIMESTAMP;
 
-  private static final Logger LOGGER = LoggerFactory.getLogger (CPhotonVersion.class);
-
   static
   {
-    String sProjectVersion = null;
-    String sProjectTimestamp = null;
-    final String sFilename = "ph-oton-version.properties";
-    final NonBlockingProperties p = PropertiesHelper.loadProperties (ClassPathResource.getInputStream (sFilename,
-                                                                                                       CPhotonVersion.class.getClassLoader ()));
-    if (p != null)
-    {
-      sProjectVersion = p.get ("version");
-      sProjectTimestamp = p.get ("timestamp");
-    }
-    if (sProjectVersion == null)
-    {
-      sProjectVersion = "undefined";
-      LOGGER.warn ("Failed to load ph-oton version number from '" + sFilename + "'");
-    }
-    BUILD_VERSION = sProjectVersion;
-    if (sProjectTimestamp == null)
-    {
-      sProjectTimestamp = "undefined";
-      LOGGER.warn ("Failed to load ph-oton timestamp from '" + sFilename + "'");
-    }
-    BUILD_TIMESTAMP = sProjectTimestamp;
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (CPhotonVersion.class, "ph-oton-version.properties");
+    BUILD_VERSION = aInfo.getVersion ();
+    BUILD_TIMESTAMP = aInfo.getTimestamp ();
   }
 
   private CPhotonVersion ()
