@@ -33,6 +33,10 @@ import com.helger.datetime.helper.PDTFactory;
 @Immutable
 public final class AuditDefaultSettings
 {
+  /*
+   * This is not the same as <code>UUID.randomUUID ()::getMostSignificantBits ()</code> which would
+   * only create a UUID once!
+   */
   private static final ILongSupplier AUDIT_EVENT_ID_PROVIDER = () -> UUID.randomUUID ().getMostSignificantBits ();
   private static final Supplier <LocalDateTime> AUDIT_EVENT_DT_PROVIDER = PDTFactory::getCurrentLocalDateTime;
 
