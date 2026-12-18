@@ -99,6 +99,7 @@ v10.11.0 - 2026-12-18
 * Added `getFromIDOrNull` to `EAutoNumericLeadingZero` and `EAutoNumericRoundingMode`
 * `PathDescriptorHelper.getCleanPathParts` now returns an `ICommonsList` instead of a `List`
 * Added the missing `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` annotations to all public classes and missing nullability annotations
+
 v10.10.0 - 2026-12-09
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
   See [#60](https://github.com/phax/ph-oton/issues/60)
