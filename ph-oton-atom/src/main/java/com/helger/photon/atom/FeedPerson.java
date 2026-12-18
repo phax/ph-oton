@@ -18,10 +18,12 @@ package com.helger.photon.atom;
 
 import javax.xml.XMLConstants;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.email.EmailAddressHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.xml.microdom.IMicroElement;
@@ -32,6 +34,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FeedPerson extends AbstractFeedElement
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (FeedPerson.class);
@@ -99,7 +102,8 @@ public class FeedPerson extends AbstractFeedElement
     return m_sEmail;
   }
 
-  public IMicroElement getAsElement (final String sElementName)
+  @NonNull
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     if (StringHelper.isNotEmpty (m_sName))

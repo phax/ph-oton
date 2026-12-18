@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
@@ -25,6 +26,7 @@ import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSAssocArray;
 import com.helger.html.jscode.JSExpr;
 
+@NotThreadSafe
 public class DTPButtonsButtonKey
 {
   /** The character to listen for. The character is case insensitive. */

@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.EContinue;
 import com.helger.http.CHttp;
@@ -50,6 +51,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 3.7.0
  */
+@NotThreadSafe
 public abstract class AbstractResourceDeliveryHttpHandler extends AbstractObjectDeliveryHttpHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AbstractResourceDeliveryHttpHandler.class);

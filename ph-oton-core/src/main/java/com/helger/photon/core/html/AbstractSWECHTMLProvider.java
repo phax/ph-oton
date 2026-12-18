@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.html.hc.html.metadata.HCHead;
 import com.helger.html.hc.html.root.HCHtml;
@@ -39,6 +40,7 @@ import com.helger.xservlet.forcedredirect.ForcedRedirectException;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractSWECHTMLProvider extends AbstractHTMLProvider
 {
   public AbstractSWECHTMLProvider ()

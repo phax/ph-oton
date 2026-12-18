@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.name.IHasName;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSLet;
@@ -30,7 +31,7 @@ import com.helger.html.jscode.JSPackage;
  *
  * @author Philip Helger
  */
-public interface IDataTablesPlugin
+public interface IDataTablesPlugin extends IHasName
 {
   /**
    * @return The name used as the key for the JS options.

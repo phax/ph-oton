@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.xml.microdom.IMicroElement;
 
 /**
@@ -48,6 +49,7 @@ public interface IFeedElement
    * @param aContentLocale
    *        The language to set. May be <code>null</code>.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setLanguage (@Nullable Locale aContentLocale);
 
   /**
@@ -56,6 +58,7 @@ public interface IFeedElement
    * @param sContentLanguage
    *        The language to set. May be <code>null</code>.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setLanguage (@Nullable String sContentLanguage);
 
   /**
@@ -68,7 +71,7 @@ public interface IFeedElement
    * @return The created {@link IMicroElement} and never <code>null</code>.
    */
   @NonNull
-  IMicroElement getAsElement (String sElementName);
+  IMicroElement getAsElement (@NonNull String sElementName);
 
   /**
    * Check if this element matches the specification. This check method should only be called once

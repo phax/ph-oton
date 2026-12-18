@@ -18,6 +18,7 @@ package com.helger.html.jscode.html;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.config.IHCOnDocumentReadyProvider;
 import com.helger.html.js.IHasJSCode;
 import com.helger.html.jscode.JSAnonymousFunction;
@@ -27,10 +28,11 @@ import com.helger.html.jscode.JSAnonymousFunction;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSDOMContentLoadedOnDocumentReadyProvider implements IHCOnDocumentReadyProvider
 {
   @NonNull
-  public IHasJSCode createOnDocumentReady (final IHasJSCode aJSCodeProvider)
+  public IHasJSCode createOnDocumentReady (@NonNull final IHasJSCode aJSCodeProvider)
   {
     final JSAnonymousFunction aAnonFunction = new JSAnonymousFunction ();
     aAnonFunction.body ().add (aJSCodeProvider);

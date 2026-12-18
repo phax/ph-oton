@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
@@ -29,6 +30,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AjaxExecutorKeepAlive implements IAjaxExecutor
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AjaxExecutorKeepAlive.class);

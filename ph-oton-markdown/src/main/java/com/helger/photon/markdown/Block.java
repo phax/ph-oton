@@ -19,6 +19,7 @@ package com.helger.photon.markdown;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.style.CodingStyleguideUnaware;
+import com.helger.base.state.EChange;
 
 /**
  * This class represents a block of lines.
@@ -164,19 +165,20 @@ final class Block
   /**
    * Removes leading empty lines.
    *
-   * @return <code>true</code> if an empty line was removed.
+   * @return {@link EChange#CHANGED} if at least one empty line was removed.
    */
-  public boolean removeLeadingEmptyLines ()
+  @NonNull
+  public EChange removeLeadingEmptyLines ()
   {
-    boolean bWasEmpty = false;
+    EChange eChange = EChange.UNCHANGED;
     Line aLine = m_aLines;
     while (aLine != null && aLine.m_bIsEmpty)
     {
       removeLine (aLine);
       aLine = m_aLines;
-      bWasEmpty = true;
+      eChange = EChange.CHANGED;
     }
-    return bWasEmpty;
+    return eChange;
   }
 
   /**
@@ -199,7 +201,8 @@ final class Block
    *        The line to split from.
    * @return The newly created Block.
    */
-  public Block split (final Line aLine)
+  @NonNull
+  public Block split (@NonNull final Line aLine)
   {
     final Block aBlock = new Block ();
 
@@ -229,7 +232,7 @@ final class Block
    * @param aLine
    *        Line to remove.
    */
-  public void removeLine (final Line aLine)
+  public void removeLine (@NonNull final Line aLine)
   {
     if (aLine.m_aPrevious == null)
       m_aLines = aLine.m_aNext;

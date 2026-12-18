@@ -346,6 +346,7 @@ public class TypeaheadDataset
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <? extends TypeaheadDatum> getLocal ()
   {
     return m_aLocal == null ? null : m_aLocal.getClone ();

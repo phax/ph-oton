@@ -18,6 +18,7 @@ package com.helger.html.hc.ext;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElement;
 
@@ -27,6 +28,7 @@ import com.helger.html.hc.html.AbstractHCElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCGenericElement extends AbstractHCElement <HCGenericElement>
 {
   public HCGenericElement (@NonNull final EHTMLElement eElement)

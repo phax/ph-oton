@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.datatables.ajax;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.string.StringHelper;
@@ -29,12 +30,14 @@ import com.helger.cache.regex.RegExHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class DTSSRequestDataSearch
 {
   private final String [] m_aSearchTexts;
   private final boolean m_bRegEx;
 
   @Nullable
+  @ReturnsMutableCopy
   public static String [] getSearchTexts (@Nullable final String sSearchText)
   {
     if (StringHelper.isBlank (sSearchText))

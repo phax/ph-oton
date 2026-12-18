@@ -16,6 +16,7 @@
  */
 package com.helger.photon.core.go;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.core.appid.RequestSettings;
 import com.helger.photon.core.appid.XServletFilterAppIDFromSessionID;
@@ -26,6 +27,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class GoServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = "go";

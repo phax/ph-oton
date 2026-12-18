@@ -18,6 +18,7 @@ package com.helger.html.hc.ext;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.FakeJS;
 import com.helger.html.hc.html.forms.AbstractHCButton;
 import com.helger.html.js.IHasJSCodeWithSettings;
@@ -28,6 +29,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCLinkButton extends AbstractHCButton <HCLinkButton>
 {
   public HCLinkButton (final String sLabel, @NonNull final ISimpleURL aURL)

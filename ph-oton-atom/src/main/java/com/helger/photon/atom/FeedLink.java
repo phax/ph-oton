@@ -23,6 +23,7 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.string.StringHelper;
 import com.helger.url.ISimpleURL;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FeedLink extends AbstractFeedElement
 {
   public static final String REL_SELF = "self";

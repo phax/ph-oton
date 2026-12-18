@@ -19,6 +19,7 @@ package com.helger.photon.exchange.bulkexport;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -32,6 +33,7 @@ public interface IExportRecord
    * @return A list of all fields in the correct order.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsList <? extends IExportRecordField> getAllFields ();
 
   /**

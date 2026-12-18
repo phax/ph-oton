@@ -19,6 +19,7 @@ package com.helger.photon.io.dao;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.id.IHasID;
 import com.helger.dao.DAOException;
 import com.helger.dao.wal.AbstractMapBasedWALDAO;
@@ -34,6 +35,7 @@ import com.helger.photon.io.WebFileIO;
  * @param <IMPLTYPE>
  *        Implementation type to be handled
  */
+@ThreadSafe
 public abstract class AbstractPhotonMapBasedWALDAO <INTERFACETYPE extends IHasID <String>, IMPLTYPE extends INTERFACETYPE>
                                                    extends
                                                    AbstractMapBasedWALDAO <INTERFACETYPE, IMPLTYPE>

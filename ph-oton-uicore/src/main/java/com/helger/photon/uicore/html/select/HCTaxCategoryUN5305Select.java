@@ -20,9 +20,11 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.masterdata.tax.ETaxCategoryUN5305;
 
+@NotThreadSafe
 public class HCTaxCategoryUN5305Select extends AbstractHCExtSelect <HCTaxCategoryUN5305Select>
 {
   public HCTaxCategoryUN5305Select (@NonNull final IHCRequestField aRF, @NonNull final Locale aDisplayLocale)

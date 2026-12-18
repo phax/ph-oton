@@ -31,6 +31,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -39,6 +40,7 @@ import com.helger.base.state.ESuccess;
 import com.helger.photon.connect.generic.IConnectorFileBased;
 import com.helger.security.authentication.credentials.IAuthCredentials;
 
+@NotThreadSafe
 public class FtpConnector implements IConnectorFileBased <FTPClient, FTPFile>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (FtpConnector.class);
@@ -169,7 +171,7 @@ public class FtpConnector implements IConnectorFileBased <FTPClient, FTPFile>
   }
 
   @NonNull
-  public ESuccess changeWorkingDirectory (final String sDirectory)
+  public ESuccess changeWorkingDirectory (@NonNull final String sDirectory)
   {
     if (m_aChannel != null)
       try

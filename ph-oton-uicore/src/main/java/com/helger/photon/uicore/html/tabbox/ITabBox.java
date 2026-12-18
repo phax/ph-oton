@@ -86,7 +86,7 @@ public interface ITabBox <IMPLTYPE extends ITabBox <IMPLTYPE>> extends IHCNodeLi
               boolean bDisabled);
 
   @NonNull
-  IMPLTYPE addTab (Tab aTab, boolean bActive);
+  IMPLTYPE addTab (@NonNull Tab aTab, boolean bActive);
 
   @NonNull
   @ReturnsMutableCopy

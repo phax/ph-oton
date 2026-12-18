@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -28,6 +29,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractJSClass extends AbstractJSType
 {
   protected AbstractJSClass ()

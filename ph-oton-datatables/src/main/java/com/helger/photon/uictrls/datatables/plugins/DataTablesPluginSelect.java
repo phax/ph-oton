@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSAssocArray;
@@ -32,6 +33,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesJSPathProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataTablesPluginSelect extends AbstractDataTablesPlugin
 {
   public static final String PLUGIN_NAME = "select";

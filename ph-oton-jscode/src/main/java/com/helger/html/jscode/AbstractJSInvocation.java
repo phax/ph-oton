@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -38,6 +39,7 @@ import com.helger.html.js.JSMarshaller;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractJSInvocation <IMPLTYPE extends AbstractJSInvocation <IMPLTYPE>> extends
                                            AbstractJSExpression implements
                                            IJSInvocation <IMPLTYPE>
@@ -177,13 +179,6 @@ public abstract class AbstractJSInvocation <IMPLTYPE extends AbstractJSInvocatio
     m_aCtorType = ValueEnforcer.notNull (aType, "Type");
   }
 
-  @SuppressWarnings ("unchecked")
-  @NonNull
-  private IMPLTYPE _thisAsT ()
-  {
-    return (IMPLTYPE) this;
-  }
-
   /**
    * Add an expression to this invocation's argument list
    *
@@ -196,7 +191,7 @@ public abstract class AbstractJSInvocation <IMPLTYPE extends AbstractJSInvocatio
   {
     ValueEnforcer.notNull (aExpr, "Argument");
     m_aArgs.add (aExpr);
-    return _thisAsT ();
+    return thisAsT ();
   }
 
   /**
@@ -213,7 +208,7 @@ public abstract class AbstractJSInvocation <IMPLTYPE extends AbstractJSInvocatio
   {
     ValueEnforcer.notNull (aArgument, "Argument");
     m_aArgs.add (nIndex, aArgument);
-    return _thisAsT ();
+    return thisAsT ();
   }
 
   /**
@@ -260,7 +255,7 @@ public abstract class AbstractJSInvocation <IMPLTYPE extends AbstractJSInvocatio
   public IMPLTYPE removeAllArgs ()
   {
     m_aArgs.clear ();
-    return _thisAsT ();
+    return thisAsT ();
   }
 
   public void generate (@NonNull final JSFormatter f)

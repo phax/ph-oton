@@ -21,11 +21,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.api.IAPIInvoker;
 import com.helger.photon.api.IAPILongRunningExecutionCallback;
 import com.helger.photon.api.InvokableAPIDescriptor;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@Immutable
 public class LoggingAPILongRunningExecutionCallback implements IAPILongRunningExecutionCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingAPILongRunningExecutionCallback.class);

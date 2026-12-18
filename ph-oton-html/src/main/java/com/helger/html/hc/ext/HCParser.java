@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLVersion;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.impl.HCDOMWrapper;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.IMicroContainer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCParser extends XHTMLParser
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HCParser.class);

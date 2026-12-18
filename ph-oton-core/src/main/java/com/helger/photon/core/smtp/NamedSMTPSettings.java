@@ -21,6 +21,7 @@ import java.io.Serializable;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.id.factory.GlobalIDFactory;
@@ -30,6 +31,7 @@ import com.helger.base.type.ITypedObject;
 import com.helger.base.type.ObjectType;
 import com.helger.smtp.settings.ISMTPSettings;
 
+@NotThreadSafe
 public class NamedSMTPSettings implements ITypedObject <String>, Serializable
 {
   public static final ObjectType OT = new ObjectType ("named-smtp-settings");

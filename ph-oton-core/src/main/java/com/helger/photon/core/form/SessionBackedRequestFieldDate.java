@@ -28,6 +28,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -42,6 +43,7 @@ import com.helger.web.scope.util.SessionBackedRequestFieldData;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SessionBackedRequestFieldDate extends SessionBackedRequestFieldData implements IHCRequestField
 {
   private final Locale m_aDisplayLocale;

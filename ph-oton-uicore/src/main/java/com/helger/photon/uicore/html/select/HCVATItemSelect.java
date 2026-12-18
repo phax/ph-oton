@@ -22,11 +22,13 @@ import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.html.request.IHCRequestField;
 import com.helger.masterdata.vat.IVATItem;
 import com.helger.masterdata.vat.VATManager;
 
+@NotThreadSafe
 public class HCVATItemSelect extends AbstractHCExtSelect <HCVATItemSelect>
 {
   public HCVATItemSelect (@NonNull final IHCRequestField aRF,

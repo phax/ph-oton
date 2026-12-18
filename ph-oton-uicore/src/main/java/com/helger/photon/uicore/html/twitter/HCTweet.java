@@ -18,6 +18,7 @@ package com.helger.photon.uicore.html.twitter;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
@@ -36,6 +37,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCTweet extends AbstractHCA <HCTweet>
 {
   public static final ICSSClassProvider CSS_TWITTER_SHARE_BUTTON = DefaultCSSClassProvider.create ("twitter-share-button");

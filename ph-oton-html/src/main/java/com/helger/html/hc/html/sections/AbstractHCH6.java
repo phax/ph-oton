@@ -18,6 +18,7 @@ package com.helger.html.hc.html.sections;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.config.HCConsistencyChecker;
@@ -31,6 +32,7 @@ import com.helger.html.hc.html.HCHTMLHelper;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCH6 <IMPLTYPE extends AbstractHCH6 <IMPLTYPE>> extends
                                    AbstractHCElementWithChildren <IMPLTYPE>
 {

@@ -21,6 +21,9 @@ import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public abstract class AbstractMarkdownPlugin
 {
   protected String m_sPluginID;
@@ -36,5 +39,7 @@ public abstract class AbstractMarkdownPlugin
     return m_sPluginID;
   }
 
-  public abstract void emit (final MarkdownHCStack out, final List <String> lines, final Map <String, String> params);
+  public abstract void emit (@NonNull final MarkdownHCStack out,
+                             @NonNull final List <String> lines,
+                             @NonNull final Map <String, String> params);
 }

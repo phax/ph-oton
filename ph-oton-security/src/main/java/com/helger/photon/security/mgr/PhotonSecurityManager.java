@@ -24,8 +24,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.exception.InitializationException;
 import com.helger.base.lang.clazz.ClassHelper;
@@ -70,6 +73,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class PhotonSecurityManager extends AbstractGlobalSingleton
 {
   /**
@@ -219,7 +223,9 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   private static final Logger LOGGER = LoggerFactory.getLogger (PhotonSecurityManager.class);
   private static final AtomicBoolean INITED = new AtomicBoolean (false);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
   /** The global factory to be used. */
+  @GuardedBy ("RW_LOCK")
   private static IFactory s_aFactory = new FactoryXML ();
 
   /**
@@ -240,7 +246,7 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   @NonNull
   public static IFactory getFactory ()
   {
-    return s_aFactory;
+    return RW_LOCK.readLockedGet (() -> s_aFactory);
   }
 
   /**
@@ -252,15 +258,16 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   public static void setFactory (@NonNull final IFactory aFactory)
   {
     ValueEnforcer.notNull (aFactory, "Factory");
-    if (isAlreadyInitialized ())
-    {
-      LOGGER.error ("Setting the PhotonSecurityManager factory after initialization has no effect and is ignored!");
-    }
-    else
-    {
+    final boolean bSet = RW_LOCK.writeLockedBoolean (() -> {
+      if (isAlreadyInitialized ())
+        return false;
       s_aFactory = aFactory;
+      return true;
+    });
+    if (bSet)
       LOGGER.info ("Setting the PhotonSecurityManager to " + aFactory.toString ());
-    }
+    else
+      LOGGER.error ("Setting the PhotonSecurityManager factory after initialization has no effect and is ignored!");
   }
 
   private IAuditManager m_aAuditMgr;
@@ -308,16 +315,17 @@ public final class PhotonSecurityManager extends AbstractGlobalSingleton
   {
     try
     {
-      m_aAuditMgr = s_aFactory.createAuditMgr ();
+      final IFactory aFactory = getFactory ();
+      m_aAuditMgr = aFactory.createAuditMgr ();
       AuditHelper.setAuditor (m_aAuditMgr.getAuditor ());
       AuditHelper.onAuditExecuteSuccess ("audit-initialized");
 
-      m_aLockMgr = s_aFactory.createLockMgr ();
-      m_aUserMgr = s_aFactory.createUserMgr ();
-      m_aRoleMgr = s_aFactory.createRoleMgr ();
-      m_aUserGroupMgr = s_aFactory.createUserGroupMgr (m_aUserMgr, m_aRoleMgr);
-      m_aUserTokenMgr = s_aFactory.createUserTokenMgr (m_aUserMgr);
-      m_aUserSettingsMgr = s_aFactory.createUserSettingsMgr (m_aUserMgr);
+      m_aLockMgr = aFactory.createLockMgr ();
+      m_aUserMgr = aFactory.createUserMgr ();
+      m_aRoleMgr = aFactory.createRoleMgr ();
+      m_aUserGroupMgr = aFactory.createUserGroupMgr (m_aUserMgr, m_aRoleMgr);
+      m_aUserTokenMgr = aFactory.createUserTokenMgr (m_aUserMgr);
+      m_aUserSettingsMgr = aFactory.createUserSettingsMgr (m_aUserMgr);
       INITED.set (true);
 
       // Init callbacks after all managers

@@ -21,10 +21,12 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.photon.core.smtp.NamedSMTPSettings;
 import com.helger.smtp.settings.ISMTPSettings;
 
+@NotThreadSafe
 public class HCNamedSMTPSettingsSelect extends AbstractHCExtSelect <HCNamedSMTPSettingsSelect>
 {
   public HCNamedSMTPSettingsSelect (@NonNull final IHCRequestField aRF,

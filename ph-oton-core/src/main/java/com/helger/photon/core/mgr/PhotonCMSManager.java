@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.exception.InitializationException;
 import com.helger.base.lang.clazz.ClassHelper;
@@ -37,6 +38,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  * @author Philip Helger
  * @since 10.2.0
  */
+@ThreadSafe
 public final class PhotonCMSManager extends AbstractGlobalSingleton
 {
   public static final String FAVORITES_XML = "favorites.xml";

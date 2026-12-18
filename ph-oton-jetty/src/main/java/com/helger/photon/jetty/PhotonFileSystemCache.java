@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.collection.commons.CommonsHashMap;
@@ -38,6 +39,7 @@ import com.helger.collection.commons.ICommonsMap;
  * @author Philip Helger
  * @since 10.0.1
  */
+@ThreadSafe
 public class PhotonFileSystemCache implements AutoCloseable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PhotonFileSystemCache.class);

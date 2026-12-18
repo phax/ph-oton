@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.Translatable;
 import com.helger.html.hc.ext.HCExtHelper;
 import com.helger.html.hc.html.IHCElementWithChildren;
@@ -37,6 +38,7 @@ import com.helger.text.util.TextHelper;
  * @author Philip Helger
  * @since 8.4.3
  */
+@Immutable
 public class SystemMessageRendererPlainText implements ISystemMessageRenderer
 {
   @Translatable
@@ -52,7 +54,7 @@ public class SystemMessageRendererPlainText implements ISystemMessageRenderer
     }
 
     @Nullable
-    public String getDisplayText (final Locale aContentLocale)
+    public String getDisplayText (@NonNull final Locale aContentLocale)
     {
       return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);
     }
@@ -69,7 +71,7 @@ public class SystemMessageRendererPlainText implements ISystemMessageRenderer
     return EText.DESCRIPTION.getDisplayText (aContentLocale);
   }
 
-  public void renderSystemMessage (@NonNull @Nonempty final String sText, final IHCElementWithChildren <?> aTargetCtrl)
+  public void renderSystemMessage (@NonNull @Nonempty final String sText, @NonNull final IHCElementWithChildren <?> aTargetCtrl)
   {
     aTargetCtrl.addChildren (HCExtHelper.nl2divList (sText));
   }

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.id.IHasID;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.string.StringHelper;
@@ -35,6 +36,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class Tab implements IHasID <String>, Serializable
 {
   private final String m_sID;

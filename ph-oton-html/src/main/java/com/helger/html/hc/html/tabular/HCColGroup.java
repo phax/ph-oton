@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.EHTMLElement;
@@ -30,6 +31,7 @@ import com.helger.html.hc.html.AbstractHCElementWithInternalChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCColGroup extends AbstractHCElementWithInternalChildren <HCColGroup, IHCCol <?>>
 {
   public HCColGroup ()

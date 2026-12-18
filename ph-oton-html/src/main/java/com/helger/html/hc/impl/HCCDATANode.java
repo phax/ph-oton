@@ -19,6 +19,7 @@ package com.helger.html.hc.impl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.xml.microdom.IMicroCDATA;
@@ -29,6 +30,7 @@ import com.helger.xml.microdom.MicroCDATA;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCDATANode extends AbstractHCNode
 {
   private final String m_sText;

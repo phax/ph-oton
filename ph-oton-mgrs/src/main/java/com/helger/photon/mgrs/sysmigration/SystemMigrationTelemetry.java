@@ -17,6 +17,7 @@
 package com.helger.photon.mgrs.sysmigration;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
@@ -65,7 +66,7 @@ final class SystemMigrationTelemetry
    */
   static void onMigrationBusinessFailure (@NonNull final ITelemetrySpan aSpan,
                                           @NonNull @Nonempty final String sMigrationID,
-                                          final String sErrorMsg)
+                                          @Nullable final String sErrorMsg)
   {
     aSpan.setAttribute (CMgrsTelemetry.ATTR_MIGRATION_SUCCESS, false);
     aSpan.setAttribute (CMgrsTelemetry.ATTR_MIGRATION_FAILURE_KIND, CMgrsTelemetry.VALUE_FAILURE_BUSINESS);

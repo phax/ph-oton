@@ -18,6 +18,7 @@ package com.helger.photon.uicore.page.handler;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.IHasID;
 import com.helger.html.hc.html.forms.IHCForm;
@@ -38,6 +39,7 @@ import com.helger.photon.uicore.page.IWebPageFormUIHandler;
  * @param <TOOLBAR_TYPE>
  *        Toolbar type to use
  */
+@Immutable
 public abstract class AbstractWebPageActionHandler <DATATYPE extends IHasID <String>, WPECTYPE extends IWebPageExecutionContext, FORM_TYPE extends IHCForm <FORM_TYPE>, TOOLBAR_TYPE extends IButtonToolbar <TOOLBAR_TYPE>>
                                                    implements
                                                    IWebPageActionHandler <DATATYPE, WPECTYPE>

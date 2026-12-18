@@ -65,7 +65,7 @@ public final class PathDescriptorVariableConstraint implements Serializable
     return m_sConstraintValue;
   }
 
-  public boolean matches (final String sPathPart)
+  public boolean matches (@NonNull final String sPathPart)
   {
     switch (m_eConstraintType)
     {

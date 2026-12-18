@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
@@ -42,6 +43,7 @@ import com.helger.web.scope.singleton.AbstractRequestWebSingleton;
  * @author Philip Helger
  * @since 10.5.0
  */
+@NotThreadSafe
 public final class RequestUserIDProvider extends AbstractRequestWebSingleton
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RequestUserIDProvider.class);

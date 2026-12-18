@@ -19,6 +19,7 @@ package com.helger.html.hc.mock;
 import org.junit.rules.ExternalResource;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.html.EHTMLVersion;
 import com.helger.html.hc.config.HCSettings;
@@ -31,6 +32,7 @@ import com.helger.html.js.PhotonInternalUnparsedJS;
  * @author Philip Helger
  * @since 4.7.0
  */
+@NotThreadSafe
 public class HCTestRuleOptimized extends ExternalResource
 {
   private boolean m_bWasSilent;

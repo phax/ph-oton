@@ -18,11 +18,14 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;button&gt; element with type "reset"
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCButton_Reset extends AbstractHCButton <HCButton_Reset>
 {
   private void _init ()

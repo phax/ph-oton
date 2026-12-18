@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.photon.exchange.EExchangeFileType;
@@ -38,6 +39,7 @@ public interface IBulkImport
    */
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   ICommonsList <EExchangeFileType> getSupportedFileTypes ();
 
   /**
@@ -61,6 +63,7 @@ public interface IBulkImport
    */
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   ICommonsList <String> getColumnDescriptions (@NonNull Locale aContentLocale);
 
   /**

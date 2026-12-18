@@ -19,7 +19,9 @@ package com.helger.html.jscode;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 
+@Immutable
 public class JSOpUnaryWithParanthesis extends JSOpUnary
 {
   public JSOpUnaryWithParanthesis (@NonNull @Nonempty final String sOp, @NonNull final IJSExpression aExpr)

@@ -22,6 +22,8 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.helper.CollectionSort;
@@ -36,6 +38,7 @@ import com.helger.text.locale.country.CountryCache;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCountrySelect extends AbstractHCExtSelect <HCCountrySelect>
 {
   public enum EWithDeprecated
@@ -52,6 +55,7 @@ public class HCCountrySelect extends AbstractHCExtSelect <HCCountrySelect>
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <Locale> getAllCountries (@NonNull final EWithDeprecated eWithDeprecated)
   {
     final boolean bWithDeprecated = eWithDeprecated.isWithDeprecated ();

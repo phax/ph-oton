@@ -70,6 +70,7 @@ public abstract class AbstractHCControl <IMPLTYPE extends AbstractHCControl <IMP
     return thisAsT ();
   }
 
+  @Nullable
   public final String getName ()
   {
     return m_sName;

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.collection.CollectionHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -37,9 +38,10 @@ import com.helger.html.jscode.JSExpr;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BloodhoundJSInvocation extends AbstractJSInvocation <BloodhoundJSInvocation>
 {
-  public BloodhoundJSInvocation (final IJSGeneratable aType)
+  public BloodhoundJSInvocation (@NonNull final IJSGeneratable aType)
   {
     super (aType);
   }

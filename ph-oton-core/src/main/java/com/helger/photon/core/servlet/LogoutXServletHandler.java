@@ -18,6 +18,7 @@ package com.helger.photon.core.servlet;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.photon.app.url.LinkHelper;
 import com.helger.servlet.response.UnifiedResponse;
@@ -32,6 +33,7 @@ import jakarta.servlet.http.HttpSession;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LogoutXServletHandler implements IXServletSimpleHandler
 {
   public LogoutXServletHandler ()

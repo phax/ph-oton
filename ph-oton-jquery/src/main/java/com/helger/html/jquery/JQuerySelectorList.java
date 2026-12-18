@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
@@ -34,6 +35,7 @@ import com.helger.html.jscode.IJSExpression;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JQuerySelectorList implements IHasJSCodeWithSettings
 {
   private final ICommonsList <IJQuerySelector> m_aElements = new CommonsArrayList <> ();
@@ -86,7 +88,7 @@ public class JQuerySelectorList implements IHasJSCodeWithSettings
   }
 
   @NonNull
-  public EChange removeSelector (@Nonnegative final IJQuerySelector aSelector)
+  public EChange removeSelector (@Nullable final IJQuerySelector aSelector)
   {
     return EChange.valueOf (m_aElements.remove (aSelector));
   }

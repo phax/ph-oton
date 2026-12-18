@@ -21,6 +21,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -55,6 +56,7 @@ import com.helger.xservlet.forcedredirect.ForcedRedirectException;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractHTMLProvider implements IHTMLProvider
 {
   public AbstractHTMLProvider ()

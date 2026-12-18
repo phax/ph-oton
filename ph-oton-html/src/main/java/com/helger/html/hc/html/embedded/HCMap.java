@@ -19,6 +19,7 @@ package com.helger.html.hc.html.embedded;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.CHTMLAttributes;
 import com.helger.html.EHTMLElement;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @author Philip Helger
  * @since 8.4.0
  */
+@NotThreadSafe
 public class HCMap extends AbstractHCElementWithChildren <HCMap> implements IHCHasName <HCMap>
 {
   private String m_sName;

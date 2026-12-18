@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
@@ -41,6 +42,7 @@ import com.helger.html.jscode.html.JSHtml;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Core implements IFineUploader5Part
 {
   protected static final String KEY_MESSAGES = "messages";

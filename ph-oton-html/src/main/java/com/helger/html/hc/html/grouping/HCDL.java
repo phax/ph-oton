@@ -19,6 +19,7 @@ package com.helger.html.hc.html.grouping;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithInternalChildren;
 
@@ -27,6 +28,7 @@ import com.helger.html.hc.html.AbstractHCElementWithInternalChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCDL extends AbstractHCElementWithInternalChildren <HCDL, IHCDefinitionItem <?>>
 {
   public HCDL ()

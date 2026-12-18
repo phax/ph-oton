@@ -21,6 +21,7 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.text.IHasDescription;
 import com.helger.xml.microdom.IMicroElement;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FeedGenerator extends AbstractFeedElement implements IHasDescription
 {
   private String m_sURI;
@@ -92,7 +94,7 @@ public class FeedGenerator extends AbstractFeedElement implements IHasDescriptio
   }
 
   @NonNull
-  public IMicroElement getAsElement (final String sElementName)
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     if (StringHelper.isNotEmpty (m_sURI))

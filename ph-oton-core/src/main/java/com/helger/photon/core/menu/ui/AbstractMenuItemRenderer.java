@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.html.grouping.HCLI;
 import com.helger.html.hc.html.grouping.IHCList;
@@ -32,6 +33,7 @@ import com.helger.photon.core.execcontext.ISimpleWebExecutionContext;
  * @param <T>
  *        Parent element type
  */
+@Immutable
 public abstract class AbstractMenuItemRenderer <T extends IHCList <?, HCLI>> implements IMenuItemRenderer <T>
 {
   private final Locale m_aContentLocale;

@@ -19,6 +19,7 @@ package com.helger.html.jscode.type;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSFieldRef;
 import com.helger.html.jscode.JSInvocation;
@@ -28,6 +29,7 @@ import com.helger.html.jscode.JSInvocation;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSTypeMath extends JSPrimitiveType
 {
   public JSTypeMath ()

@@ -36,7 +36,7 @@ import com.helger.html.hc.IHCNode;
  * Put the provider of the application first, so that it can override the help of library pages.
  *
  * @author Philip Helger
- * @since 10.10.1
+ * @since 10.11.0
  */
 @Immutable
 public class WebPageHelpProviderList implements IWebPageHelpProvider

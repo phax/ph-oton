@@ -19,6 +19,7 @@ package com.helger.photon.audit.mock;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
 
 /**
@@ -26,6 +27,7 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  *
  * @author Philip Helger
  */
+@Immutable
 public class MockCurrentUserIDProvider implements ICurrentUserIDProvider
 {
   private static final MockCurrentUserIDProvider INSTANCE = new MockCurrentUserIDProvider ();

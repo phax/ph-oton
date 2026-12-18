@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.autosize;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.html.forms.AbstractHCTextArea;
 import com.helger.html.request.IHCRequestField;
@@ -34,6 +35,7 @@ import com.helger.photon.uictrls.EUICtrlsJSPathProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCTextAreaAutosize extends AbstractHCTextArea <HCTextAreaAutosize>
 {
   public HCTextAreaAutosize (@Nullable final String sName)

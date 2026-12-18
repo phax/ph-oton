@@ -153,7 +153,7 @@ public abstract class AbstractHCNode implements IHCNode
     return m_eNodeState;
   }
 
-  private final void _ensureNodeState (@NonNull final EHCNodeState eNodeState)
+  private void _ensureNodeState (@NonNull final EHCNodeState eNodeState)
   {
     ValueEnforcer.notNull (eNodeState, "NodeState");
     if (false)

@@ -72,7 +72,7 @@ final class MarkdownHelper
    *        Starting position.
    * @return The new position or -1 if EOL has been reached.
    */
-  public static int skipSpaces (final String sIn, final int nStart)
+  public static int skipSpaces (@NonNull final String sIn, final int nStart)
   {
     int pos = nStart;
     while (pos < sIn.length () && (sIn.charAt (pos) == ' ' || sIn.charAt (pos) == '\n'))
@@ -120,7 +120,10 @@ final class MarkdownHelper
    *        End characters.
    * @return The new position or -1 if no 'end' char was found.
    */
-  public static int readUntil (final StringBuilder out, final String in, final int start, final char... end)
+  public static int readUntil (@NonNull final StringBuilder out,
+                                @NonNull final String in,
+                                final int start,
+                                final char @NonNull... end)
   {
     int pos = start;
     while (pos < in.length ())
@@ -164,7 +167,10 @@ final class MarkdownHelper
    *        End characters.
    * @return The new position or -1 if no 'end' char was found.
    */
-  public static int readUntil (final StringBuilder out, final String in, final int start, final char end)
+  public static int readUntil (@NonNull final StringBuilder out,
+                                @NonNull final String in,
+                                final int start,
+                                final char end)
   {
     int pos = start;
     while (pos < in.length ())
@@ -197,7 +203,7 @@ final class MarkdownHelper
    *        Starting position.
    * @return The new position or -1 if this is no valid markdown link.
    */
-  public static int readMdLink (final StringBuilder out, final String in, final int start)
+  public static int readMdLink (@NonNull final StringBuilder out, @NonNull final String in, final int start)
   {
     int pos = start;
     int counter = 1;
@@ -249,7 +255,7 @@ final class MarkdownHelper
    *        Starting position.
    * @return The new position or -1 if this is no valid markdown link ID.
    */
-  public static int readMdLinkId (final StringBuilder out, final String in, final int start)
+  public static int readMdLinkId (@NonNull final StringBuilder out, @NonNull final String in, final int start)
   {
     int pos = start;
     int counter = 1;
@@ -335,7 +341,10 @@ final class MarkdownHelper
    *        End characters.
    * @return The new position or -1 if no 'end' char was found.
    */
-  public static int readRawUntil (final StringBuilder out, final String in, final int start, final char end)
+  public static int readRawUntil (@NonNull final StringBuilder out,
+                                   @NonNull final String in,
+                                   final int start,
+                                   final char end)
   {
     int pos = start;
     while (pos < in.length ())
@@ -388,7 +397,10 @@ final class MarkdownHelper
    * @param end
    *        Input String end position.
    */
-  public static void appendMailto (final StringBuilder out, final String in, final int start, final int end)
+  public static void appendMailto (@NonNull final StringBuilder out,
+                                    @NonNull final String in,
+                                    final int start,
+                                    final int end)
   {
     for (int i = start; i < end; i++)
     {
@@ -428,7 +440,7 @@ final class MarkdownHelper
    * @return XML tag name
    */
   @NonNull
-  public static String getXMLTag (final String in)
+  public static String getXMLTag (@NonNull final String in)
   {
     final StringBuilder aSB = new StringBuilder ();
     int pos = 1;
@@ -453,8 +465,8 @@ final class MarkdownHelper
    * @return The new position or -1 if this is no valid XML element.
    */
   @CheckForSigned
-  public static int readXMLElement (final StringBuilder aSB,
-                                    final String sIn,
+  public static int readXMLElement (@NonNull final StringBuilder aSB,
+                                    @NonNull final String sIn,
                                     final int nStart,
                                     final boolean bSafeMode)
   {
@@ -541,7 +553,7 @@ final class MarkdownHelper
    * @since 0.7
    */
   @NonNull
-  public static String getMetaFromFence (final String fenceLine)
+  public static String getMetaFromFence (@NonNull final String fenceLine)
   {
     for (int i = 0; i < fenceLine.length (); i++)
     {

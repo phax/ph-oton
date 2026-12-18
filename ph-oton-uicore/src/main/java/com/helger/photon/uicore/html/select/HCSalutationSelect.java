@@ -21,9 +21,11 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.masterdata.person.ESalutation;
 
+@NotThreadSafe
 public class HCSalutationSelect extends AbstractHCExtSelect <HCSalutationSelect>
 {
   public HCSalutationSelect (@NonNull final IHCRequestField aRF, @NonNull final Locale aDisplayLocale)

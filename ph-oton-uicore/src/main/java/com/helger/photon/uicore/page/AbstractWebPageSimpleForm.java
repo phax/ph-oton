@@ -429,7 +429,7 @@ public abstract class AbstractWebPageSimpleForm <DATATYPE extends IHasID <String
    * @param aWPEC
    *        The current web page execution context. Never <code>null</code>.
    * @param aObject
-   *        The currently object. May be <code>null</code> if no object is selected.
+   *        The current object. Never <code>null</code>.
    * @param eSimpleFormAction
    *        The current form action. Never <code>null</code>.
    * @return {@link EContinue#CONTINUE} if normal execution can continue or {@link EContinue#BREAK}
@@ -485,9 +485,9 @@ public abstract class AbstractWebPageSimpleForm <DATATYPE extends IHasID <String
    * @param aWPEC
    *        The current web page execution context. Never <code>null</code>.
    * @param aObject
-   *        The currently object. May be <code>null</code> if no object is selected.
+   *        The current object. Never <code>null</code>.
    * @param eSimpleFormAction
-   *        The current form action. May be <code>null</code> if a non-standard action is handled.
+   *        The current form action. Never <code>null</code>.
    */
   @OverrideOnDemand
   protected void afterProcessing (@NonNull final WPECTYPE aWPEC,

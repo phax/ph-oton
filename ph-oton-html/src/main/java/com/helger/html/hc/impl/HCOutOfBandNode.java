@@ -18,6 +18,7 @@ package com.helger.html.hc.impl;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.annotation.OutOfBandNode;
@@ -28,6 +29,7 @@ import com.helger.html.hc.IHCNode;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @OutOfBandNode
 public class HCOutOfBandNode extends AbstractHCWrappingNode
 {

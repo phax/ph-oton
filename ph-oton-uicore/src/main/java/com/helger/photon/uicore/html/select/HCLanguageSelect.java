@@ -22,12 +22,14 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.helper.CollectionSort;
 import com.helger.html.request.IHCRequestField;
 import com.helger.photon.core.locale.GlobalLocaleManager;
 import com.helger.text.compare.ComparatorHelper;
 import com.helger.text.display.IDisplayTextProvider;
 
+@NotThreadSafe
 public class HCLanguageSelect extends AbstractHCExtSelect <HCLanguageSelect>
 {
   public HCLanguageSelect (@NonNull final IHCRequestField aRF,

@@ -19,6 +19,7 @@ package com.helger.html.hc.html.embedded;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.url.ISimpleURL;
 
 /**
@@ -26,6 +27,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCImg extends AbstractHCImg <HCImg>
 {
   public HCImg ()

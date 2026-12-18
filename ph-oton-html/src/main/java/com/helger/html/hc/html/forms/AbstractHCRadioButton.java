@@ -19,6 +19,7 @@ package com.helger.html.hc.html.forms;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestFieldBoolean;
 import com.helger.html.request.IHCRequestFieldBooleanMultiValue;
 
@@ -29,6 +30,7 @@ import com.helger.html.request.IHCRequestFieldBooleanMultiValue;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCRadioButton <IMPLTYPE extends AbstractHCRadioButton <IMPLTYPE>> extends
                                             AbstractHCInput <IMPLTYPE>
 {

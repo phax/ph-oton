@@ -21,6 +21,7 @@ import java.util.Random;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHex;
@@ -33,6 +34,7 @@ import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class ServerLogSessionKey extends AbstractSessionWebSingleton
 {
   private final String m_sGeneratedKey;

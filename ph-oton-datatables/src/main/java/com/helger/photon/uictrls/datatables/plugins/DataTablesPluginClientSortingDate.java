@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringReplace;
 import com.helger.collection.commons.CommonsHashSet;
@@ -44,6 +45,7 @@ import com.helger.photon.uictrls.datatables.column.EDTColType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataTablesPluginClientSortingDate extends AbstractDataTablesPlugin
 {
   public static final String PLUGIN_NAME = "clientSortingDate";

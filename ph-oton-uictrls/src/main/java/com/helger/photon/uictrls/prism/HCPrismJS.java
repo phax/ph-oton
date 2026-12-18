@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -44,6 +45,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCPrismJS extends AbstractHCPre <HCPrismJS>
 {
   /** An internal class to easily find all matching elements */

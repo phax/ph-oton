@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.interactive;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -27,6 +28,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  * @author Philip Helger
  * @since 8.4.0
  */
+@NotThreadSafe
 public class HCDialog extends AbstractHCElementWithChildren <HCDialog>
 {
   public HCDialog ()

@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
 import com.helger.collection.commons.CommonsArrayList;
@@ -38,6 +39,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesCSSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesJSPathProvider;
 import com.helger.photon.uictrls.datatables.column.DataTablesColumnDef;
 
+@NotThreadSafe
 public class DataTablesPluginResponsive extends AbstractDataTablesPlugin
 {
   public static final String PLUGIN_NAME = "responsive";
@@ -90,7 +92,7 @@ public class DataTablesPluginResponsive extends AbstractDataTablesPlugin
   }
 
   @NonNull
-  public DataTablesPluginResponsive setDetailsTarget (final String sDetailsTarget)
+  public DataTablesPluginResponsive setDetailsTarget (@NonNull final String sDetailsTarget)
   {
     return setDetailsTarget (JSExpr.lit (sDetailsTarget));
   }

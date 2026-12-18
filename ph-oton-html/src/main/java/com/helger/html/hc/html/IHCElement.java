@@ -191,6 +191,7 @@ public interface IHCElement <IMPLTYPE extends IHCElement <IMPLTYPE>> extends
    *        <code>true</code> if it is hidden, <code>false</code> otherwise
    * @return this
    */
+  @NonNull
   IMPLTYPE setHidden (boolean bHidden);
 
   // getID and setID would be here
@@ -209,6 +210,7 @@ public interface IHCElement <IMPLTYPE extends IHCElement <IMPLTYPE>> extends
    * @return this
    * @since 9.3.0
    */
+  @NonNull
   IMPLTYPE setInert (boolean bInert);
 
   /**
@@ -358,7 +360,7 @@ public interface IHCElement <IMPLTYPE extends IHCElement <IMPLTYPE>> extends
    * @return this
    */
   @NonNull
-  IMPLTYPE setTitle (String sTitle);
+  IMPLTYPE setTitle (@Nullable String sTitle);
 
   /**
    * @return <code>true</code> if HTML <code>translate</code> is <code>true</code>.

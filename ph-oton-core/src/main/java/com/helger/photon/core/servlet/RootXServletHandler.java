@@ -19,6 +19,7 @@ package com.helger.photon.core.servlet;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
 import com.helger.xservlet.handler.specific.RedirectToServletXServletHandler;
 
@@ -28,6 +29,7 @@ import com.helger.xservlet.handler.specific.RedirectToServletXServletHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public class RootXServletHandler extends RedirectToServletXServletHandler
 {
   /**

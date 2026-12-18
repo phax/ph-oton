@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.base.serialize.SerializationHelper;
@@ -84,6 +85,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonUnifiedResponse extends UnifiedResponse
 {
   private final IRequestWebScopeWithoutResponse m_aRequestScope;
@@ -99,6 +101,7 @@ public class PhotonUnifiedResponse extends UnifiedResponse
     m_aRequestScope = aRequestScope;
   }
 
+  @NonNull
   protected final IRequestWebScopeWithoutResponse getRequestScope ()
   {
     return m_aRequestScope;

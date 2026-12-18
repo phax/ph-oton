@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -30,6 +31,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSCatchBlock implements IJSGeneratable
 {
   public static final String DEFAULT_VAR_NAME = "e";

@@ -18,6 +18,7 @@ package com.helger.html.jscode.type;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.jscode.JSFieldRef;
 import com.helger.html.jscode.JSGlobal;
 
@@ -26,6 +27,7 @@ import com.helger.html.jscode.JSGlobal;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSTypeNumber extends JSPrimitiveType
 {
   public JSTypeNumber ()

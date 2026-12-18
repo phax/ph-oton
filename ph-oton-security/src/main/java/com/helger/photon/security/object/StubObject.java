@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.type.ObjectType;
 import com.helger.datetime.helper.PDTFactory;
@@ -36,6 +37,7 @@ import com.helger.tenancy.IBusinessObject;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class StubObject extends AbstractBusinessObject
 {
   public static final ObjectType OT_STUB = new ObjectType ("stub-object");

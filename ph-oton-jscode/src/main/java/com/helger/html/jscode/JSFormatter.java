@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.js.IHasJSCode;
 import com.helger.html.js.IHasJSCodeWithSettings;
@@ -37,6 +38,7 @@ import com.helger.html.js.JSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSFormatter implements Closeable
 {
   /**

@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.fineupload;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.string.StringHelper;
@@ -43,6 +44,7 @@ import com.helger.photon.uictrls.EUICtrlsCSSPathProvider;
 import com.helger.photon.uictrls.EUICtrlsJSPathProvider;
 import com.helger.web.scope.mgr.WebScopeManager;
 
+@NotThreadSafe
 public class HCFineUploaderBasic extends AbstractHCNodeList <HCFineUploaderBasic>
 {
   private final FineUploaderBasic m_aUploader;

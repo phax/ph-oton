@@ -16,8 +16,10 @@
  */
 package com.helger.html.hc.html.embedded;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
+@NotThreadSafe
 public class HCAudio extends AbstractHCMediaElement <HCAudio>
 {
   public HCAudio ()

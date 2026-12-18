@@ -18,9 +18,11 @@ package com.helger.html.hc.html.textlevel;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElement;
 
+@NotThreadSafe
 public class HCWBR extends AbstractHCElement <HCWBR>
 {
   public HCWBR ()

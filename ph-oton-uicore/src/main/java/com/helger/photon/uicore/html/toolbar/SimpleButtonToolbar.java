@@ -19,6 +19,7 @@ package com.helger.photon.uicore.html.toolbar;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.html.forms.HCButton;
 import com.helger.html.hc.html.forms.HCButton_Submit;
@@ -34,6 +35,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SimpleButtonToolbar extends AbstractHCDiv <SimpleButtonToolbar> implements
                                  IButtonToolbar <SimpleButtonToolbar>
 {

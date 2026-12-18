@@ -21,9 +21,11 @@ import java.io.File;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EChange;
 import com.helger.security.authentication.credentials.IAuthCredentials;
 
+@Immutable
 public final class FileConnectionDestination implements IFileConnectionDestination
 {
   public FileConnectionDestination ()

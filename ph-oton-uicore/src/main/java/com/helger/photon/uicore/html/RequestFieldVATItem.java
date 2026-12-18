@@ -19,6 +19,7 @@ package com.helger.photon.uicore.html;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.masterdata.vat.IVATItem;
 import com.helger.masterdata.vat.VATManager;
 import com.helger.photon.core.form.RequestField;
@@ -29,6 +30,7 @@ import com.helger.photon.core.form.RequestField;
  *
  * @author Philip Helger
  */
+@Immutable
 public class RequestFieldVATItem extends RequestField
 {
   public RequestFieldVATItem (@NonNull final String sFieldName, @Nullable final IVATItem aVATItem)

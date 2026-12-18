@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.select2;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -36,6 +37,7 @@ import com.helger.photon.uicore.html.select.AbstractHCExtSelect;
 import com.helger.photon.uictrls.EUICtrlsCSSPathProvider;
 import com.helger.photon.uictrls.EUICtrlsJSPathProvider;
 
+@NotThreadSafe
 public class HCSelect2 extends AbstractHCExtSelect <HCSelect2>
 {
   public HCSelect2 (@NonNull final IHCRequestField aRF)

@@ -16,8 +16,10 @@
  */
 package com.helger.html.hc.html.textlevel;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
+@NotThreadSafe
 public class HCRP extends AbstractHCRubyChild <HCRP>
 {
   public HCRP ()

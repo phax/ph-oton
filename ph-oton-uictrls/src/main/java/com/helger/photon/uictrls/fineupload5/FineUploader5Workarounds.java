@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.fineupload5;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.jscode.JSAssocArray;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.jscode.JSAssocArray;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Workarounds implements IFineUploader5Part
 {
   public static final boolean DEFAULT_WORKAROUNDS = true;

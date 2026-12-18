@@ -22,6 +22,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.css.property.CCSSProperties;
 import com.helger.html.hc.IHCNode;
@@ -39,6 +40,7 @@ import com.helger.photon.uicore.page.IWebPageExecutionContext;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BasePageShowChildrenRenderer implements Serializable
 {
   public BasePageShowChildrenRenderer ()

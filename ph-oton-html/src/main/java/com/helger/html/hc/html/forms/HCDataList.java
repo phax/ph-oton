@@ -16,9 +16,11 @@
  */
 package com.helger.html.hc.html.forms;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
+@NotThreadSafe
 public class HCDataList extends AbstractHCElementWithChildren <HCDataList>
 {
   public HCDataList ()

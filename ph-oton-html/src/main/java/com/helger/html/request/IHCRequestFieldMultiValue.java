@@ -18,6 +18,7 @@ package com.helger.html.request;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -35,6 +36,7 @@ public interface IHCRequestFieldMultiValue extends IHCBaseRequestField
    * @return The default value to be used as fallback. May not be <code>null</code> but maybe empty.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsList <String> getDefaultValues ();
 
   /**
@@ -46,5 +48,6 @@ public interface IHCRequestFieldMultiValue extends IHCBaseRequestField
    *         request values are present.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsList <String> getRequestValues ();
 }

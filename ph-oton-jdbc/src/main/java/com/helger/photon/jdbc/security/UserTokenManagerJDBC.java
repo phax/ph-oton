@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
@@ -72,6 +73,7 @@ import com.helger.photon.security.user.IUserManager;
  * @author Philip Helger
  * @since 8.4.5
  */
+@ThreadSafe
 public class UserTokenManagerJDBC extends AbstractJDBCEnabledSecurityManager implements IUserTokenManager
 {
   private final String m_sTableName;

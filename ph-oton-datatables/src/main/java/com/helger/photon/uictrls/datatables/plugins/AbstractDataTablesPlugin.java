@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jscode.JSLet;
@@ -31,6 +32,7 @@ import com.helger.photon.uictrls.datatables.IDataTablesPlugin;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractDataTablesPlugin implements IDataTablesPlugin
 {
   private final String m_sName;

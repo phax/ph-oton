@@ -18,6 +18,7 @@ package com.helger.photon.uicore.page.help;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.grouping.HCDiv;
 import com.helger.photon.uicore.css.CUICoreCSS;
@@ -30,6 +31,7 @@ import com.helger.photon.uicore.page.IWebPageExecutionContext;
  * @author Philip Helger
  * @since 10.10.0
  */
+@Immutable
 public class DefaultWebPageHelpRenderer implements IWebPageHelpRenderer
 {
   @NonNull

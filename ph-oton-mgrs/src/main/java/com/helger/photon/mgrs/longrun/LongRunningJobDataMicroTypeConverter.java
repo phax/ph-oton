@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ETriState;
 import com.helger.json.serialize.JsonReader;
 import com.helger.text.IMultilingualText;
@@ -38,6 +39,7 @@ import com.helger.xml.microdom.serialize.MicroReader;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class LongRunningJobDataMicroTypeConverter implements IMicroTypeConverter <LongRunningJobData>
 {
   private static final String ATTR_ID = "id";

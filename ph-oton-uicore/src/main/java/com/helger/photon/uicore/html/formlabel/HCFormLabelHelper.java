@@ -21,7 +21,9 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsEnumMap;
@@ -31,7 +33,7 @@ import com.helger.collection.commons.ICommonsSet;
 import com.helger.html.hc.HCHelper;
 import com.helger.html.hc.IHCNodeWithChildren;
 
-@NotThreadSafe
+@ThreadSafe
 public final class HCFormLabelHelper
 {
   /** The default sign for optional elements */
@@ -45,7 +47,10 @@ public final class HCFormLabelHelper
 
   private static final Logger LOGGER = LoggerFactory.getLogger (HCFormLabelHelper.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static final ICommonsMap <ELabelType, String> DEFAULT_SUFFIXES = new CommonsEnumMap <> (ELabelType.class);
+  @GuardedBy ("RW_LOCK")
   private static String s_sDefaultLabelEnd;
 
   static
@@ -58,11 +63,13 @@ public final class HCFormLabelHelper
 
   public static void resetToDefault (final boolean bLog)
   {
-    s_sDefaultLabelEnd = DEFAULT_LABEL_END;
-    DEFAULT_SUFFIXES.clear ();
-    DEFAULT_SUFFIXES.put (ELabelType.OPTIONAL, DEFAULT_SIGN_OPTIONAL);
-    DEFAULT_SUFFIXES.put (ELabelType.MANDATORY, DEFAULT_SIGN_MANDATORY);
-    DEFAULT_SUFFIXES.put (ELabelType.ALTERNATIVE, DEFAULT_SIGN_ALTERNATIVE);
+    RW_LOCK.writeLocked (() -> {
+      s_sDefaultLabelEnd = DEFAULT_LABEL_END;
+      DEFAULT_SUFFIXES.clear ();
+      DEFAULT_SUFFIXES.put (ELabelType.OPTIONAL, DEFAULT_SIGN_OPTIONAL);
+      DEFAULT_SUFFIXES.put (ELabelType.MANDATORY, DEFAULT_SIGN_MANDATORY);
+      DEFAULT_SUFFIXES.put (ELabelType.ALTERNATIVE, DEFAULT_SIGN_ALTERNATIVE);
+    });
 
     if (bLog)
       LOGGER.info ("The UI label configuration was reset to default");
@@ -75,7 +82,7 @@ public final class HCFormLabelHelper
   @NonNull
   public static String getDefaultLabelEnd ()
   {
-    return s_sDefaultLabelEnd;
+    return RW_LOCK.readLockedGet (() -> s_sDefaultLabelEnd);
   }
 
   /**
@@ -89,7 +96,7 @@ public final class HCFormLabelHelper
   public static void setDefaultLabelEnd (@Nullable final String sDefaultLabelEnd)
   {
     final String sRealValue = StringHelper.getNotNull (sDefaultLabelEnd);
-    s_sDefaultLabelEnd = sRealValue;
+    RW_LOCK.writeLocked (() -> s_sDefaultLabelEnd = sRealValue);
 
     LOGGER.info ("The UI default 'label end' was set to '" + sRealValue + "'");
   }
@@ -97,7 +104,7 @@ public final class HCFormLabelHelper
   @Nullable
   public static String getSuffixStringOrNull (@NonNull final ELabelType eType)
   {
-    return DEFAULT_SUFFIXES.get (eType);
+    return RW_LOCK.readLockedGet (() -> DEFAULT_SUFFIXES.get (eType));
   }
 
   @NonNull
@@ -121,7 +128,7 @@ public final class HCFormLabelHelper
     ValueEnforcer.notNull (eType, "Type");
 
     final String sRealValue = StringHelper.getNotNull (sValue);
-    DEFAULT_SUFFIXES.put (eType, sRealValue);
+    RW_LOCK.writeLocked (() -> DEFAULT_SUFFIXES.put (eType, sRealValue));
 
     LOGGER.info ("The UI default suffix for type " + eType + " was set to '" + sRealValue + "'");
   }
@@ -236,13 +243,14 @@ public final class HCFormLabelHelper
 
     // Get known suffixes list
     final ICommonsSet <String> aKnownSuffixes = new CommonsHashSet <> ();
-    for (final String sSuffix : DEFAULT_SUFFIXES.values ())
-      if (StringHelper.isNotEmpty (sSuffix))
-        aKnownSuffixes.add (sSuffix);
+    RW_LOCK.readLocked (() -> {
+      for (final String sSuffix : DEFAULT_SUFFIXES.values ())
+        if (StringHelper.isNotEmpty (sSuffix))
+          aKnownSuffixes.add (sSuffix);
 
-    final String sLabelEnd = getDefaultLabelEnd ();
-    if (StringHelper.isNotEmpty (sLabelEnd))
-      aKnownSuffixes.add (sLabelEnd);
+      if (StringHelper.isNotEmpty (s_sDefaultLabelEnd))
+        aKnownSuffixes.add (s_sDefaultLabelEnd);
+    });
 
     String ret = s;
     // Repeat until no more suffix was found

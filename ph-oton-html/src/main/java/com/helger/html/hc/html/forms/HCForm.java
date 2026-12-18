@@ -19,6 +19,7 @@ package com.helger.html.hc.html.forms;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.js.IHasJSCodeWithSettings;
 import com.helger.url.ISimpleURL;
 
@@ -27,6 +28,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCForm extends AbstractHCForm <HCForm>
 {
   public HCForm ()

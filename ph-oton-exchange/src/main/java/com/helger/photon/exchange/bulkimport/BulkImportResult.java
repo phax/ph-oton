@@ -117,7 +117,7 @@ public class BulkImportResult implements ISuccessIndicator
     return m_aRWLock.readLockedBoolean (() -> m_aChanged.containsKey (aObj.getID ()));
   }
 
-  public final void registerFailed (final String sID)
+  public final void registerFailed (@NonNull final String sID)
   {
     m_aRWLock.writeLocked (() -> m_aFailed.add (sID));
   }
@@ -144,7 +144,7 @@ public class BulkImportResult implements ISuccessIndicator
     return m_aRWLock.readLockedBoolean (() -> m_aFailed.contains (sID));
   }
 
-  public final void addWarning (final String sWarningMsg)
+  public final void addWarning (@NonNull final String sWarningMsg)
   {
     m_aRWLock.writeLocked (() -> {
       if (m_aWarnings.size () < m_nMaxWarnings)

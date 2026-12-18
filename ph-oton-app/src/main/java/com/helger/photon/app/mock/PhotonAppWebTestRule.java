@@ -21,6 +21,7 @@ import java.io.File;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.stack.NonBlockingStack;
 import com.helger.dao.AbstractDAO;
@@ -35,6 +36,7 @@ import com.helger.web.scope.mock.WebScopeTestRule;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonAppWebTestRule extends WebScopeTestRule
 {
   private final File m_aDataPath;

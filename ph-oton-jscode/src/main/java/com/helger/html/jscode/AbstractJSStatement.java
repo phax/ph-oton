@@ -16,6 +16,9 @@
  */
 package com.helger.html.jscode;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public abstract class AbstractJSStatement implements IJSStatement
 {
   /* empty */

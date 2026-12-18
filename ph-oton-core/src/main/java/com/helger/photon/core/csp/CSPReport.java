@@ -21,6 +21,7 @@ import java.time.LocalDateTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
@@ -41,6 +42,7 @@ import com.helger.json.JsonObject;
  * @author Philip Helger
  * @since 10.4.0
  */
+@NotThreadSafe
 public class CSPReport
 {
   /** The canonical name of the "document-uri" field */

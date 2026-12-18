@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.colorpicker;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
@@ -41,6 +42,7 @@ import com.helger.photon.uictrls.EUICtrlsJSPathProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCColorPicker extends AbstractHCInput <HCColorPicker>
 {
   public static final String CSS_CLASS_NAME_COLOR = "color";

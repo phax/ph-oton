@@ -27,6 +27,7 @@ import org.eclipse.jetty.util.resource.ResourceFactory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -35,6 +36,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 10.0.1
  */
+@ThreadSafe
 public class PhotonResourceFactory implements ResourceFactory
 {
   private final PathResourceFactory m_aPRF = new PathResourceFactory ();

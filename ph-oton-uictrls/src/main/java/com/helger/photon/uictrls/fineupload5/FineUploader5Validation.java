@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsLinkedHashSet;
@@ -36,6 +37,7 @@ import com.helger.mime.IMimeType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Validation implements IFineUploader5Part
 {
   public static final int DEFAULT_VALIDATION_ITEM_LIMIT = 0;

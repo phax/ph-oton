@@ -35,5 +35,5 @@ public interface IHCHasMedia <IMPLTYPE extends IHCHasMedia <IMPLTYPE>>
    * @return this
    */
   @NonNull
-  IMPLTYPE setMedia (String sMediaQuery);
+  IMPLTYPE setMedia (@Nullable String sMediaQuery);
 }

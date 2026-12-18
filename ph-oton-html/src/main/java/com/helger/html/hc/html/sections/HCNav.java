@@ -16,6 +16,9 @@
  */
 package com.helger.html.hc.html.sections;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public class HCNav extends AbstractHCNav <HCNav>
 {
   public HCNav ()

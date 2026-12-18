@@ -18,6 +18,7 @@ package com.helger.photon.uicore.html;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.commons.gfx.ImageDataManager;
 import com.helger.html.hc.html.embedded.AbstractHCImg;
@@ -32,6 +33,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCExtImg extends AbstractHCImg <HCExtImg>
 {
   private final IReadableResource m_aImgResource;

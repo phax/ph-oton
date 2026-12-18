@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.string.StringHelper;
@@ -40,6 +41,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public class UserUploadXServletHandler implements IXServletSimpleHandler
 {
   public static final String PARAM_DIRECTORY = "dir";

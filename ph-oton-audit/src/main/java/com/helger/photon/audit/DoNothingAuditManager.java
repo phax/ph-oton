@@ -23,6 +23,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 
 /**
@@ -31,6 +33,7 @@ import com.helger.collection.commons.CommonsArrayList;
  * @author Philip Helger
  * @since 8.4.1
  */
+@Immutable
 public final class DoNothingAuditManager implements IAuditManager
 {
   private final IAuditor m_aAuditor = new DoNothingAuditor (() -> null);
@@ -53,12 +56,14 @@ public final class DoNothingAuditManager implements IAuditManager
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public List <IAuditItem> getLastAuditItems (@Nonnegative final int nMaxItems)
   {
     return new CommonsArrayList <> ();
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public List <IAuditItem> getAllAuditItemsOfDateRange (@NonNull final LocalDate aStartDate,
                                                         @NonNull final LocalDate aEndDate)
   {

@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -35,6 +36,7 @@ import com.helger.collection.commons.ICommonsList;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSAnonymousFunction extends AbstractJSExpression
 {
   /**
@@ -171,7 +173,7 @@ public class JSAnonymousFunction extends AbstractJSExpression
     return new JSInvocation (this);
   }
 
-  public void generate (final JSFormatter aFormatter)
+  public void generate (@NonNull final JSFormatter aFormatter)
   {
     aFormatter.plain ("function").plain ('(');
     boolean bFirst = true;

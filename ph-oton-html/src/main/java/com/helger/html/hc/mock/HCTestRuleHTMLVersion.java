@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.junit.rules.ExternalResource;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.EHTMLVersion;
@@ -31,6 +32,7 @@ import com.helger.html.hc.config.HCSettings;
  * @author Philip Helger
  * @since 5.0.0
  */
+@NotThreadSafe
 public class HCTestRuleHTMLVersion extends ExternalResource
 {
   private boolean m_bWasSilent;

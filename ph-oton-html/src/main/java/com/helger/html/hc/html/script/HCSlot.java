@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.script;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -25,6 +26,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  * @author Philip Helger
  * @since 8.4.0
  */
+@NotThreadSafe
 public class HCSlot extends AbstractHCElementWithChildren <HCSlot>
 {
   public HCSlot ()

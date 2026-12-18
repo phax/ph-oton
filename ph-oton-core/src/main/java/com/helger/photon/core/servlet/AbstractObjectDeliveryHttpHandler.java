@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.numeric.MathHelper;
@@ -51,6 +52,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 3.7.0
  */
+@NotThreadSafe
 public abstract class AbstractObjectDeliveryHttpHandler implements IXServletSimpleHandler
 {
   public static final String INITPARAM_DENIED_FILENAMES = "deniedFilenames";

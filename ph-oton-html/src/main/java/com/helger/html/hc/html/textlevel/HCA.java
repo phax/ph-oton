@@ -19,6 +19,7 @@ package com.helger.html.hc.html.textlevel;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.HC_Target;
@@ -32,6 +33,7 @@ import com.helger.url.validate.URLValidator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCA extends AbstractHCA <HCA>
 {
   public HCA ()

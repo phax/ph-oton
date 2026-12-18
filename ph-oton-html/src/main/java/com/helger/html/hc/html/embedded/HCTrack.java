@@ -19,6 +19,7 @@ package com.helger.html.hc.html.embedded;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.CHTMLAttributeValues;
 import com.helger.html.CHTMLAttributes;
@@ -28,6 +29,7 @@ import com.helger.html.hc.html.AbstractHCMediaElementChild;
 import com.helger.url.ISimpleURL;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public class HCTrack extends AbstractHCMediaElementChild <HCTrack>
 {
   public static final boolean DEFAULT_DEFAULT = false;

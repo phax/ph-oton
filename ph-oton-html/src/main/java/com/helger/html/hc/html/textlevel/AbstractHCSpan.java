@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.textlevel;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -26,6 +27,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCSpan <IMPLTYPE extends AbstractHCSpan <IMPLTYPE>> extends
                                      AbstractHCElementWithChildren <IMPLTYPE> implements
                                      IHCSpan <IMPLTYPE>

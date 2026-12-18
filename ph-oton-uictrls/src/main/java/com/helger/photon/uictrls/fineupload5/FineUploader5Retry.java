@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.jscode.JSAssocArray;
 
@@ -28,6 +29,7 @@ import com.helger.html.jscode.JSAssocArray;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Retry implements IFineUploader5Part
 {
   public static final int DEFAULT_RETRY_AUTO_ATTEMPT_DELAY = 5;

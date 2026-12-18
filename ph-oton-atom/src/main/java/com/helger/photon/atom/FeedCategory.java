@@ -18,12 +18,15 @@ package com.helger.photon.atom;
 
 import javax.xml.XMLConstants;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
 
+@NotThreadSafe
 public class FeedCategory extends AbstractFeedElement
 {
   private String m_sTerm;
@@ -88,7 +91,8 @@ public class FeedCategory extends AbstractFeedElement
     return m_sLabel;
   }
 
-  public IMicroElement getAsElement (final String sElementName)
+  @NonNull
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     if (StringHelper.isNotEmpty (m_sTerm))

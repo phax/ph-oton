@@ -22,9 +22,11 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.request.IHCRequestFieldMultiValue;
 import com.helger.web.scope.util.SessionBackedRequestFieldDataMultiValue;
 
+@Immutable
 public class SessionBackedRequestFieldMultiValue extends SessionBackedRequestFieldDataMultiValue implements
                                                  IHCRequestFieldMultiValue
 {

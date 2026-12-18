@@ -84,6 +84,7 @@ public interface IHCHasChildrenMutable <IMPLTYPE extends IHCHasChildrenMutable <
    */
   @Deprecated (forRemoval = false)
   @DevelopersNote ("Use addChild instead")
+  @NonNull
   default IMPLTYPE addChildren (@Nullable final CHILDTYPE aChild)
   {
     return addChild (aChild);

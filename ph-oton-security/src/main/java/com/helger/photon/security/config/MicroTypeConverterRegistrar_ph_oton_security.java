@@ -18,6 +18,7 @@ package com.helger.photon.security.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.photon.security.object.accarea.AccountingArea;
 import com.helger.photon.security.object.accarea.AccountingAreaMicroTypeConverter;
@@ -46,6 +47,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class MicroTypeConverterRegistrar_ph_oton_security implements IMicroTypeConverterRegistrarSPI
 {

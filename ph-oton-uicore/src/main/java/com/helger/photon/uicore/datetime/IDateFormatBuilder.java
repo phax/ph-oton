@@ -23,6 +23,7 @@ import java.time.LocalTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -37,6 +38,7 @@ public interface IDateFormatBuilder
    *         objects.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsList <Object> getAllInternalObjects ();
 
   @NonNull

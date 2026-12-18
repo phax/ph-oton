@@ -16,12 +16,15 @@
  */
 package com.helger.html.hc.impl;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * This class is an abstract HC node that represents a list of nodes without creating an HTML
  * element by itself.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCNodeList extends AbstractHCNodeList <HCNodeList>
 {
   public HCNodeList ()

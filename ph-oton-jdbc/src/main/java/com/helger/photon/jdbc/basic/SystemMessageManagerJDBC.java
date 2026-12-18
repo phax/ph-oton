@@ -22,6 +22,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.state.ESuccess;
@@ -43,6 +44,7 @@ import com.helger.photon.mgrs.sysmsg.SystemMessageData;
  * @author Philip Helger
  * @since 10.2.0
  */
+@ThreadSafe
 public class SystemMessageManagerJDBC extends AbstractJDBCEnabledManager implements ISystemMessageManager
 {
   private final String m_sTableName;

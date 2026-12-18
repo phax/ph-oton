@@ -20,9 +20,11 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.mgrs.sysmsg.ESystemMessageType;
 
+@NotThreadSafe
 public class HCSystemMessageTypeSelect extends AbstractHCExtSelect <HCSystemMessageTypeSelect>
 {
   public HCSystemMessageTypeSelect (@NonNull final RequestField aRF, @NonNull final Locale aDisplayLocale)

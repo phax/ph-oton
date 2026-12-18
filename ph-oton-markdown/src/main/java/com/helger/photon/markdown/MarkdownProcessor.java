@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingStringReader;
 import com.helger.base.io.stream.StreamHelper;
@@ -43,6 +44,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author René Jeschke &lt;rene_jeschke@yahoo.de&gt;
  */
+@NotThreadSafe
 public class MarkdownProcessor
 {
   /** The emitter. */

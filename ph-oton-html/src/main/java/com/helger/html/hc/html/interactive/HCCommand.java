@@ -19,6 +19,7 @@ package com.helger.html.hc.html.interactive;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.html.CHTMLAttributeValues;
@@ -30,6 +31,7 @@ import com.helger.html.hc.html.IHCHasState;
 import com.helger.url.ISimpleURL;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public class HCCommand extends AbstractHCElement <HCCommand> implements IHCHasState <HCCommand>
 {
   /** By default checked is disabled */

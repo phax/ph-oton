@@ -18,11 +18,14 @@ package com.helger.html.jscode;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Base class for numeric values
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractJSAtomNumeric extends AbstractJSExpression
 {
   /**

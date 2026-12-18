@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.string.StringParser;
 import com.helger.xml.microdom.IMicroElement;
@@ -30,6 +31,7 @@ import com.helger.xml.microdom.MicroElement;
 import com.helger.xml.microdom.convert.IMicroTypeConverter;
 import com.helger.xml.microdom.util.MicroHelper;
 
+@Immutable
 public final class SystemMigrationResultMicroTypeConverter implements IMicroTypeConverter <SystemMigrationResult>
 {
   private static final String ATTR_MIGRATION_ID = "id";

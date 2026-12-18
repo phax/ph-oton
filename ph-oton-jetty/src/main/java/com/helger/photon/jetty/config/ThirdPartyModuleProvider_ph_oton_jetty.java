@@ -18,7 +18,9 @@ package com.helger.photon.jetty.config;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.thirdparty.ELicense;
 import com.helger.base.thirdparty.IThirdPartyModule;
 import com.helger.base.thirdparty.IThirdPartyModuleProviderSPI;
@@ -30,6 +32,7 @@ import com.helger.base.version.Version;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class ThirdPartyModuleProvider_ph_oton_jetty implements IThirdPartyModuleProviderSPI
 {
@@ -43,6 +46,7 @@ public final class ThirdPartyModuleProvider_ph_oton_jetty implements IThirdParty
                                                                 .build ();
 
   @Nullable
+  @ReturnsMutableCopy
   public IThirdPartyModule [] getAllThirdPartyModules ()
   {
     return new IThirdPartyModule [] { JETTY };

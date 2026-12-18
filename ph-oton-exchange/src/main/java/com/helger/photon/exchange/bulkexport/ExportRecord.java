@@ -129,7 +129,7 @@ public class ExportRecord implements IExportRecord
   }
 
   @NonNull
-  public ExportRecord addField (final Boolean aValue)
+  public ExportRecord addField (@Nullable final Boolean aValue)
   {
     return addField (ExportRecordField.create (aValue));
   }

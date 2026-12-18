@@ -19,6 +19,9 @@ package com.helger.photon.uicore.page;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EContinue;
 import com.helger.html.hc.html.forms.HCHiddenField;
@@ -31,6 +34,7 @@ import com.helger.photon.uicore.css.CPageParam;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class WebPageCSRFHandler implements IWebPageCSRFHandler
 {
   public static final boolean DEFAULT_CSRF_PREVENTION_ENABLED = true;
@@ -41,7 +45,10 @@ public class WebPageCSRFHandler implements IWebPageCSRFHandler
    */
   public static final WebPageCSRFHandler INSTANCE = new WebPageCSRFHandler ();
 
+  private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private boolean m_bCSRFPreventionEnabled = DEFAULT_CSRF_PREVENTION_ENABLED;
+  @GuardedBy ("m_aRWLock")
   private ICSRFErrorHandler m_aErrorHdl = new LoggingCSRFErrorHandler ();
 
   protected WebPageCSRFHandler ()
@@ -49,34 +56,34 @@ public class WebPageCSRFHandler implements IWebPageCSRFHandler
 
   public final boolean isCSRFPreventionEnabled ()
   {
-    return m_bCSRFPreventionEnabled;
+    return m_aRWLock.readLockedBoolean (() -> m_bCSRFPreventionEnabled);
   }
 
   @NonNull
   public final WebPageCSRFHandler setCSRFPreventionEnabled (final boolean bCSRFPreventionEnabled)
   {
-    m_bCSRFPreventionEnabled = bCSRFPreventionEnabled;
+    m_aRWLock.writeLocked (() -> m_bCSRFPreventionEnabled = bCSRFPreventionEnabled);
     return this;
   }
 
   @NonNull
   public final ICSRFErrorHandler getCSRFErrorHandler ()
   {
-    return m_aErrorHdl;
+    return m_aRWLock.readLockedGet (() -> m_aErrorHdl);
   }
 
   @NonNull
   public final WebPageCSRFHandler setCSRFErrorHandler (@NonNull final ICSRFErrorHandler aErrorHdl)
   {
     ValueEnforcer.notNull (aErrorHdl, "ErrorHdl");
-    m_aErrorHdl = aErrorHdl;
+    m_aRWLock.writeLocked (() -> m_aErrorHdl = aErrorHdl);
     return this;
   }
 
   @NonNull
   public EContinue checkCSRFNonce (@NonNull final IWebPageExecutionContext aWPEC)
   {
-    if (m_bCSRFPreventionEnabled)
+    if (isCSRFPreventionEnabled ())
     {
       final CSRFSessionManager aCSRFSessionMgr = CSRFSessionManager.getInstance ();
       final String sRetrievedNonce = aWPEC.params ().getAsString (CPageParam.FIELD_NONCE);
@@ -85,7 +92,7 @@ public class WebPageCSRFHandler implements IWebPageCSRFHandler
       if (!bValid)
       {
         // CSRF failure!
-        m_aErrorHdl.onCSRFError (aWPEC, sRetrievedNonce, aCSRFSessionMgr.getNonce ());
+        getCSRFErrorHandler ().onCSRFError (aWPEC, sRetrievedNonce, aCSRFSessionMgr.getNonce ());
 
         // Create a new nonce after one failure
         // Important: this needs to be done BEFORE the nonce is emitted.
@@ -104,7 +111,7 @@ public class WebPageCSRFHandler implements IWebPageCSRFHandler
   @Nullable
   public HCHiddenField createCSRFNonceField ()
   {
-    if (m_bCSRFPreventionEnabled)
+    if (isCSRFPreventionEnabled ())
     {
       final CSRFSessionManager aCSRFSessionMgr = CSRFSessionManager.getInstance ();
       return new HCHiddenField (CPageParam.FIELD_NONCE, aCSRFSessionMgr.getNonce ());

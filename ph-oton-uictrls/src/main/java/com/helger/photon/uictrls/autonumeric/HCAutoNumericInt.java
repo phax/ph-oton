@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 
 /**
@@ -28,6 +29,7 @@ import com.helger.html.request.IHCRequestField;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCAutoNumericInt extends AbstractHCAutoNumeric <HCAutoNumericInt>
 {
   public HCAutoNumericInt (@Nullable final IHCRequestField aRF, @NonNull final Locale aDisplayLocale)

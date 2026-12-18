@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.db.jdbc.executor.DBExecutor;
 import com.helger.photon.jdbc.basic.LongRunningJobResultManagerJDBC;
@@ -38,6 +39,7 @@ import com.helger.photon.mgrs.sysmsg.ISystemMessageManager;
  * @author Philip Helger
  * @since 10.2.0
  */
+@Immutable
 public class PhotonBasicManagerFactoryJDBC implements PhotonBasicManager.IFactory
 {
   private final Supplier <? extends DBExecutor> m_aDBExecSupplier;

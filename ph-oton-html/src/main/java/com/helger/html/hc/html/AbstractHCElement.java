@@ -603,7 +603,7 @@ public abstract class AbstractHCElement <IMPLTYPE extends AbstractHCElement <IMP
   }
 
   @NonNull
-  public final IMPLTYPE setInputMode (final EHCInputMode eInputMode)
+  public final IMPLTYPE setInputMode (@Nullable final EHCInputMode eInputMode)
   {
     m_eInputMode = eInputMode;
     return thisAsT ();

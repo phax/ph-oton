@@ -19,7 +19,9 @@ package com.helger.html.js;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.system.ENewLineMode;
 
@@ -28,7 +30,7 @@ import com.helger.base.system.ENewLineMode;
  *
  * @author Philip Helger
  */
-@NotThreadSafe
+@ThreadSafe
 public final class JSWriterDefaultSettings
 {
   public static final boolean DEFAULT_INDENT_AND_ALIGN = true;
@@ -36,10 +38,16 @@ public final class JSWriterDefaultSettings
   public static final boolean DEFAULT_GENERATE_COMMENTS = false;
   public static final String DEFAULT_INDENT = "  ";
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bIndentAndAlign = DEFAULT_INDENT_AND_ALIGN;
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bGenerateTypeNames = DEFAULT_GENERATE_TYPE_NAMES;
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bGenerateComments = DEFAULT_GENERATE_COMMENTS;
+  @GuardedBy ("RW_LOCK")
   private static String s_sIndent = DEFAULT_INDENT;
+  @GuardedBy ("RW_LOCK")
   private static ENewLineMode s_eNewLineMode = ENewLineMode.DEFAULT;
 
   private JSWriterDefaultSettings ()
@@ -47,41 +55,43 @@ public final class JSWriterDefaultSettings
 
   public static void setToDefault ()
   {
-    s_bIndentAndAlign = DEFAULT_INDENT_AND_ALIGN;
-    s_bGenerateTypeNames = DEFAULT_GENERATE_TYPE_NAMES;
-    s_bGenerateComments = DEFAULT_GENERATE_COMMENTS;
-    s_sIndent = DEFAULT_INDENT;
-    s_eNewLineMode = ENewLineMode.DEFAULT;
+    RW_LOCK.writeLocked (() -> {
+      s_bIndentAndAlign = DEFAULT_INDENT_AND_ALIGN;
+      s_bGenerateTypeNames = DEFAULT_GENERATE_TYPE_NAMES;
+      s_bGenerateComments = DEFAULT_GENERATE_COMMENTS;
+      s_sIndent = DEFAULT_INDENT;
+      s_eNewLineMode = ENewLineMode.DEFAULT;
+    });
   }
 
   public static void setIndentAndAlign (final boolean bIndentAndAlign)
   {
-    s_bIndentAndAlign = bIndentAndAlign;
+    RW_LOCK.writeLocked (() -> s_bIndentAndAlign = bIndentAndAlign);
   }
 
   public static boolean isIndentAndAlign ()
   {
-    return s_bIndentAndAlign;
+    return RW_LOCK.readLockedBoolean (() -> s_bIndentAndAlign);
   }
 
   public static void setGenerateTypeNames (final boolean bGenerateTypeNames)
   {
-    s_bGenerateTypeNames = bGenerateTypeNames;
+    RW_LOCK.writeLocked (() -> s_bGenerateTypeNames = bGenerateTypeNames);
   }
 
   public static boolean isGenerateTypeNames ()
   {
-    return s_bGenerateTypeNames;
+    return RW_LOCK.readLockedBoolean (() -> s_bGenerateTypeNames);
   }
 
   public static void setGenerateComments (final boolean bGenerateComments)
   {
-    s_bGenerateComments = bGenerateComments;
+    RW_LOCK.writeLocked (() -> s_bGenerateComments = bGenerateComments);
   }
 
   public static boolean isGenerateComments ()
   {
-    return s_bGenerateComments;
+    return RW_LOCK.readLockedBoolean (() -> s_bGenerateComments);
   }
 
   /**
@@ -93,31 +103,35 @@ public final class JSWriterDefaultSettings
    */
   public static void setMinimumCodeSize (final boolean bMinimumCodeSize)
   {
-    setIndentAndAlign (!bMinimumCodeSize);
-    setGenerateTypeNames (!bMinimumCodeSize);
-    setGenerateComments (!bMinimumCodeSize);
+    RW_LOCK.writeLocked (() -> {
+      s_bIndentAndAlign = !bMinimumCodeSize;
+      s_bGenerateTypeNames = !bMinimumCodeSize;
+      s_bGenerateComments = !bMinimumCodeSize;
+    });
   }
 
   public static void setIndent (@NonNull @Nonempty final String sIndent)
   {
-    s_sIndent = ValueEnforcer.notEmpty (sIndent, "Indent");
+    ValueEnforcer.notEmpty (sIndent, "Indent");
+    RW_LOCK.writeLocked (() -> s_sIndent = sIndent);
   }
 
   @NonNull
   @Nonempty
   public static String getIndent ()
   {
-    return s_sIndent;
+    return RW_LOCK.readLockedGet (() -> s_sIndent);
   }
 
   public static void setNewLineMode (@NonNull final ENewLineMode eNewLineMode)
   {
-    s_eNewLineMode = ValueEnforcer.notNull (eNewLineMode, "NewLineMode");
+    ValueEnforcer.notNull (eNewLineMode, "NewLineMode");
+    RW_LOCK.writeLocked (() -> s_eNewLineMode = eNewLineMode);
   }
 
   @NonNull
   public static ENewLineMode getNewLineMode ()
   {
-    return s_eNewLineMode;
+    return RW_LOCK.readLockedGet (() -> s_eNewLineMode);
   }
 }

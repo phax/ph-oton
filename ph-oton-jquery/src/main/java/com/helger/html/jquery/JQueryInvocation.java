@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.jscode.AbstractJSInvocation;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSExpr;
@@ -30,6 +31,7 @@ import com.helger.html.jscode.JSFunction;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JQueryInvocation extends AbstractJSInvocation <JQueryInvocation> implements
                               IJQueryInvocationExtended <JQueryInvocation>
 {

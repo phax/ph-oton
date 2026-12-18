@@ -20,10 +20,12 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.security.object.AbstractBusinessObjectMicroTypeConverter;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
 
+@Immutable
 public final class TenantMicroTypeConverter extends AbstractBusinessObjectMicroTypeConverter <Tenant>
 {
   private static final String ATTR_DISPLAYNAME = "displayname";

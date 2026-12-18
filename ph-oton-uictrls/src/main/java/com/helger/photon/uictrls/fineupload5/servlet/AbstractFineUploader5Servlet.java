@@ -65,6 +65,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractFineUploader5Servlet implements IXServletSimpleHandler
 {
   @Immutable

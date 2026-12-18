@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.textlevel;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;SPAN&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCSpan extends AbstractHCSpan <HCSpan>
 {
   /**

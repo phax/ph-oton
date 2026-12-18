@@ -24,8 +24,10 @@ import org.apache.commons.net.ftp.FTPFileFilters;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
+@Immutable
 public final class FTPFileFilterFromIFilter implements FTPFileFilter
 {
   private final Predicate <FTPFile> m_aFilter;

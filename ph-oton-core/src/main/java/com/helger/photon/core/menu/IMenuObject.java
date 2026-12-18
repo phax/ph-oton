@@ -21,6 +21,7 @@ import java.io.Serializable;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.id.IHasID;
 import com.helger.typeconvert.collection.IAttributeContainerAny;
@@ -30,6 +31,7 @@ import com.helger.typeconvert.collection.IAttributeContainerAny;
  *
  * @author Philip Helger
  */
+@ChangeNextMajorRelease ("Move the setters to a new IMutableMenuObject")
 public interface IMenuObject extends IHasID <String>, Serializable
 {
   /**

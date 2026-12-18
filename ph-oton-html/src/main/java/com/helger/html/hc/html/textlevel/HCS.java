@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.textlevel;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -24,6 +25,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCS extends AbstractHCElementWithChildren <HCS>
 {
   /**

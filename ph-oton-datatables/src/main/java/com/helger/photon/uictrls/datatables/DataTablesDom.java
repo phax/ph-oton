@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
@@ -35,6 +36,7 @@ import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.css.ICSSClassProvider;
 
+@NotThreadSafe
 public class DataTablesDom implements ICloneable <DataTablesDom>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (DataTablesDom.class);

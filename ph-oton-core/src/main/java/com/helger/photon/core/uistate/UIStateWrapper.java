@@ -21,6 +21,7 @@ import java.io.Serializable;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -36,6 +37,7 @@ import com.helger.base.type.ObjectType;
  * @param <T>
  *        Wrapped object data type
  */
+@Immutable
 public class UIStateWrapper <T extends Serializable> implements IHasUIState
 {
   private final ObjectType m_aObjectType;

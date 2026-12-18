@@ -29,7 +29,6 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.BasicThreadFactoryBuilder;
-import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.commons.concurrent.collector.ConcurrentCollectorMultiple;
@@ -54,7 +53,6 @@ public class AsynchronousAuditor extends AbstractAuditor
                                                                                       .build ();
   private static final Logger LOGGER = LoggerFactory.getLogger (AsynchronousAuditor.class);
 
-  private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
   private final ConcurrentCollectorMultiple <IAuditItem> m_aCollector;
   private final ExecutorService m_aSenderThreadPool;
   // Bound to the life time of this auditor - must not be a static field

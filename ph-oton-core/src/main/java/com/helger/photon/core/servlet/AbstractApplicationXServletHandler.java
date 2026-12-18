@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.state.EContinue;
@@ -42,6 +43,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractApplicationXServletHandler implements IXServletSimpleHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AbstractApplicationXServletHandler.class);

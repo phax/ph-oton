@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  * @since 8.1.4
  */
+@Immutable
 public class LoggingAPIPathAmbiguityResolver implements IAPIPathAmbiguityResolver
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingAPIPathAmbiguityResolver.class);

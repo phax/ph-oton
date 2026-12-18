@@ -358,7 +358,7 @@ public class HCConversionSettings implements IHCConversionSettings
    * Set the global customizer to be used to globally customize created elements.
    *
    * @param aCustomizer
-   *        The customizer to be used. May not be <code>null</code>.
+   *        The customizer to be used. May be <code>null</code>.
    * @return this
    */
   @NonNull
@@ -426,6 +426,7 @@ public class HCConversionSettings implements IHCConversionSettings
     return this;
   }
 
+  @NonNull
   @OverridingMethodsMustInvokeSuper
   public HCConversionSettings setToOptimized ()
   {

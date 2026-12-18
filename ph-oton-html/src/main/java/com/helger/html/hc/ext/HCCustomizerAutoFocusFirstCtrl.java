@@ -18,6 +18,7 @@ package com.helger.html.hc.ext;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EContinue;
 import com.helger.base.wrapper.Wrapper;
 import com.helger.html.EHTMLVersion;
@@ -35,6 +36,7 @@ import com.helger.html.hc.impl.AbstractHCCustomizer;
  *
  * @author Philip Helger
  */
+@Immutable
 public class HCCustomizerAutoFocusFirstCtrl extends AbstractHCCustomizer
 {
   public HCCustomizerAutoFocusFirstCtrl ()

@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.rt.StackTraceHelper;
@@ -39,6 +40,7 @@ import com.helger.photon.core.EPhotonCoreText;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class UIInternalErrorHandler implements IUIInternalErrorHandler
 {
   private final IHCNodeWithChildren <?> m_aParentNode;

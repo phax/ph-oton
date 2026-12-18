@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -57,6 +58,7 @@ import com.helger.photon.uictrls.datatables.column.DataTablesColumnDef;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class DataTablesServerData implements IHasUIState
 {
   public static final ObjectType OT_DATATABLES = new ObjectType ("datatables");
@@ -188,7 +190,7 @@ public final class DataTablesServerData implements IHasUIState
    * @param aConsumer
    *        Consumer to be invoked for each row. May not be <code>null</code>.
    */
-  public void forEachRow (final Consumer <? super DataTablesServerDataRow> aConsumer)
+  public void forEachRow (@NonNull final Consumer <? super DataTablesServerDataRow> aConsumer)
   {
     m_aRWLock.readLocked (() -> m_aRows.forEach (aConsumer));
   }

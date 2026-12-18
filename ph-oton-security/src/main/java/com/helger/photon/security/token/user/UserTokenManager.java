@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
@@ -43,6 +44,7 @@ import com.helger.photon.security.user.IUser;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class UserTokenManager extends AbstractPhotonMapBasedWALDAO <IUserToken, UserToken> implements IUserTokenManager
 {
   private final CallbackList <IUserTokenModificationCallback> m_aCallbacks = new CallbackList <> ();

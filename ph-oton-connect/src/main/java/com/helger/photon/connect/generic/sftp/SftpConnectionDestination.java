@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.network.port.CNetworkPort;
@@ -36,6 +37,7 @@ import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Session;
 
+@Immutable
 public final class SftpConnectionDestination implements ISftpConnectionDestination
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SftpConnectionDestination.class);

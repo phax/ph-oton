@@ -23,6 +23,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.request.IHCRequestField;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
@@ -34,6 +35,7 @@ import com.helger.text.compare.ComparatorHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCUserSelect extends AbstractHCExtSelect <HCUserSelect>
 {
   public static final Function <? super IUser, String> DEFAULT_DISPLAY_TEXT_PROVIDER = aUser -> aUser.getDisplayName () +

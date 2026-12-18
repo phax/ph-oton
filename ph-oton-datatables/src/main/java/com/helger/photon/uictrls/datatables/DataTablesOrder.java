@@ -19,11 +19,13 @@ package com.helger.photon.uictrls.datatables;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.compare.ESortOrder;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.jscode.JSArray;
 
+@NotThreadSafe
 public class DataTablesOrder
 {
   private final ICommonsList <DataTablesOrderColumn> m_aColumns = new CommonsArrayList <> ();

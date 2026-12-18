@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.EHTMLElement;
 import com.helger.html.css.ICSSClassProvider;
@@ -26,6 +27,7 @@ import com.helger.html.hc.ext.HCHasCSSClasses;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSAssocArray;
 
+@NotThreadSafe
 public class DTPButtonsDomCollection
 {
   /**

@@ -95,7 +95,7 @@ public final class PhotonMetaElements
    * Unregister an existing meta element for global scope.
    *
    * @param sMetaElementName
-   *        The meta element name to be removed. May not be <code>null</code>.
+   *        The meta element name to be removed. May be <code>null</code>.
    */
   public static void unregisterMetaElementForGlobal (@Nullable final String sMetaElementName)
   {
@@ -164,7 +164,7 @@ public final class PhotonMetaElements
    * Unregister an existing meta element only from this request
    *
    * @param sMetaElementName
-   *        The name of the meta element to be removed. May not be <code>null</code>.
+   *        The name of the meta element to be removed. May be <code>null</code>.
    */
   public static void unregisterMetaElementFromThisRequest (@Nullable final String sMetaElementName)
   {

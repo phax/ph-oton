@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -51,6 +52,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCHead extends AbstractHCElement <HCHead>
 {
   private String m_sProfile;

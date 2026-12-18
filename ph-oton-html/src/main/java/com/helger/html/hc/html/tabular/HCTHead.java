@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.tabular;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
 /**
@@ -23,6 +24,7 @@ import com.helger.html.EHTMLElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCTHead extends AbstractHCTablePart <HCTHead>
 {
   public HCTHead ()

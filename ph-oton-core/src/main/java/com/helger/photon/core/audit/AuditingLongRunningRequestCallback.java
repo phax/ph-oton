@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.photon.audit.AuditHelper;
 import com.helger.web.scope.IRequestWebScope;
@@ -31,6 +32,7 @@ import com.helger.xservlet.requesttrack.ILongRunningRequestCallback;
  * @author Philip Helger
  * @since 4.0.0
  */
+@Immutable
 public class AuditingLongRunningRequestCallback implements ILongRunningRequestCallback
 {
   public static final AuditingLongRunningRequestCallback INSTANCE = new AuditingLongRunningRequestCallback ();

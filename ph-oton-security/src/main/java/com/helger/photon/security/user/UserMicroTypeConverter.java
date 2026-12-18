@@ -22,6 +22,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
@@ -37,6 +38,7 @@ import com.helger.xml.microdom.MicroElement;
 import com.helger.xml.microdom.MicroQName;
 import com.helger.xml.microdom.util.MicroHelper;
 
+@Immutable
 public final class UserMicroTypeConverter extends AbstractBusinessObjectMicroTypeConverter <User>
 {
   private static final IMicroQName ATTR_DESIREDLOCALE = new MicroQName ("desiredlocale");

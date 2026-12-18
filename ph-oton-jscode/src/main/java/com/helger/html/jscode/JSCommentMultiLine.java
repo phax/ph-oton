@@ -21,6 +21,8 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -36,6 +38,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSCommentMultiLine extends JSCommentPart implements IJSGeneratable
 {
   private static final String INDENT = " *     ";
@@ -125,6 +128,7 @@ public class JSCommentMultiLine extends JSCommentPart implements IJSGeneratable
    * @return XDoclect to be filled
    */
   @NonNull
+  @ReturnsMutableObject
   public ICommonsMap <String, String> addXdoclet (@NonNull final String sName)
   {
     ValueEnforcer.notNull (sName, "Name");
@@ -142,6 +146,7 @@ public class JSCommentMultiLine extends JSCommentPart implements IJSGeneratable
    * @return XDoclect to be filled
    */
   @NonNull
+  @ReturnsMutableObject
   public ICommonsMap <String, String> addXdoclet (@NonNull final String sName,
                                                   @NonNull final Map <String, String> aAttributes)
   {
@@ -162,6 +167,7 @@ public class JSCommentMultiLine extends JSCommentPart implements IJSGeneratable
    * @return XDoclect to be filled
    */
   @NonNull
+  @ReturnsMutableObject
   public ICommonsMap <String, String> addXdoclet (@NonNull final String sName,
                                                   @NonNull final String sAttributeName,
                                                   @NonNull final String sAttributeValue)

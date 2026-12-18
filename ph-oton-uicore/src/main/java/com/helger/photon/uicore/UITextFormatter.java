@@ -65,7 +65,7 @@ public final class UITextFormatter
    * @return A slightly beautified version.
    */
   @NonNull
-  public static IHCNode getToStringContent (final Object aValue)
+  public static IHCNode getToStringContent (@Nullable final Object aValue)
   {
     final String sOrigValue = String.valueOf (aValue);
     if (StringHelper.startsWith (sOrigValue, '[') && StringHelper.endsWith (sOrigValue, ']'))

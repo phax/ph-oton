@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.string.StringHelper;
 import com.helger.html.jscode.JSAssocArray;
@@ -34,6 +35,7 @@ import com.helger.html.jscode.JSAssocArray;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ColorBoxOptions
 {
   public static final boolean DEFAULT_PHOTO = false;

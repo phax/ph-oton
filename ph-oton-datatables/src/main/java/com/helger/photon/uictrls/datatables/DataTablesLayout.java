@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsHashMap;
@@ -34,6 +35,7 @@ import com.helger.html.jscode.JSExpr;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataTablesLayout implements ICloneable <DataTablesLayout>
 {
   public enum EPlace

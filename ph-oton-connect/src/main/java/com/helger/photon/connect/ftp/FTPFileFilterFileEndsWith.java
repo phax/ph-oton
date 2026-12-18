@@ -22,8 +22,10 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
+@Immutable
 public final class FTPFileFilterFileEndsWith implements FTPFileFilter
 {
   private final String m_sEnd;

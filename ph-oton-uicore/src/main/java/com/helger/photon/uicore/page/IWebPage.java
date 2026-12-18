@@ -48,7 +48,7 @@ public interface IWebPage <WPECTYPE extends IWebPageExecutionContext> extends IP
    * application creates them with a custom page ID.
    *
    * @return The help ID of the page. May neither be <code>null</code> nor empty.
-   * @since 10.10.1
+   * @since 10.11.0
    */
   @NonNull
   @Nonempty

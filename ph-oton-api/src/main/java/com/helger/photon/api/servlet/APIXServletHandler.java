@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.numeric.mutable.MutableInt;
 import com.helger.base.reflection.GenericReflection;
@@ -49,6 +50,7 @@ import jakarta.servlet.http.HttpServletRequest;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class APIXServletHandler implements IXServletSimpleHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (APIXServletHandler.class);

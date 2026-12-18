@@ -27,11 +27,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.security.authentication.credentials.IAuthCredentials;
 import com.helger.security.authentication.credentials.usernamepw.IUserNamePasswordCredentials;
 
+@Immutable
 public final class FftpConnectionDestination implements IFtpConnectionDestination
 {
   private static final boolean DEFAULT_ENTER_LOCAL_PASSIVE_MODE = false;

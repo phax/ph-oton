@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.css.propertyvalue.CCSSValue;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jquery.JQuery;
@@ -42,6 +43,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesJSPathProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataTablesPluginScroller extends AbstractDataTablesPlugin
 {
   public static final String PLUGIN_NAME = "scroller";

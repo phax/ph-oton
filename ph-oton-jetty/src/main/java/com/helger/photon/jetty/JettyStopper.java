@@ -28,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -35,6 +36,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class JettyStopper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (JettyStopper.class);

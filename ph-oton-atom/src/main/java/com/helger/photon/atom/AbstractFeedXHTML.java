@@ -21,6 +21,7 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.html.CHTMLDocTypes;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.IMicroNode;
 import com.helger.xml.microdom.MicroElement;
 
+@NotThreadSafe
 public abstract class AbstractFeedXHTML extends AbstractFeedElement
 {
   // Feed XML always as XHTML 1.1
@@ -61,7 +63,8 @@ public abstract class AbstractFeedXHTML extends AbstractFeedElement
     return m_aDiv;
   }
 
-  public final IMicroElement getAsElement (final String sElementName)
+  @NonNull
+  public final IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     aElement.setAttribute ("type", getType ());

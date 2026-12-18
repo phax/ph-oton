@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -41,6 +42,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FeedEntry extends AbstractFeedElement
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (FeedEntry.class);
@@ -201,7 +203,8 @@ public class FeedEntry extends AbstractFeedElement
     return m_aUpdated;
   }
 
-  public IMicroElement getAsElement (final String sElementName)
+  @NonNull
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     for (final IFeedElement aAuthor : m_aAuthors)

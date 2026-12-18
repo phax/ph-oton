@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.sections;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;H1&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCH1 extends AbstractHCH1 <HCH1>
 {
   /**

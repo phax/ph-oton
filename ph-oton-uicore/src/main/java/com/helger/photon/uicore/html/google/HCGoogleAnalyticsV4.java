@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.annotation.OutOfBandNode;
@@ -43,6 +44,7 @@ import com.helger.url.SimpleURL;
  * @author Philip Helger
  * @since 8.4.1
  */
+@NotThreadSafe
 @OutOfBandNode
 public class HCGoogleAnalyticsV4 extends AbstractHCScriptInline <HCGoogleAnalyticsV4>
 {

@@ -74,14 +74,31 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 ## News and noteworthy
 
-v10.10.1 - work in progress
+v10.11.0 - work in progress
 * Requires at least ph-commons 12.9.2
 * `CPhotonVersion` now reads the version via `BuildVersionInfo` from ph-commons
 * Documented that the characters a user setting value may contain depend on the storage, in `IUserSettingsManager` and in the [database documentation](docs/README.md).
 * Added the composite help provider `WebPageHelpProviderList`, that asks several `IWebPageHelpProvider`s in order and uses the first help found, so that libraries can ship help texts for their own pages.
   See [#63](https://github.com/phax/ph-oton/issues/63)
 * Added `IWebPage.getHelpID ()` (default: the page ID), which `AbstractWebPage` now uses to look up the page help.
-
+* **Breaking SQL schema change**: the tables `sys_migration` and `sys_message` get the surrogate primary key column `id`, so that every table has a primary key (needed e.g. for MySQL InnoDB Cluster / Group Replication).
+  Run the new Flyway migration `V5__sys_tables_add_primary_key.sql` of your database, see the [database documentation](docs/README.md).
+* The database documentation now recommends creating a MySQL / MariaDB database with `DEFAULT CHARACTER SET utf8mb4`
+* The Oracle demo scripts in `docs/flyway/oracle` now call the audit table `audit_log`, because `AUDIT` is an Oracle reserved word; use a table name customizer for `AuditorJDBC` on Oracle
+* `RoleManager` (XML backend) now soft-deletes roles like all other business objects and like `RoleManagerJDBC`, instead of removing them from the file. A deleted role stays available via `getRoleOfID` with `isDeleted () == true`.
+* Fixed the default audit event ID provider of `AuditDefaultSettings`, which returned the same ID for every event
+* `WebPageCSRFHandler` is now thread-safe
+* `ConfigurationFileManager`, `CaptchaStateSessionSingleton`, `AbstractAuditor`, `AuditSettings`, `JSWriterDefaultSettings`, `HCFormLabelHelper` and `DataTablesSettings` are now thread-safe
+* `AbstractAuditor` and `AuditSettings` have a new protected `m_aRWLock`; `AsynchronousAuditor` now uses the one of `AbstractAuditor`
+* `PhotonSecurityManager.setFactory` and `PhotonBasicManager.setFactory` are now thread-safe
+* `HCSettings.setDefaultHTMLVersion` now updates the conversion settings under the lock
+* `JettyRunner` now uses a `SimpleLock` instead of `synchronized` methods
+* `AuditEventBuilder` and `JQueryAjaxBuilder` now implement `IBuilder`
+* `IDataTablesPlugin` now extends `IHasName`
+* `ELoginResult` now implements `IHasID <String>` (the IDs equal the constant names) and has `getFromIDOrNull`; the login telemetry uses the ID
+* Added `getFromIDOrNull` to `EAutoNumericLeadingZero` and `EAutoNumericRoundingMode`
+* `PathDescriptorHelper.getCleanPathParts` now returns an `ICommonsList` instead of a `List`
+* Added the missing `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` annotations to all public classes and missing nullability annotations
 v10.10.0 - 2026-12-09
 * Added a guide on [running ph-oton on Spring Boot](docs/spring-boot.md) with embedded Tomcat.
   See [#60](https://github.com/phax/ph-oton/issues/60)

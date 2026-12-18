@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.EHTMLElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCMenu extends AbstractHCList <HCMenu, HCLI>
 {
   public HCMenu ()

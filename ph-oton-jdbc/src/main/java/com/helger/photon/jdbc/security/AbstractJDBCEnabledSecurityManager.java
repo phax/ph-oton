@@ -22,6 +22,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.CollectionHelper;
@@ -45,6 +46,7 @@ import com.helger.json.serialize.JsonReader;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public abstract class AbstractJDBCEnabledSecurityManager extends AbstractJDBCEnabledManager
 {
   protected AbstractJDBCEnabledSecurityManager (@NonNull final Supplier <? extends DBExecutor> aDBExecSupplier)
@@ -68,6 +70,7 @@ public abstract class AbstractJDBCEnabledSecurityManager extends AbstractJDBCEna
   }
 
   @Nullable
+  @ReturnsMutableCopy
   protected static final ICommonsOrderedMap <String, String> attrsToMap (@Nullable final String sAttrs)
   {
     if (StringHelper.isEmpty (sAttrs))
@@ -91,6 +94,7 @@ public abstract class AbstractJDBCEnabledSecurityManager extends AbstractJDBCEna
   }
 
   @Nullable
+  @ReturnsMutableCopy
   protected static final ICommonsSet <String> idsToSet (@Nullable final String sIDs)
   {
     if (StringHelper.isEmpty (sIDs))

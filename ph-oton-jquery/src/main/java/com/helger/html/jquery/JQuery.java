@@ -617,11 +617,13 @@ public final class JQuery
       m_aAnonFunction = aAnonFunction;
     }
 
+    @NonNull
     public JQueryInvocation getInvocation ()
     {
       return m_aInvocation;
     }
 
+    @NonNull
     public JSAnonymousFunction getAnonFunction ()
     {
       return m_aAnonFunction;

@@ -16,6 +16,9 @@
  */
 package com.helger.html.hc.html.script;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public class HCCanvas extends AbstractHCCanvas <HCCanvas>
 {
   public HCCanvas ()

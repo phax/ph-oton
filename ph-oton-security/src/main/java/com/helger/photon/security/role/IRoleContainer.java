@@ -17,6 +17,7 @@
 package com.helger.photon.security.role;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -55,5 +56,5 @@ public interface IRoleContainer
    * @return <code>true</code> if the role is contained in this container, <code>false</code>
    *         otherwise.
    */
-  boolean containsRoleID (String sRoleID);
+  boolean containsRoleID (@Nullable String sRoleID);
 }

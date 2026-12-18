@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.grouping;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;LI&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCLI extends AbstractHCLI <HCLI>
 {
   /**

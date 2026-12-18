@@ -23,6 +23,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.collection.commons.CommonsLinkedHashMap;
 import com.helger.collection.commons.ICommonsOrderedMap;
@@ -40,6 +41,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * @param <T>
  *        Data type to handle. Must extend {@link IBusinessObject}
  */
+@Immutable
 public abstract class AbstractBusinessObjectMicroTypeConverter <T extends IBusinessObject> implements
                                                                IMicroTypeConverter <T>
 {

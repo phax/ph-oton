@@ -16,9 +16,11 @@
  */
 package com.helger.html.hc.html.textlevel;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
+@NotThreadSafe
 public class HCMark extends AbstractHCElementWithChildren <HCMark>
 {
   public HCMark ()

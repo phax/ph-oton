@@ -26,6 +26,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -41,6 +42,7 @@ import com.helger.xml.microdom.util.XMLMapHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class BuildInfo implements IGetterByKeyTrait <String>
 {
   /**
@@ -191,6 +193,7 @@ public final class BuildInfo implements IGetterByKeyTrait <String>
     return getAsString ("build.plugin." + nIndex + ".configuration");
   }
 
+  @Nullable
   @SinceBuildInfoV2
   public String getBuildPluginKey (@Nonnegative final int nIndex)
   {

@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.base.string.StringHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractFeedElement implements IFeedElement
 {
   private String m_sContentLanguage;

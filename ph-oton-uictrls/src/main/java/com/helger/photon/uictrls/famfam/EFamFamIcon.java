@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.famfam;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.css.DefaultCSSClassProvider;
@@ -1106,6 +1107,7 @@ public enum EFamFamIcon implements IIcon
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <ICSSPathProvider> getAllCSSFiles ()
   {
     return new CommonsArrayList <> (EUICtrlsCSSPathProvider.FAMFAM_ICONS);

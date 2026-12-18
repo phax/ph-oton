@@ -19,6 +19,7 @@ package com.helger.photon.uicore.html.google;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
@@ -44,6 +45,7 @@ import com.helger.photon.app.html.PhotonJS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCReCaptchaInvisible extends AbstractHCButton <HCReCaptchaInvisible>
 {
   public static final ICSSClassProvider CSS_G_RECAPTCHA = DefaultCSSClassProvider.create ("g-recaptcha");

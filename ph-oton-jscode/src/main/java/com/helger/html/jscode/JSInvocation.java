@@ -20,12 +20,14 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * Object invocation
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSInvocation extends AbstractJSInvocation <JSInvocation>
 {
   /**

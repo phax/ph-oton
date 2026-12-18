@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.dao.DAOException;
 import com.helger.db.api.EDatabaseSystemType;
@@ -45,6 +46,7 @@ import com.helger.photon.security.usersettings.IUserSettingsManager;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PhotonSecurityManagerFactoryJDBC implements PhotonSecurityManager.IFactory
 {
   private final Supplier <? extends DBExecutor> m_aDBExecSupplier;

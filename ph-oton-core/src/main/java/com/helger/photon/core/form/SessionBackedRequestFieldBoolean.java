@@ -19,6 +19,7 @@ package com.helger.photon.core.form;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.request.IHCRequestFieldBoolean;
@@ -30,6 +31,7 @@ import com.helger.web.scope.IRequestParamContainer;
  * @author Philip Helger
  * @since 8.2.4
  */
+@Immutable
 public class SessionBackedRequestFieldBoolean extends SessionBackedRequestField implements IHCRequestFieldBoolean
 {
   private final boolean m_bDefaultValue;

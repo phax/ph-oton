@@ -20,6 +20,7 @@ import java.io.Serializable;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import com.helger.collection.commons.ICommonsOrderedMap;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PathMatchingResult implements Serializable
 {
   public static final PathMatchingResult NO_MATCH = new PathMatchingResult ();

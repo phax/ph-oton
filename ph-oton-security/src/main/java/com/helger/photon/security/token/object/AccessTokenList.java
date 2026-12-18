@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
@@ -40,6 +41,7 @@ import com.helger.photon.security.token.accesstoken.IAccessToken;
  * @author Philip Helger
  * @since 8.4.5
  */
+@NotThreadSafe
 public class AccessTokenList implements IAccessTokenList
 {
   private final ICommonsList <AccessToken> m_aAccessTokens;

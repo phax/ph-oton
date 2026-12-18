@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
@@ -44,6 +45,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploaderBasic
 {
   public static final boolean DEFAULT_DEBUG = false;
@@ -621,6 +623,7 @@ public class FineUploaderBasic
     return this;
   }
 
+  @Nullable
   public String getRetryPreventRetryResponseProperty ()
   {
     return m_sRetryPreventRetryResponseProperty;

@@ -18,6 +18,7 @@ package com.helger.photon.markdown;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCConversionSettings;
 import com.helger.html.hc.impl.HCNodeList;
@@ -28,6 +29,7 @@ import com.helger.html.hc.render.HCRenderer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MarkdownProcessingResult
 {
   private final HCNodeList m_aNodeList;

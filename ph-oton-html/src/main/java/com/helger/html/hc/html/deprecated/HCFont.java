@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.deprecated;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -24,6 +25,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @Deprecated (forRemoval = false)
 public class HCFont extends AbstractHCElementWithChildren <HCFont>
 {

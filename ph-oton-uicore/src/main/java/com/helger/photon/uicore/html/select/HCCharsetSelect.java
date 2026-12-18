@@ -23,6 +23,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.html.request.IHCRequestField;
 
@@ -31,6 +32,7 @@ import com.helger.html.request.IHCRequestField;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCharsetSelect extends AbstractHCExtSelect <HCCharsetSelect>
 {
   public HCCharsetSelect (@NonNull final IHCRequestField aRF,

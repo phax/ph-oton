@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.state.EContinue;
 import com.helger.io.file.FilenameHelper;
@@ -36,6 +37,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
 import jakarta.servlet.http.HttpServletResponse;
 
+@NotThreadSafe
 public class ResourceBundleDeliveryHttpHandler extends AbstractObjectDeliveryHttpHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ResourceBundleDeliveryHttpHandler.class);

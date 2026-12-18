@@ -19,6 +19,7 @@ package com.helger.html.jscode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.js.IJSWriterSettings;
@@ -30,6 +31,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author boris
  */
+@Immutable
 public class JSDebugger extends AbstractJSStatement
 {
   public void state (@NonNull final JSFormatter aFormatter)

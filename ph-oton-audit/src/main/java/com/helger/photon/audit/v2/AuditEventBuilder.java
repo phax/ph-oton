@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
@@ -40,7 +41,7 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  * @author Philip Helger
  */
 @NotThreadSafe
-public class AuditEventBuilder
+public class AuditEventBuilder implements IBuilder <AuditEvent>
 {
   // Avoid constructing settings every time
   private IAuditSettings m_aSettings = AuditSettings.DEFAULT_INSTANCE;

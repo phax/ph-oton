@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.grouping;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;ol&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCOL extends AbstractHCOL <HCOL>
 {
   public HCOL ()

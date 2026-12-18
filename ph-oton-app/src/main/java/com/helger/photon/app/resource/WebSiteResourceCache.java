@@ -50,7 +50,7 @@ public final class WebSiteResourceCache
   @GuardedBy ("RW_LOCK")
   private static boolean s_bCacheEnabled = !GlobalDebug.isDebugMode ();
   @GuardedBy ("RW_LOCK")
-  private static final ICommonsMap <String, WebSiteResource> s_aMap = new CommonsHashMap <> ();
+  private static final ICommonsMap <String, WebSiteResource> RESOURCE_MAP = new CommonsHashMap <> ();
 
   @PresentForCodeCoverage
   private static final WebSiteResourceCache INSTANCE = new WebSiteResourceCache ();
@@ -129,7 +129,7 @@ public final class WebSiteResourceCache
     final String sCacheKey = eResourceType.getID () + "-" + sPath;
 
     // Entry already existing?
-    final WebSiteResource ret = RW_LOCK.readLockedGet (() -> s_aMap.get (sCacheKey));
+    final WebSiteResource ret = RW_LOCK.readLockedGet (() -> RESOURCE_MAP.get (sCacheKey));
     if (ret != null)
     {
       WebSiteResourceTelemetry.onCacheAccess (eResourceType, true);
@@ -139,7 +139,7 @@ public final class WebSiteResourceCache
     WebSiteResourceTelemetry.onCacheAccess (eResourceType, false);
 
     // Try again in write lock
-    return RW_LOCK.writeLockedGet (() -> s_aMap.computeIfAbsent (sCacheKey,
+    return RW_LOCK.writeLockedGet (() -> RESOURCE_MAP.computeIfAbsent (sCacheKey,
                                                                  k -> new WebSiteResource (eResourceType,
                                                                                            sPath,
                                                                                            aCharset)));
@@ -154,7 +154,7 @@ public final class WebSiteResourceCache
 
     final String sCacheKey = eType.getID () + "-" + sPath;
 
-    return RW_LOCK.writeLockedGet (() -> s_aMap.removeObject (sCacheKey));
+    return RW_LOCK.writeLockedGet (() -> RESOURCE_MAP.removeObject (sCacheKey));
   }
 
   /**
@@ -165,6 +165,6 @@ public final class WebSiteResourceCache
   @NonNull
   public static EChange clearCache ()
   {
-    return RW_LOCK.writeLockedGet (s_aMap::removeAll);
+    return RW_LOCK.writeLockedGet (RESOURCE_MAP::removeAll);
   }
 }

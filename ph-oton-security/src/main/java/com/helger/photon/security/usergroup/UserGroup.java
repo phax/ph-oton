@@ -143,7 +143,7 @@ public class UserGroup extends AbstractBusinessObject implements IUserGroup
     return m_aUserIDs.getClone ();
   }
 
-  public boolean containsUserID (final String sUserID)
+  public boolean containsUserID (@Nullable final String sUserID)
   {
     return m_aUserIDs.contains (sUserID);
   }
@@ -190,7 +190,7 @@ public class UserGroup extends AbstractBusinessObject implements IUserGroup
     return m_aRoleIDs.getClone ();
   }
 
-  public boolean containsRoleID (final String sRoleID)
+  public boolean containsRoleID (@Nullable final String sRoleID)
   {
     return m_aRoleIDs.contains (sRoleID);
   }

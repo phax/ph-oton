@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.CHTMLAttributeValues;
 import com.helger.html.CHTMLAttributes;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCHR extends AbstractHCElement <HCHR>
 {
   /** By default a shade is present */

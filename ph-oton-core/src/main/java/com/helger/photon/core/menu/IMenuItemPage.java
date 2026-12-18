@@ -19,6 +19,7 @@ package com.helger.photon.core.menu;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.photon.core.page.IPage;
 
 /**
@@ -26,6 +27,7 @@ import com.helger.photon.core.page.IPage;
  *
  * @author Philip Helger
  */
+@ChangeNextMajorRelease ("Move the setters to a new IMutableMenuItemPage")
 public interface IMenuItemPage extends IMenuItem
 {
   /**

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.security.token.revocation.RevocationStatus;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.IMicroQName;
@@ -35,6 +36,7 @@ import com.helger.xml.microdom.convert.MicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AccessTokenMicroTypeConverter implements IMicroTypeConverter <AccessToken>
 {
   private static final IMicroQName ATTR_TOKEN_STRING = new MicroQName ("tokenstring");

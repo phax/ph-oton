@@ -29,6 +29,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -41,6 +43,7 @@ import com.helger.datetime.format.PDTFromString;
 import com.helger.datetime.zone.PDTConfig;
 import com.helger.text.compare.ComparatorHelper;
 
+@NotThreadSafe
 public final class DateFormatBuilder implements IDateFormatBuilder
 {
   private final ICommonsList <Object> m_aList = new CommonsArrayList <> ();
@@ -78,6 +81,7 @@ public final class DateFormatBuilder implements IDateFormatBuilder
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <Object> getAllInternalObjects ()
   {
     return m_aList.getClone ();

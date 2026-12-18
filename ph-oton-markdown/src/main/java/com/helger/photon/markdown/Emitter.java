@@ -101,7 +101,7 @@ final class Emitter
    * @param aLinkRef
    *        The LinkRef.
    */
-  public void addLinkRef (@NonNull final String sKey, final LinkRef aLinkRef)
+  public void addLinkRef (@NonNull final String sKey, @NonNull final LinkRef aLinkRef)
   {
     m_aLinkRefs.put (sKey.toLowerCase (Locale.US), aLinkRef);
   }
@@ -114,7 +114,7 @@ final class Emitter
    * @param aRoot
    *        The Block to process.
    */
-  public void emit (final MarkdownHCStack aOut, final Block aRoot)
+  public void emit (@NonNull final MarkdownHCStack aOut, @NonNull final Block aRoot)
   {
     aRoot.removeSurroundingEmptyLines ();
     final IMarkdownDecorator aDecorator = m_aConfig.getDecorator ();

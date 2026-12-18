@@ -21,10 +21,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.ajax.IAjaxInvoker;
 import com.helger.photon.ajax.executor.IAjaxExecutor;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@Immutable
 public class LoggingAjaxLongRunningExecutionCallback implements IAjaxLongRunningExecutionCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingAjaxLongRunningExecutionCallback.class);

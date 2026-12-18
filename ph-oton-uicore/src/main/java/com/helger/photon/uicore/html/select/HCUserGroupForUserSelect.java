@@ -21,6 +21,7 @@ import java.util.Collection;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.name.IHasName;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.hc.html.forms.HCOption;
@@ -33,6 +34,7 @@ import com.helger.photon.security.usergroup.IUserGroup;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCUserGroupForUserSelect extends AbstractHCExtSelect <HCUserGroupForUserSelect>
 {
   public HCUserGroupForUserSelect (@NonNull final RequestField aRF,

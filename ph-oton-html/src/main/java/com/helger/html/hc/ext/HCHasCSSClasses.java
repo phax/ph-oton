@@ -19,6 +19,7 @@ package com.helger.html.hc.ext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -34,6 +35,7 @@ import com.helger.html.hc.html.IHCHasCSSClasses;
  * @author Philip Helger
  * @since 4.5.2
  */
+@NotThreadSafe
 public class HCHasCSSClasses implements IHCHasCSSClasses <HCHasCSSClasses>
 {
   private ICommonsOrderedSet <ICSSClassProvider> m_aCSSClassProviders;

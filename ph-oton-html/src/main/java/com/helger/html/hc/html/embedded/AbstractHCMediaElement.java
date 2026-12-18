@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.CHTMLAttributeValues;
@@ -32,6 +33,7 @@ import com.helger.html.hc.html.IHCMediaElementChild;
 import com.helger.url.ISimpleURL;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public abstract class AbstractHCMediaElement <IMPLTYPE extends AbstractHCMediaElement <IMPLTYPE>> extends
                                              AbstractHCElementWithInternalChildren <IMPLTYPE, IHCMediaElementChild <?>>
                                              implements

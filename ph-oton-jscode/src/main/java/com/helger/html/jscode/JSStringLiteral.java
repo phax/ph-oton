@@ -19,6 +19,7 @@ package com.helger.html.jscode;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -29,6 +30,7 @@ import com.helger.html.js.JSMarshaller;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSStringLiteral extends AbstractJSExpression
 {
   private final String m_sStr;

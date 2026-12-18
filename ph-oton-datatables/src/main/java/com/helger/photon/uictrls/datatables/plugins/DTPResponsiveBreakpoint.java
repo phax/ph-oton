@@ -19,9 +19,11 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.jscode.JSAssocArray;
 
+@Immutable
 public class DTPResponsiveBreakpoint
 {
   private final String m_sName;

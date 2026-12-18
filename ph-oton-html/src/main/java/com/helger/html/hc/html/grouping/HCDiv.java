@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.grouping;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;DIV&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCDiv extends AbstractHCDiv <HCDiv>
 {
   /**

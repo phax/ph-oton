@@ -18,6 +18,7 @@ package com.helger.html.js;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PrivateAPI;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.annotation.style.PrivateAPI;
  * @author Philip Helger
  * @since 10.1.2
  */
+@Immutable
 @PrivateAPI
 public final class PhotonInternalUnparsedJS extends UnparsedJSCodeProvider
 {

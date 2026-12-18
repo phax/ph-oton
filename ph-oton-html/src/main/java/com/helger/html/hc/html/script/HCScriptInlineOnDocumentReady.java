@@ -18,6 +18,7 @@ package com.helger.html.hc.html.script;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.annotation.OutOfBandNode;
@@ -33,6 +34,7 @@ import com.helger.html.js.IHasJSCode;
  * @see HCScriptInline
  * @see HCScriptFile
  */
+@NotThreadSafe
 @OutOfBandNode
 public class HCScriptInlineOnDocumentReady extends AbstractHCScriptInline <HCScriptInlineOnDocumentReady>
 {

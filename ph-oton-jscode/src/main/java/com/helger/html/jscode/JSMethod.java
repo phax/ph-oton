@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -31,6 +32,7 @@ import com.helger.html.js.JSMarshaller;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSMethod extends JSFunction
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (JSMethod.class);

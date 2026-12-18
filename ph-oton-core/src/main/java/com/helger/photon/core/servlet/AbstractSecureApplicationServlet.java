@@ -18,6 +18,7 @@ package com.helger.photon.core.servlet;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.core.appid.CApplicationID;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.photon.core.appid.CApplicationID;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractSecureApplicationServlet extends AbstractApplicationServlet
 {
   public static final String SERVLET_DEFAULT_NAME = "secure";

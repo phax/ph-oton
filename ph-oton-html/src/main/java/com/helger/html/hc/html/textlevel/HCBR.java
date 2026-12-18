@@ -18,6 +18,7 @@ package com.helger.html.hc.html.textlevel;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElement;
 
@@ -26,6 +27,7 @@ import com.helger.html.hc.html.AbstractHCElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCBR extends AbstractHCElement <HCBR>
 {
   public HCBR ()

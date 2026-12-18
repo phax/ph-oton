@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EValidity;
@@ -49,6 +50,7 @@ import com.helger.xservlet.forcedredirect.ForcedRedirectException;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public abstract class AbstractWebPage <WPECTYPE extends IWebPageExecutionContext> extends AbstractPage implements
                                       IWebPage <WPECTYPE>,
                                       IHCTrait

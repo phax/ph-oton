@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
@@ -49,6 +50,7 @@ import com.helger.photon.uictrls.EUICtrlsJSPathProvider;
  * @author Philip Helger
  * @since 9.2.3
  */
+@NotThreadSafe
 public class HCChartV4 extends AbstractHCCanvas <HCChartV4>
 {
   // Main chart

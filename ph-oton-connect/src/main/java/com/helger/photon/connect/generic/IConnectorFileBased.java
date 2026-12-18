@@ -81,7 +81,7 @@ public interface IConnectorFileBased <HANDLETYPE, REMOTEITEMTYPE> extends IConne
    * @return {@link ESuccess}.
    */
   @NonNull
-  ESuccess deleteFile (String sFilename);
+  ESuccess deleteFile (@NonNull String sFilename);
 
   /**
    * List all files in the current directory

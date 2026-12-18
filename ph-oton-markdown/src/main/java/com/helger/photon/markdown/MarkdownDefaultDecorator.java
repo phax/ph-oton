@@ -18,6 +18,7 @@ package com.helger.photon.markdown;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.html.IHCElementWithChildren;
 import com.helger.html.hc.html.embedded.HCImg;
 import com.helger.html.hc.html.grouping.HCBlockQuote;
@@ -60,6 +61,7 @@ import com.helger.html.hc.html.textlevel.HCSup;
  *
  * @author René Jeschke &lt;rene_jeschke@yahoo.de&gt;
  */
+@Immutable
 public class MarkdownDefaultDecorator implements IMarkdownDecorator
 {
   public MarkdownDefaultDecorator ()

@@ -19,6 +19,7 @@ package com.helger.photon.uicore.html.formlabel;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import com.helger.html.hc.html.forms.AbstractHCLabel;
 import com.helger.html.hc.html.textlevel.HCSpan;
 import com.helger.html.hc.impl.HCTextNode;
 
+@NotThreadSafe
 public class HCFormLabel extends AbstractHCLabel <HCFormLabel> implements IFormLabel
 {
   public static final ICSSClassProvider CSS_CLASS_FORM_LABEL = DefaultCSSClassProvider.create ("form-label");

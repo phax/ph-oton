@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
 import com.helger.html.hc.IHCConversionSettingsToNode;
@@ -30,6 +31,7 @@ import com.helger.photon.app.html.PhotonJS;
 import com.helger.photon.uictrls.datatables.EDataTablesCSSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesJSPathProvider;
 
+@NotThreadSafe
 public class DataTablesPluginFixedHeader extends AbstractDataTablesPlugin
 {
   public static final String PLUGIN_NAME = "fixedHeader";

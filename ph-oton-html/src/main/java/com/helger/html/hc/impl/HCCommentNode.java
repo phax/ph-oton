@@ -19,6 +19,7 @@ package com.helger.html.hc.impl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.xml.microdom.IMicroComment;
@@ -30,6 +31,7 @@ import com.helger.xml.serialize.write.XMLEmitter;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCommentNode extends AbstractHCNode
 {
   private final String m_sText;

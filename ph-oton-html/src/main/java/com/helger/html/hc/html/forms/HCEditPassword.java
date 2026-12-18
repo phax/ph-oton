@@ -18,6 +18,7 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.config.HCSettings;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.hc.config.HCSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCEditPassword extends AbstractHCInput <HCEditPassword>
 {
   public HCEditPassword ()

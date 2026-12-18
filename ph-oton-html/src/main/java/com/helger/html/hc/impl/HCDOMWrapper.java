@@ -18,6 +18,7 @@ package com.helger.html.hc.impl;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.util.MicroRecursiveIterator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCDOMWrapper extends AbstractHCNode
 {
   private final IMicroNode m_aNode;

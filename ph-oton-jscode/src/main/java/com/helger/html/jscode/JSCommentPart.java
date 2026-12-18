@@ -21,6 +21,7 @@ import java.util.Iterator;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -30,6 +31,7 @@ import com.helger.collection.commons.CommonsArrayList;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSCommentPart extends CommonsArrayList <Object>
 {
   /**

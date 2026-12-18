@@ -19,6 +19,7 @@ package com.helger.html.hc.html.sections;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsHashSet;
@@ -37,6 +38,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCBody extends AbstractHCElementWithChildren <HCBody>
 {
   public HCBody ()

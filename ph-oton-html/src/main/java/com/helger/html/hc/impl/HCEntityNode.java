@@ -18,6 +18,7 @@ package com.helger.html.hc.impl;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.entity.EHTMLEntity;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.MicroEntityReference;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCEntityNode extends AbstractHCNode
 {
   private final IHTMLEntity m_aEntity;

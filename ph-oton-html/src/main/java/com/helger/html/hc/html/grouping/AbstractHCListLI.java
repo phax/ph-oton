@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.html.EHTMLElement;
  * @param <IMPLTYPE>
  *        The real implementation type.
  */
+@NotThreadSafe
 public abstract class AbstractHCListLI <IMPLTYPE extends AbstractHCList <IMPLTYPE, HCLI>> extends
                                        AbstractHCList <IMPLTYPE, HCLI>
 {

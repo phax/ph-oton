@@ -22,6 +22,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.compare.ESortOrder;
@@ -42,6 +43,7 @@ import com.helger.photon.uictrls.datatables.DataTables;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DTCol extends AbstractHCCol <DTCol>
 {
   private IHCNode m_aHeaderNode;

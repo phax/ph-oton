@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.html.hc.IHCConversionSettingsToNode;
@@ -44,6 +45,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class TypeaheadEdit extends AbstractHCInput <TypeaheadEdit>
 {
   public static final String JSON_ID = TypeaheadDatum.JSON_ID;

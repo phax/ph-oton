@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.dao.simple.AbstractSimpleDAO;
 import com.helger.io.relative.FileRelativeIO;
 import com.helger.photon.io.WebFileIO;
@@ -30,6 +31,7 @@ import com.helger.photon.io.WebFileIO;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public abstract class AbstractPhotonSimpleDAO extends AbstractSimpleDAO
 {
   protected AbstractPhotonSimpleDAO (@Nullable final String sFilename)

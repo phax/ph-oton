@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * JS "const".
@@ -27,6 +28,7 @@ import com.helger.annotation.Nonempty;
  * @author Philip Helger
  * @since 9.3.0
  */
+@NotThreadSafe
 public class JSConst extends AbstractJSVariable <JSConst>
 {
   /**

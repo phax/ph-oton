@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.js.IHasJSCode;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.html.js.IHasJSCode;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DefaultHCOnDocumentReadyProvider implements IHCOnDocumentReadyProvider
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (DefaultHCOnDocumentReadyProvider.class);

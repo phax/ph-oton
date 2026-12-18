@@ -19,6 +19,7 @@ package com.helger.html.hc.html.forms;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 
 /**
@@ -26,6 +27,7 @@ import com.helger.html.request.IHCRequestField;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCHiddenField extends AbstractHCInput <HCHiddenField>
 {
   public HCHiddenField ()

@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jscode.IJSExpression;
 import com.helger.html.jscode.JSAssocArray;
@@ -29,6 +30,7 @@ import com.helger.html.jscode.JSExpr;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DTPButtonsButtonColVis extends DTPButtonsButton
 {
   /**

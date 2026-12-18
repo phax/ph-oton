@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
 import com.helger.html.hc.IHCNode;
@@ -40,6 +41,7 @@ import com.helger.photon.core.menu.IMenuSeparator;
  * @param <T>
  *        Parent element type
  */
+@Immutable
 public class DefaultMenuItemRenderer <T extends IHCList <?, HCLI>> extends AbstractMenuItemRenderer <T>
 {
   /** CSS class for a menu separator */

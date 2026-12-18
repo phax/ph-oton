@@ -18,11 +18,14 @@ package com.helger.html.jscode;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Abstract assignment target implementation
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractJSAssignmentTarget extends AbstractJSExpression implements IJSAssignmentTarget
 {
   @NonNull

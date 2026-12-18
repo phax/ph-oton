@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.state.EChange;
 import com.helger.dao.DAOException;
 import com.helger.photon.audit.AuditHelper;
@@ -34,6 +35,7 @@ import com.helger.tenancy.tenant.ITenantResolver;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class TenantManager extends AbstractPhotonMapBasedWALDAO <ITenant, Tenant> implements ITenantResolver
 {
   public TenantManager (@NonNull @Nonempty final String sFilename) throws DAOException

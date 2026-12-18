@@ -18,6 +18,7 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestFieldBoolean;
 import com.helger.html.request.IHCRequestFieldBooleanMultiValue;
 
@@ -26,6 +27,7 @@ import com.helger.html.request.IHCRequestFieldBooleanMultiValue;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCheckBox extends AbstractHCCheckBox <HCCheckBox>
 {
   /**

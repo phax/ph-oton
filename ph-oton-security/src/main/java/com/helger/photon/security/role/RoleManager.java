@@ -26,6 +26,7 @@ import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.state.EChange;
+import com.helger.base.string.StringHelper;
 import com.helger.dao.DAOException;
 import com.helger.photon.audit.AuditHelper;
 import com.helger.photon.io.dao.AbstractPhotonMapBasedWALDAO;
@@ -119,17 +120,26 @@ public class RoleManager extends AbstractPhotonMapBasedWALDAO <IRole, Role> impl
   @NonNull
   public EChange deleteRole (@Nullable final String sRoleID)
   {
-    Role aDeletedRole;
+    if (StringHelper.isEmpty (sRoleID))
+      return EChange.UNCHANGED;
+
+    final Role aDeletedRole = getOfID (sRoleID);
+    if (aDeletedRole == null)
+    {
+      AuditHelper.onAuditDeleteFailure (Role.OT, sRoleID, "no-such-id");
+      return EChange.UNCHANGED;
+    }
+
     m_aRWLock.writeLock ().lock ();
     try
     {
-      aDeletedRole = internalDeleteItem (sRoleID);
-      if (aDeletedRole == null)
+      // Soft deletion, like all other business objects
+      if (BusinessObjectHelper.setDeletionNow (aDeletedRole).isUnchanged ())
       {
-        AuditHelper.onAuditDeleteFailure (Role.OT, sRoleID, "no-such-id");
+        AuditHelper.onAuditDeleteFailure (Role.OT, sRoleID, "already-deleted");
         return EChange.UNCHANGED;
       }
-      BusinessObjectHelper.setDeletionNow (aDeletedRole);
+      internalMarkItemDeleted (aDeletedRole);
     }
     finally
     {

@@ -19,6 +19,7 @@ package com.helger.html.hc.html.metadata;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.CHTMLAttributes;
 import com.helger.html.EHTMLElement;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCBase extends AbstractHCElement <HCBase>
 {
   private ISimpleURL m_aHref;

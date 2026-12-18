@@ -16,6 +16,7 @@
  */
 package com.helger.photon.core.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.app.url.LinkHelper;
 import com.helger.xservlet.AbstractXServlet;
@@ -25,6 +26,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class StreamServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = LinkHelper.DEFAULT_STREAM_SERVLET_NAME;

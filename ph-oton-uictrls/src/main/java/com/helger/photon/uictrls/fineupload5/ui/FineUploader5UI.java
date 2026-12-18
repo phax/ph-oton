@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.html.jscode.IJSExpression;
@@ -29,6 +30,7 @@ import com.helger.html.jscode.JSAssocArray;
 import com.helger.html.jscode.html.JSHtml;
 import com.helger.photon.uictrls.fineupload5.FineUploader5Core;
 
+@NotThreadSafe
 public class FineUploader5UI extends FineUploader5Core
 {
   public static final String DEFAULT_TEMPLATE = "qq-template";

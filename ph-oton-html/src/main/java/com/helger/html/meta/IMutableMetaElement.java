@@ -93,9 +93,9 @@ public interface IMutableMetaElement extends IMetaElement
    * Remove the value of the given locale.
    *
    * @param aContentLocale
-   *        The locale to be removed. May not be <code>null</code>.
+   *        The locale to be removed. May be <code>null</code>.
    * @return {@link EChange}
    */
   @NonNull
-  EChange removeContent (Locale aContentLocale);
+  EChange removeContent (@Nullable Locale aContentLocale);
 }

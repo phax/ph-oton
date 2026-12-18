@@ -102,13 +102,13 @@ public class ChartDataSetLine extends AbstractChartDataSet <ChartDataSetLine>
   }
 
   @NonNull
-  public ChartDataSetLine setFill (final String sFill)
+  public ChartDataSetLine setFill (@Nullable final String sFill)
   {
     return setFill (_toExpr (sFill));
   }
 
   @NonNull
-  public ChartDataSetLine setFill (final IJSExpression aFill)
+  public ChartDataSetLine setFill (@Nullable final IJSExpression aFill)
   {
     m_aFill = aFill;
     return this;

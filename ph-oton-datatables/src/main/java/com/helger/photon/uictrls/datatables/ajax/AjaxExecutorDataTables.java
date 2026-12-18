@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.string.StringParser;
@@ -52,6 +53,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public class AjaxExecutorDataTables implements IAjaxExecutor
 {
   // This parameter must be passed to identify the table from the
@@ -85,7 +87,7 @@ public class AjaxExecutorDataTables implements IAjaxExecutor
    * @since 8.1.3
    */
   @NonNull
-  public static DTSSRequestData extractDTSRequestData (final IRequestWebScopeWithoutResponse aRequestScope)
+  public static DTSSRequestData extractDTSRequestData (@NonNull final IRequestWebScopeWithoutResponse aRequestScope)
   {
     // Read input parameters and ensure non negativeness
     final int nDraw = aRequestScope.params ().getAsInt (DRAW);

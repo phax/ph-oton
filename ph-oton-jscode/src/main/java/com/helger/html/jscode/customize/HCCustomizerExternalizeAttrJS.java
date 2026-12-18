@@ -20,6 +20,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.html.EHTMLVersion;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -36,6 +37,7 @@ import com.helger.html.jscode.JSConst;
 import com.helger.html.jscode.JSPackage;
 import com.helger.html.jscode.html.JSHtml;
 
+@Immutable
 public class HCCustomizerExternalizeAttrJS extends AbstractHCCustomizer
 {
   public HCCustomizerExternalizeAttrJS ()

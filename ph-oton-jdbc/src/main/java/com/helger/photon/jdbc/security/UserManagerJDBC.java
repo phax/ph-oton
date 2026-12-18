@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
@@ -67,6 +68,7 @@ import com.helger.text.locale.LocaleHelper;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class UserManagerJDBC extends AbstractJDBCEnabledSecurityManager implements IUserManager
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (UserManagerJDBC.class);

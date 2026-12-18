@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.diagnostics.error.IError;
 import com.helger.diagnostics.error.SingleError;
 import com.helger.diagnostics.error.list.ErrorList;
@@ -29,6 +30,7 @@ import com.helger.diagnostics.error.list.ErrorList;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FormErrorList extends ErrorList
 {
   public FormErrorList ()

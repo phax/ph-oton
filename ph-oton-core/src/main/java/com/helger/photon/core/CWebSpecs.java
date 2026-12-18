@@ -18,6 +18,7 @@ package com.helger.photon.core;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.io.resource.ClassPathResource;
 
@@ -26,6 +27,7 @@ import com.helger.io.resource.ClassPathResource;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class CWebSpecs
 {
   private static final String PREFIX = "external/schemas/servlet/";

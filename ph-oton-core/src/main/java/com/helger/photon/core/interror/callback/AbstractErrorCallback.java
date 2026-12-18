@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsSet;
@@ -58,6 +59,7 @@ import com.helger.xservlet.requesttrack.TrackedRequest;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractErrorCallback implements
                                             IAjaxExceptionCallback,
                                             IAPIExceptionCallback,

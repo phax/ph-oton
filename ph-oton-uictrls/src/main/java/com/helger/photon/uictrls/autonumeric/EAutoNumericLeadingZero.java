@@ -17,9 +17,11 @@
 package com.helger.photon.uictrls.autonumeric;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.id.IHasID;
+import com.helger.base.lang.EnumHelper;
 
 public enum EAutoNumericLeadingZero implements IHasID <String>
 {
@@ -44,5 +46,11 @@ public enum EAutoNumericLeadingZero implements IHasID <String>
   public String getID ()
   {
     return m_sID;
+  }
+
+  @Nullable
+  public static EAutoNumericLeadingZero getFromIDOrNull (@Nullable final String sID)
+  {
+    return EnumHelper.getFromIDOrNull (EAutoNumericLeadingZero.class, sID);
   }
 }

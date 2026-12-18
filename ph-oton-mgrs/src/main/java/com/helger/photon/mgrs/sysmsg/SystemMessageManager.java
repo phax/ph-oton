@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
@@ -39,6 +40,7 @@ import com.helger.xml.microdom.util.MicroHelper;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class SystemMessageManager extends AbstractPhotonSimpleDAO implements ISystemMessageManager
 {
   private static final String ELEMENT_SYSTEM_MESSAGE = "systemmessage";

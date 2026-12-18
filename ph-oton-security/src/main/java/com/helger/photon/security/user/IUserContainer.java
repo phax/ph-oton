@@ -17,6 +17,7 @@
 package com.helger.photon.security.user;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -55,5 +56,5 @@ public interface IUserContainer
    * @return <code>true</code> if the user is contained in this container, <code>false</code>
    *         otherwise.
    */
-  boolean containsUserID (String sUserID);
+  boolean containsUserID (@Nullable String sUserID);
 }

@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -41,6 +42,7 @@ import com.helger.xml.microdom.MicroText;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCScriptInline <IMPLTYPE extends AbstractHCScriptInline <IMPLTYPE>> extends
                                              AbstractHCScript <IMPLTYPE> implements
                                              IHCScriptInline <IMPLTYPE>
@@ -88,7 +90,7 @@ public abstract class AbstractHCScriptInline <IMPLTYPE extends AbstractHCScriptI
    *         <code>null</code>.
    */
   @Nullable
-  public final String getJSCode (@NonNull final IJSWriterSettings aSettings)
+  public final String getJSCode (@Nullable final IJSWriterSettings aSettings)
   {
     if (m_aJSProvider == null)
       return null;

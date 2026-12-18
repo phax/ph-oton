@@ -19,6 +19,7 @@ package com.helger.html.hc.html.grouping;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.CHTMLAttributeValues;
 import com.helger.html.CHTMLAttributes;
@@ -35,6 +36,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @param <ITEMTYPE>
  *        Item type
  */
+@NotThreadSafe
 public abstract class AbstractHCOLBase <IMPLTYPE extends AbstractHCOLBase <IMPLTYPE, ITEMTYPE>, ITEMTYPE extends IHCLI <ITEMTYPE>>
                                        extends
                                        AbstractHCList <IMPLTYPE, ITEMTYPE> implements

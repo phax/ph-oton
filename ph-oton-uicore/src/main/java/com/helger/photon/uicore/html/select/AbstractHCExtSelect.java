@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
@@ -39,6 +40,7 @@ import com.helger.photon.core.EPhotonCoreText;
  *        the implementation type
  * @since 10.2.1
  */
+@NotThreadSafe
 public abstract class AbstractHCExtSelect <IMPLTYPE extends AbstractHCExtSelect <IMPLTYPE>> extends
                                           AbstractHCSelect <IMPLTYPE>
 {

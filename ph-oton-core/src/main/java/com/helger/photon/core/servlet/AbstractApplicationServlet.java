@@ -21,6 +21,7 @@ import java.util.EnumSet;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.core.appid.XServletFilterAppIDExplicit;
 import com.helger.xservlet.AbstractXServlet;
@@ -30,6 +31,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractApplicationServlet extends AbstractXServlet
 {
   protected AbstractApplicationServlet (@NonNull final AbstractApplicationXServletHandler aHandler,

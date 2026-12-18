@@ -21,6 +21,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -52,6 +53,7 @@ import com.helger.xml.microdom.MicroDocument;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCHtml extends AbstractHCElement <HCHtml>
 {
   private final HCHead m_aHead;

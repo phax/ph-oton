@@ -16,11 +16,14 @@
  */
 package com.helger.html.jscode.type;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Contains the JS built-in type 'Boolean'
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSTypeBoolean extends JSPrimitiveType
 {
   public JSTypeBoolean ()

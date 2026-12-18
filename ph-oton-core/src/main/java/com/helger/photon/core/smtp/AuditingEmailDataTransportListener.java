@@ -18,6 +18,7 @@ package com.helger.photon.core.smtp;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.photon.audit.AuditHelper;
 import com.helger.smtp.listener.EmailDataTransportEvent;
@@ -30,6 +31,7 @@ import com.helger.smtp.transport.listener.LoggingTransportListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public class AuditingEmailDataTransportListener implements IEmailDataTransportListener
 {
   public void messageDelivered (@NonNull final EmailDataTransportEvent aEvent)

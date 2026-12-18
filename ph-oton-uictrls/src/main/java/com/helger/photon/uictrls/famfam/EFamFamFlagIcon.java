@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.id.IHasID;
 import com.helger.base.lang.EnumHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -329,6 +330,7 @@ public enum EFamFamFlagIcon implements IIcon, IHasID <String>
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <ICSSPathProvider> getAllCSSFiles ()
   {
     return new CommonsArrayList <> (EUICtrlsCSSPathProvider.FAMFAM_FLAGS);

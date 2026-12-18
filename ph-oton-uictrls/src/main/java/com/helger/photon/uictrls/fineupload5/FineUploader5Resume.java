@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.jscode.JSAssocArray;
 
@@ -28,6 +29,7 @@ import com.helger.html.jscode.JSAssocArray;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Resume implements IFineUploader5Part
 {
   public static final int DEFAULT_RESUME_RECORDS_EXPIRE_IN = 7;

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -41,6 +42,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  * @author Philip Helger
  * @since 10.4.0
  */
+@Immutable
 public class AjaxExecutorDataTablesOnDemand implements IAjaxExecutor
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AjaxExecutorDataTablesOnDemand.class);

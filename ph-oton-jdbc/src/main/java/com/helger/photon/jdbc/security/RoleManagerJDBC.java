@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
@@ -57,6 +58,7 @@ import com.helger.photon.security.role.RoleManager;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class RoleManagerJDBC extends AbstractJDBCEnabledSecurityManager implements IRoleManager
 {
   private final String m_sTableName;

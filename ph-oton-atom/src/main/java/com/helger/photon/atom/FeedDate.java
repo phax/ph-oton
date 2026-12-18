@@ -23,6 +23,7 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.datetime.web.PDTWebDateHelper;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FeedDate extends AbstractFeedElement
 {
   private LocalDateTime m_aDT;
@@ -55,7 +57,7 @@ public class FeedDate extends AbstractFeedElement
   }
 
   @NonNull
-  public IMicroElement getAsElement (final String sElementName)
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     aElement.addText (PDTWebDateHelper.getAsStringW3C (m_aDT));

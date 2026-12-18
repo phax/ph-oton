@@ -19,6 +19,7 @@ package com.helger.photon.uicore.js;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.annotation.OutOfBandNode;
 import com.helger.html.hc.html.script.AbstractHCScriptInline;
@@ -29,6 +30,7 @@ import com.helger.html.js.PhotonInternalUnparsedJS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @OutOfBandNode
 public class JSLocalStorageDeterminator extends AbstractHCScriptInline <JSLocalStorageDeterminator>
 {

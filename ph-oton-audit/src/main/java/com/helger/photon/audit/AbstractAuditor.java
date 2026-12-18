@@ -19,8 +19,10 @@ package com.helger.photon.audit;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
 import com.helger.base.type.ObjectType;
@@ -31,10 +33,13 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  *
  * @author Philip Helger
  */
-@NotThreadSafe
+@ThreadSafe
 public abstract class AbstractAuditor implements IAuditor
 {
+  protected final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private ICurrentUserIDProvider m_aCurrentUserIDProvider;
+  @GuardedBy ("m_aRWLock")
   private IAuditActionStringProvider m_aActionStringProvider;
 
   public AbstractAuditor (@NonNull final ICurrentUserIDProvider aCurrentUserIDProvider)
@@ -52,23 +57,25 @@ public abstract class AbstractAuditor implements IAuditor
   @NonNull
   public final ICurrentUserIDProvider getCurrentUserIDProvider ()
   {
-    return m_aCurrentUserIDProvider;
+    return m_aRWLock.readLockedGet (() -> m_aCurrentUserIDProvider);
   }
 
   public final void setCurrentUserIDProvider (@NonNull final ICurrentUserIDProvider aCurrentUserIDProvider)
   {
-    m_aCurrentUserIDProvider = ValueEnforcer.notNull (aCurrentUserIDProvider, "CurrentUserIDProvider");
+    ValueEnforcer.notNull (aCurrentUserIDProvider, "CurrentUserIDProvider");
+    m_aRWLock.writeLocked (() -> m_aCurrentUserIDProvider = aCurrentUserIDProvider);
   }
 
   @NonNull
   public final IAuditActionStringProvider getActionStringProvider ()
   {
-    return m_aActionStringProvider;
+    return m_aRWLock.readLockedGet (() -> m_aActionStringProvider);
   }
 
   public final void setActionStringProvider (@NonNull final IAuditActionStringProvider aActionStringProvider)
   {
-    m_aActionStringProvider = ValueEnforcer.notNull (aActionStringProvider, "ActionStringProvider");
+    ValueEnforcer.notNull (aActionStringProvider, "ActionStringProvider");
+    m_aRWLock.writeLocked (() -> m_aActionStringProvider = aActionStringProvider);
   }
 
   /**
@@ -86,11 +93,11 @@ public abstract class AbstractAuditor implements IAuditor
                                @Nullable final String sAction,
                                @Nullable final Object... aArgs)
   {
-    final String sFullAction = m_aActionStringProvider.apply (aActionObjectType != null ? aActionObjectType.getName ()
-                                                                                        : sAction, aArgs);
+    final String sFullAction = getActionStringProvider ().apply (aActionObjectType != null ? aActionObjectType.getName ()
+                                                                                           : sAction, aArgs);
     if (sFullAction != null)
     {
-      final AuditItem aAuditItem = new AuditItem (m_aCurrentUserIDProvider.getCurrentUserID (),
+      final AuditItem aAuditItem = new AuditItem (getCurrentUserIDProvider ().getCurrentUserID (),
                                                   eActionType,
                                                   eSuccess,
                                                   sFullAction);

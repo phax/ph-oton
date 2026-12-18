@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.html.request.IHCRequestField;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCEditYear extends AbstractHCAutoNumeric <HCEditYear>
 {
   /** Default minimum value is 0 */

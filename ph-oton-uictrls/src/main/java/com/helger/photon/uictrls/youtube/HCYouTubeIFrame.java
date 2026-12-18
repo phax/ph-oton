@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -35,6 +36,7 @@ import com.helger.url.URLBuilder;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCYouTubeIFrame extends AbstractHCIFrame <HCYouTubeIFrame>
 {
   private static final String PREFIX = "https://www.youtube.com/embed/";

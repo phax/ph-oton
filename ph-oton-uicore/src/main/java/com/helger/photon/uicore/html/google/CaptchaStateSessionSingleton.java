@@ -18,6 +18,8 @@ package com.helger.photon.uicore.html.google;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
 
@@ -27,8 +29,10 @@ import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
  * @author Philip Helger
  * @since 8.2.2
  */
+@ThreadSafe
 public final class CaptchaStateSessionSingleton extends AbstractSessionWebSingleton
 {
+  @GuardedBy ("m_aRWLock")
   private boolean m_bChecked = false;
 
   @Deprecated (forRemoval = false)
@@ -44,11 +48,11 @@ public final class CaptchaStateSessionSingleton extends AbstractSessionWebSingle
 
   public boolean isChecked ()
   {
-    return m_bChecked;
+    return m_aRWLock.readLockedBoolean (() -> m_bChecked);
   }
 
   public void setChecked ()
   {
-    m_bChecked = true;
+    m_aRWLock.writeLocked (() -> m_bChecked = true);
   }
 }

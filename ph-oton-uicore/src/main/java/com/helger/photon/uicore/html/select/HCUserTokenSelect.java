@@ -22,12 +22,14 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.name.IHasDisplayName;
 import com.helger.html.request.IHCRequestField;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
 import com.helger.photon.security.token.user.IUserToken;
 import com.helger.text.compare.ComparatorHelper;
 
+@NotThreadSafe
 public class HCUserTokenSelect extends AbstractHCExtSelect <HCUserTokenSelect>
 {
   public HCUserTokenSelect (@NonNull final IHCRequestField aRF,

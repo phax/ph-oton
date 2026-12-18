@@ -20,6 +20,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,7 +38,9 @@ import com.helger.html.jscode.JSRef;
  *
  * @author Philip Helger
  */
+@Immutable
 @CodingStyleguideUnaware
+@ChangeNextMajorRelease ("Rename to AbstractJSPrimitiveType")
 public abstract class JSPrimitiveType extends AbstractJSType
 {
   private final String m_sName;

@@ -17,6 +17,7 @@
 package com.helger.photon.connect.sftp.progress;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.jcraft.jsch.SftpProgressMonitor;
 
 /**
@@ -25,6 +26,7 @@ import com.jcraft.jsch.SftpProgressMonitor;
  * @author Philip Helger
  * @since 8.3.2
  */
+@NotThreadSafe
 public class CountingSftpProgressMonitor implements SftpProgressMonitor
 {
   private long m_nCount;

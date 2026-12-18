@@ -19,6 +19,7 @@ package com.helger.photon.uicore.page.handler;
 import java.io.Serializable;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.base.id.IHasID;
 import com.helger.photon.uicore.page.EShowList;
@@ -54,7 +55,7 @@ public interface IWebPageActionHandler <DATATYPE extends IHasID <String>, WPECTY
    * @return <code>true</code> if {@link #handleAction(IWebPageExecutionContext, IHasID)} can be
    *         called on the provided object, <code>false</code> otherwise.
    */
-  default boolean canHandleAction (@NonNull final WPECTYPE aWPEC, final DATATYPE aSelectedObject)
+  default boolean canHandleAction (@NonNull final WPECTYPE aWPEC, @Nullable final DATATYPE aSelectedObject)
   {
     return true;
   }
@@ -72,5 +73,5 @@ public interface IWebPageActionHandler <DATATYPE extends IHasID <String>, WPECTY
    *         afterwards, {@link EShowList#DONT_SHOW_LIST} to not do so.
    */
   @NonNull
-  EShowList handleAction (@NonNull WPECTYPE aWPEC, DATATYPE aSelectedObject);
+  EShowList handleAction (@NonNull WPECTYPE aWPEC, @Nullable DATATYPE aSelectedObject);
 }

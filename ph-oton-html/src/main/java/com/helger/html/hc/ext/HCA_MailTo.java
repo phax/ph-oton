@@ -19,6 +19,7 @@ package com.helger.html.hc.ext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.email.IEmailAddress;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -27,6 +28,7 @@ import com.helger.html.hc.html.textlevel.AbstractHCA;
 import com.helger.url.SimpleURL;
 import com.helger.url.protocol.EURLProtocol;
 
+@NotThreadSafe
 public class HCA_MailTo extends AbstractHCA <HCA_MailTo>
 {
   private final String m_sEmailAddress;

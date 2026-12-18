@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.photon.core.appid.RequestSettings;
 import com.helger.photon.core.menu.IMenuTree;
 import com.helger.url.ISimpleURL;
@@ -47,6 +48,7 @@ public interface IRequestParameterManager
    *
    * @param aRequestParameterHdl
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setParameterHandler (@NonNull IRequestParameterHandler aRequestParameterHdl);
 
   /**

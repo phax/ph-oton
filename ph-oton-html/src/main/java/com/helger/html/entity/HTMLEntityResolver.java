@@ -24,6 +24,7 @@ import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.io.stream.StreamHelper;
@@ -39,6 +40,7 @@ import com.helger.xml.sax.InputSourceFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 @Singleton
 public final class HTMLEntityResolver implements EntityResolver
 {

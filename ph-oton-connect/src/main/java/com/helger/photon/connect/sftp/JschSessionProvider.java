@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringHelper;
@@ -36,6 +37,7 @@ import com.jcraft.jsch.Session;
  * @author Philip Helger
  * @since 9.2.9
  */
+@Immutable
 public class JschSessionProvider implements IJSchSessionProvider
 {
   private final ISftpSettingsHost m_aSFTPSettings;

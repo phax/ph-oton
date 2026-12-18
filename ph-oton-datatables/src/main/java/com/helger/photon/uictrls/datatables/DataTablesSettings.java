@@ -16,13 +16,17 @@
  */
 package com.helger.photon.uictrls.datatables;
 
-import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 
-@NotThreadSafe
+@ThreadSafe
 public final class DataTablesSettings
 {
   public static final boolean DEFAULT_GENERATE_ON_DOCUMENT_READY = false;
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bDefaultGenerateOnDocumentReady = DEFAULT_GENERATE_ON_DOCUMENT_READY;
 
   private DataTablesSettings ()
@@ -30,11 +34,11 @@ public final class DataTablesSettings
 
   public static boolean isDefaultGenerateOnDocumentReady ()
   {
-    return s_bDefaultGenerateOnDocumentReady;
+    return RW_LOCK.readLockedBoolean (() -> s_bDefaultGenerateOnDocumentReady);
   }
 
   public static void setDefaultGenerateOnDocumentReady (final boolean bGenerateOnDocumentReady)
   {
-    s_bDefaultGenerateOnDocumentReady = bGenerateOnDocumentReady;
+    RW_LOCK.writeLocked (() -> s_bDefaultGenerateOnDocumentReady = bGenerateOnDocumentReady);
   }
 }

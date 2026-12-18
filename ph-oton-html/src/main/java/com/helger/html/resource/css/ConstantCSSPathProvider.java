@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
@@ -35,6 +36,7 @@ import com.helger.css.media.ICSSMediaList;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class ConstantCSSPathProvider implements ICSSPathProvider
 {
   private final String m_sPath;

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.request.IHCRequestField;
 import com.helger.web.scope.util.SessionBackedRequestFieldData;
 
@@ -28,6 +29,7 @@ import com.helger.web.scope.util.SessionBackedRequestFieldData;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SessionBackedRequestField extends SessionBackedRequestFieldData implements IHCRequestField
 {
   /**

@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.state.EChange;
@@ -36,6 +37,7 @@ import com.helger.security.authentication.credentials.IAuthCredentials;
 import com.jcraft.jsch.ChannelSftp;
 import com.jcraft.jsch.SftpException;
 
+@NotThreadSafe
 public class SftpConnector implements IConnectorFileBased <ChannelSftp, ChannelSftp.LsEntry>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SftpConnector.class);

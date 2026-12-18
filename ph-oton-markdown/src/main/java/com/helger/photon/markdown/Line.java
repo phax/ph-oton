@@ -17,6 +17,7 @@
 package com.helger.photon.markdown;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.collection.commons.CommonsLinkedList;
@@ -111,7 +112,8 @@ final class Line
    *        Delimiting character(s)
    * @return The read String or <code>null</code> if no 'end' char was reached.
    */
-  public String readUntil (final char... aEndChars)
+  @Nullable
+  public String readUntil (final char @NonNull... aEndChars)
   {
     final StringBuilder aSB = new StringBuilder ();
     int nPos = m_nPos;
@@ -355,6 +357,7 @@ final class Line
    * @return The ID or <code>null</code> if no valid ID exists.
    */
   // FIXME ... hack
+  @Nullable
   public String stripID ()
   {
     if (m_bIsEmpty || m_sValue.charAt (m_sValue.length () - m_nTrailing - 1) != '}')

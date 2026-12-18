@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.forms;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;label&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCLabel extends AbstractHCLabel <HCLabel>
 {
   public HCLabel ()

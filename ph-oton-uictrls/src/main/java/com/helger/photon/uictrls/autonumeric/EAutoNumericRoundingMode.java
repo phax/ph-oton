@@ -17,9 +17,11 @@
 package com.helger.photon.uictrls.autonumeric;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.id.IHasID;
+import com.helger.base.lang.EnumHelper;
 
 /**
  * Rounding modes to be used in {@link HCAutoNumeric}.
@@ -63,5 +65,11 @@ public enum EAutoNumericRoundingMode implements IHasID <String>
   public String getID ()
   {
     return m_sID;
+  }
+
+  @Nullable
+  public static EAutoNumericRoundingMode getFromIDOrNull (@Nullable final String sID)
+  {
+    return EnumHelper.getFromIDOrNull (EAutoNumericRoundingMode.class, sID);
   }
 }

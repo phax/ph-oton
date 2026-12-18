@@ -22,8 +22,11 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.exception.InitializationException;
 import com.helger.base.lang.clazz.ClassHelper;
@@ -50,6 +53,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class PhotonBasicManager extends AbstractGlobalSingleton
 {
   /**
@@ -117,7 +121,9 @@ public final class PhotonBasicManager extends AbstractGlobalSingleton
   private static final Logger LOGGER = LoggerFactory.getLogger (PhotonBasicManager.class);
   private static final AtomicBoolean INITED = new AtomicBoolean (false);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
   /** The global factory to be used. */
+  @GuardedBy ("RW_LOCK")
   private static IFactory s_aFactory = new FactoryXML ();
 
   /**
@@ -138,7 +144,7 @@ public final class PhotonBasicManager extends AbstractGlobalSingleton
   @NonNull
   public static IFactory getFactory ()
   {
-    return s_aFactory;
+    return RW_LOCK.readLockedGet (() -> s_aFactory);
   }
 
   /**
@@ -150,15 +156,16 @@ public final class PhotonBasicManager extends AbstractGlobalSingleton
   public static void setFactory (@NonNull final IFactory aFactory)
   {
     ValueEnforcer.notNull (aFactory, "Factory");
-    if (isAlreadyInitialized ())
-    {
-      LOGGER.error ("Setting the PhotonBasicManager factory after initialization has no effect and is ignored!");
-    }
-    else
-    {
+    final boolean bSet = RW_LOCK.writeLockedBoolean (() -> {
+      if (isAlreadyInitialized ())
+        return false;
       s_aFactory = aFactory;
+      return true;
+    });
+    if (bSet)
       LOGGER.info ("Setting the PhotonBasicManager to " + aFactory.toString ());
-    }
+    else
+      LOGGER.error ("Setting the PhotonBasicManager factory after initialization has no effect and is ignored!");
   }
 
   private ISystemMigrationManager m_aSystemMigrationMgr;
@@ -176,10 +183,11 @@ public final class PhotonBasicManager extends AbstractGlobalSingleton
   {
     try
     {
-      m_aSystemMigrationMgr = s_aFactory.createSystemMigrationMgr ();
-      m_aSystemMessageMgr = s_aFactory.createSystemMessageMgr ();
+      final IFactory aFactory = getFactory ();
+      m_aSystemMigrationMgr = aFactory.createSystemMigrationMgr ();
+      m_aSystemMessageMgr = aFactory.createSystemMessageMgr ();
 
-      m_aLongRunningJobResultMgr = s_aFactory.createLongRunningJobResultMgr ();
+      m_aLongRunningJobResultMgr = aFactory.createLongRunningJobResultMgr ();
       m_aLongRunningJobMgr = new LongRunningJobManager (m_aLongRunningJobResultMgr);
 
       INITED.set (true);

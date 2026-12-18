@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.rt.StackTraceHelper;
@@ -39,6 +40,7 @@ import com.helger.xml.util.thread.ThreadDescriptorList;
  *
  * @author Philip Helger
  */
+@Immutable
 public class MailingThreadDeadlockCallback implements IThreadDeadlockCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MailingThreadDeadlockCallback.class);

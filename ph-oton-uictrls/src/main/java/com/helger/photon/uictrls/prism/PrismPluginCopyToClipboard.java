@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.prism;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.ext.HCHasCSSClasses;
 import com.helger.html.hc.ext.HCHasCSSStyles;
 import com.helger.photon.app.html.PhotonJS;
@@ -29,6 +30,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PrismPluginCopyToClipboard implements IPrismPlugin
 {
   public PrismPluginCopyToClipboard ()

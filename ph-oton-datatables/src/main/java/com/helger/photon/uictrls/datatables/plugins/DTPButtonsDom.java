@@ -19,8 +19,10 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.jscode.JSAssocArray;
 
+@NotThreadSafe
 public class DTPButtonsDom
 {
   /** DOM configuration for individual button elements. */

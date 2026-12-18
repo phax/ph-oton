@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -57,6 +58,7 @@ import com.helger.xml.microdom.MicroDocument;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class WebSiteResourceBundleManager extends AbstractPhotonSimpleDAO implements
                                                 IWebSiteResourceBundleManager
 {

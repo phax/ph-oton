@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
@@ -37,6 +38,7 @@ import com.helger.httpclient.response.ResponseHandlerJson;
 import com.helger.json.IJson;
 import com.helger.url.SimpleURL;
 
+@Immutable
 public final class ReCaptchaServerSideValidator
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ReCaptchaServerSideValidator.class);

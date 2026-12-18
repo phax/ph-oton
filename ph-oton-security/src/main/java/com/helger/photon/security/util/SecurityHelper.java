@@ -180,7 +180,8 @@ public final class SecurityHelper
    * @param aDisplayLocale
    *        The display locale to be used to resolve the "Guest" text if the passed user is
    *        <code>null</code>.
-   * @return Never <code>null</code>. Either the display name or the login name of the user.
+   * @return The "guest" text if no user was provided - this may be <code>null</code> if no
+   *         translation is present - or either the display name or the login name of the user.
    */
   @Nullable
   public static String getUserDisplayName (@Nullable final IUser aUser, @NonNull final Locale aDisplayLocale)

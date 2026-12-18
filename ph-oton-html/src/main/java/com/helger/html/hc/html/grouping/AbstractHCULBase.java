@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.html.EHTMLElement;
  * @param <ITEMTYPE>
  *        Item type
  */
+@NotThreadSafe
 public abstract class AbstractHCULBase <IMPLTYPE extends AbstractHCULBase <IMPLTYPE, ITEMTYPE>, ITEMTYPE extends IHCLI <ITEMTYPE>>
                                        extends
                                        AbstractHCList <IMPLTYPE, ITEMTYPE> implements

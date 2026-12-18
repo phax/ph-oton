@@ -18,6 +18,7 @@ package com.helger.photon.uicore.html.select;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.html.request.IHCRequestFieldMultiValue;
 
@@ -26,6 +27,7 @@ import com.helger.html.request.IHCRequestFieldMultiValue;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCExtSelect extends AbstractHCExtSelect <HCExtSelect>
 {
   public HCExtSelect (@NonNull final IHCRequestField aRF)

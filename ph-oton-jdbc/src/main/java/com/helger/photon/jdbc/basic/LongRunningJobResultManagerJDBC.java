@@ -23,6 +23,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.state.EChange;
@@ -47,6 +48,7 @@ import com.helger.xml.microdom.serialize.MicroWriter;
  * @author Philip Helger
  * @since 10.2.0
  */
+@ThreadSafe
 public class LongRunningJobResultManagerJDBC extends AbstractJDBCEnabledManager implements ILongRunningJobResultManager
 {
   private static final String ELEMENT_JOB = "job";

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -32,6 +33,7 @@ import com.helger.html.jscode.AbstractJSVariable.EJSVarMode;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSForIn extends AbstractJSStatement
 {
   private final JSLet m_aLoopVar;

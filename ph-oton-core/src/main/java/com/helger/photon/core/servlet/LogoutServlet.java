@@ -18,6 +18,7 @@ package com.helger.photon.core.servlet;
 
 import java.util.EnumSet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.xservlet.AbstractXServlet;
 
@@ -26,6 +27,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class LogoutServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = "logout";

@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.enforce.ValueEnforcer;
@@ -37,6 +38,7 @@ import com.helger.web.scope.singleton.AbstractGlobalWebSingleton;
  * @author Philip Helger
  * @since 8.0.0
  */
+@ThreadSafe
 public final class PhotonGlobalState extends AbstractGlobalWebSingleton
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PhotonGlobalState.class);

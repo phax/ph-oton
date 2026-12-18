@@ -21,6 +21,9 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -28,12 +31,16 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class AuditSettings implements IAuditSettings
 {
   /** Read-only default instance */
   public static final IAuditSettings DEFAULT_INSTANCE = new AuditSettings ();
 
+  protected final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private ILongSupplier m_aAuditEventIDProvider = AuditDefaultSettings.getDefaultAuditEventIDProvider ();
+  @GuardedBy ("m_aRWLock")
   private Supplier <LocalDateTime> m_aAuditEventDateTimeProvider = AuditDefaultSettings.getDefaultAuditEventDateTimeProvider ();
 
   public AuditSettings ()
@@ -42,28 +49,28 @@ public class AuditSettings implements IAuditSettings
   @NonNull
   public ILongSupplier getAuditEventIDProvider ()
   {
-    return m_aAuditEventIDProvider;
+    return m_aRWLock.readLockedGet (() -> m_aAuditEventIDProvider);
   }
 
   @NonNull
   public AuditSettings setAuditEventIDProvider (@NonNull final ILongSupplier aIDProvider)
   {
     ValueEnforcer.notNull (aIDProvider, "IDProvider");
-    m_aAuditEventIDProvider = aIDProvider;
+    m_aRWLock.writeLocked (() -> m_aAuditEventIDProvider = aIDProvider);
     return this;
   }
 
   @NonNull
   public Supplier <LocalDateTime> getAuditEventDateTimeProvider ()
   {
-    return m_aAuditEventDateTimeProvider;
+    return m_aRWLock.readLockedGet (() -> m_aAuditEventDateTimeProvider);
   }
 
   @NonNull
   public AuditSettings setAuditEventDateTimeProvider (@NonNull final Supplier <LocalDateTime> aDateTimeProvider)
   {
     ValueEnforcer.notNull (aDateTimeProvider, "DateTimeProvider");
-    m_aAuditEventDateTimeProvider = aDateTimeProvider;
+    m_aRWLock.writeLocked (() -> m_aAuditEventDateTimeProvider = aDateTimeProvider);
     return this;
   }
 }

@@ -18,6 +18,7 @@ package com.helger.photon.core.menu;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.hierarchy.visit.DefaultHierarchyVisitorCallback;
 import com.helger.tree.withid.DefaultTreeItemWithID;
@@ -27,6 +28,7 @@ import com.helger.tree.withid.DefaultTreeItemWithID;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractMenuItemDeterminatorCallback extends
                                                            DefaultHierarchyVisitorCallback <DefaultTreeItemWithID <String, IMenuObject>>
                                                            implements

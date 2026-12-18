@@ -16,6 +16,7 @@
  */
 package com.helger.photon.core.resource;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.app.PhotonAppSettings;
 import com.helger.xservlet.AbstractXServlet;
@@ -42,6 +43,7 @@ import com.helger.xservlet.servletstatus.ServletStatusManager;
  *
  * @author philip
  */
+@NotThreadSafe
 public final class ResourceBundleServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = PhotonAppSettings.getResourceBundleServletName ();

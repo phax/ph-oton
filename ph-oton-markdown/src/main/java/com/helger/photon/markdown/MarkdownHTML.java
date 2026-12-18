@@ -136,7 +136,7 @@ final class MarkdownHTML
    *        String to check.
    * @return Returns <code>true</code> if the given String is a link prefix.
    */
-  public static boolean isLinkPrefix (final String value)
+  public static boolean isLinkPrefix (@Nullable final String value)
   {
     return LINK_PREFIX.contains (value);
   }

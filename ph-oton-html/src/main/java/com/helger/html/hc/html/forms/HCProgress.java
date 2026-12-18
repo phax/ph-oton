@@ -16,6 +16,9 @@
  */
 package com.helger.html.hc.html.forms;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public class HCProgress extends AbstractHCProgress <HCProgress>
 {
   public HCProgress ()

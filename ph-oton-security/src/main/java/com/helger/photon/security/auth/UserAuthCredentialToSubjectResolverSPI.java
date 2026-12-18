@@ -19,6 +19,7 @@ package com.helger.photon.security.auth;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.photon.security.user.IUser;
 import com.helger.photon.security.user.credentials.IUserPasswordCredentials;
@@ -31,6 +32,7 @@ import com.helger.security.authentication.credentials.IAuthCredentials;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public class UserAuthCredentialToSubjectResolverSPI implements IAuthCredentialToSubjectResolverSPI
 {

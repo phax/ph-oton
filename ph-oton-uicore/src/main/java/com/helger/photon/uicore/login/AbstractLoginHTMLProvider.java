@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.photon.core.EPhotonCoreText;
@@ -34,6 +35,7 @@ import com.helger.security.authentication.credentials.ICredentialValidationResul
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractLoginHTMLProvider extends AbstractSWECHTMLProvider
 {
   private final boolean m_bLoginError;
@@ -64,6 +66,7 @@ public abstract class AbstractLoginHTMLProvider extends AbstractSWECHTMLProvider
   /**
    * @return The current CSRF handler. Never <code>null</code>.
    */
+  @NonNull
   public final IWebPageCSRFHandler getCSRFHandler ()
   {
     return m_aCSRFHandler;

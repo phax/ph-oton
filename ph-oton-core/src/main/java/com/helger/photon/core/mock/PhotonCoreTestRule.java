@@ -22,6 +22,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsMap;
@@ -40,6 +41,7 @@ import com.helger.web.scope.mock.WebScopeTestRule;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonCoreTestRule extends WebScopeTestRule
 {
   public static final File RESOURCE_BASE_FILE = new File ("target/test-classes").getAbsoluteFile ();

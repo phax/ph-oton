@@ -18,11 +18,14 @@ package com.helger.html.hc.html.tabular;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Class for representing a simple HTML &lt;table&gt;.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCTable extends AbstractHCTable <HCTable>
 {
   public HCTable ()

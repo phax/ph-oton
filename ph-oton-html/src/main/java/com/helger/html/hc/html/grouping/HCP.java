@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
@@ -26,6 +27,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCP extends AbstractHCElementWithChildren <HCP>
 {
   /**

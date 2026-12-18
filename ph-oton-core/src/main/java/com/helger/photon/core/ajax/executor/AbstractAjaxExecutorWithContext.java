@@ -18,6 +18,7 @@ package com.helger.photon.core.ajax.executor;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.photon.ajax.executor.IAjaxExecutor;
 import com.helger.photon.app.PhotonUnifiedResponse;
@@ -32,6 +33,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  * @param <LECTYPE>
  *        LayoutExecutionContext implementation type
  */
+@Immutable
 public abstract class AbstractAjaxExecutorWithContext <LECTYPE extends ILayoutExecutionContext> implements IAjaxExecutor
 {
   /**

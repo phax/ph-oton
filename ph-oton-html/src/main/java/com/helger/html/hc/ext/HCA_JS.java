@@ -19,6 +19,7 @@ package com.helger.html.hc.ext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.FakeJS;
 import com.helger.html.hc.html.textlevel.AbstractHCA;
 import com.helger.html.hc.html.textlevel.IHCA;
@@ -28,6 +29,7 @@ import com.helger.html.js.IHasJSCode;
 import com.helger.url.ISimpleURL;
 import com.helger.url.SimpleURL;
 
+@NotThreadSafe
 public class HCA_JS extends AbstractHCA <HCA_JS>
 {
   public static final ISimpleURL JS_URL = new SimpleURL (CJS.JS_VOID);

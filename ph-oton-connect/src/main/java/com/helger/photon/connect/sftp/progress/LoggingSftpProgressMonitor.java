@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.jcraft.jsch.SftpProgressMonitor;
 
@@ -31,6 +32,7 @@ import com.jcraft.jsch.SftpProgressMonitor;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class LoggingSftpProgressMonitor implements SftpProgressMonitor
 {
   public static final String OPERATION_PUT = "put";

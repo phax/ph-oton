@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.photon.core.locale.GlobalLocaleManager;
 import com.helger.photon.core.menu.IMenuItemPage;
@@ -38,6 +39,7 @@ import com.helger.xservlet.filter.IXServletHighLevelFilter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XServletFilterAppIDExplicit implements IXServletHighLevelFilter
 {
   private final String m_sAppID;

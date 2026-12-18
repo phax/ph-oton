@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsHashMap;
 import com.helger.collection.commons.ICommonsMap;
@@ -40,6 +41,7 @@ import com.helger.web.scope.util.AbstractScopeAwareJob;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 @DisallowConcurrentExecution
 public final class CheckThreadDeadlockJob extends AbstractScopeAwareJob
 {

@@ -18,6 +18,9 @@ package com.helger.photon.atom;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
+@NotThreadSafe
 public class FeedTextContent extends AbstractFeedText implements IFeedContent
 {
   public FeedTextContent (@Nullable final String sText)

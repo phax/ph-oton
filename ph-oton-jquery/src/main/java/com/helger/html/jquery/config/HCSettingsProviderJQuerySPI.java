@@ -16,6 +16,7 @@
  */
 package com.helger.html.jquery.config;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.html.hc.config.HCSettings;
 import com.helger.html.hc.config.IHCSettingsProviderSPI;
@@ -25,6 +26,7 @@ import com.helger.html.hc.config.IHCSettingsProviderSPI;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class HCSettingsProviderJQuerySPI implements IHCSettingsProviderSPI
 {

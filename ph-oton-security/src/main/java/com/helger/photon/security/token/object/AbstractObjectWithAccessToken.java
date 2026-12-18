@@ -21,6 +21,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -33,6 +34,7 @@ import com.helger.tenancy.IBusinessObject;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractObjectWithAccessToken extends AbstractBusinessObject implements IObjectWithAccessToken
 {
   private final AccessTokenList m_aAccessTokenList;

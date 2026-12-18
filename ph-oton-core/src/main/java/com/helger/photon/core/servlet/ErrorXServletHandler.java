@@ -19,6 +19,7 @@ package com.helger.photon.core.servlet;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.http.CHttpHeader;
@@ -36,6 +37,7 @@ import jakarta.servlet.http.HttpServletRequest;
  *
  * @author Philip Helger
  */
+@Immutable
 public class ErrorXServletHandler implements IXServletSimpleHandler
 {
   public static final String PARAM_HTTP_ERROR = "httpError";

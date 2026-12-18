@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -35,6 +36,7 @@ import com.helger.xservlet.requesttrack.TrackedRequest;
  * @author Philip Helger
  * @since 4.0.0
  */
+@Immutable
 public class AuditingParallelRunningRequestCallback implements IParallelRunningRequestCallback
 {
   public static final AuditingParallelRunningRequestCallback INSTANCE = new AuditingParallelRunningRequestCallback ();

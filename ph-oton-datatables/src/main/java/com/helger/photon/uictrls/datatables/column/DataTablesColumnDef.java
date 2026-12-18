@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -46,6 +47,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesOrderDirectionType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataTablesColumnDef implements IHCHasCSSClasses <DataTablesColumnDef>
 {
   public static final String DEFAULT_CELLTYPE = "td";

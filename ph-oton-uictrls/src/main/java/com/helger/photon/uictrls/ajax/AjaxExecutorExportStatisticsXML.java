@@ -18,6 +18,7 @@ package com.helger.photon.uictrls.ajax;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.ajax.executor.IAjaxExecutor;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
@@ -29,6 +30,7 @@ import com.helger.xml.util.statistics.StatisticsExporter;
  *
  * @author Philip Helger
  */
+@Immutable
 public class AjaxExecutorExportStatisticsXML implements IAjaxExecutor
 {
   public void handleRequest (@NonNull final IRequestWebScopeWithoutResponse aRequestScope,

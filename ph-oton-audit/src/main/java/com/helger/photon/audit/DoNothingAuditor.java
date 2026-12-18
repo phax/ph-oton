@@ -18,6 +18,7 @@ package com.helger.photon.audit;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class DoNothingAuditor extends AbstractAuditor
 {
   public DoNothingAuditor (@NonNull final ICurrentUserIDProvider aUserIDProvider)

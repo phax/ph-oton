@@ -87,7 +87,7 @@ public class Tenant extends AbstractBusinessObject implements ITenant
 
   @NonNull
   @Nonempty
-  public String getAsUIText (final Locale aDisplayLocale)
+  public String getAsUIText (@NonNull final Locale aDisplayLocale)
   {
     return getID () + " - " + m_sDisplayName;
   }

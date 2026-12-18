@@ -17,6 +17,7 @@
 package com.helger.photon.markdown;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A markdown link reference.
@@ -42,7 +43,7 @@ final class LinkRef
    * @param bIsAbbrev
    *        Is abbreviation?
    */
-  public LinkRef (@NonNull final String sLink, final String sTitle, final boolean bIsAbbrev)
+  public LinkRef (@NonNull final String sLink, @Nullable final String sTitle, final boolean bIsAbbrev)
   {
     m_sLink = sLink;
     m_sTitle = sTitle;
@@ -55,12 +56,13 @@ final class LinkRef
     return m_sLink;
   }
 
+  @Nullable
   public String getTitle ()
   {
     return m_sTitle;
   }
 
-  public void setTitle (final String sTitle)
+  public void setTitle (@Nullable final String sTitle)
   {
     m_sTitle = sTitle;
   }

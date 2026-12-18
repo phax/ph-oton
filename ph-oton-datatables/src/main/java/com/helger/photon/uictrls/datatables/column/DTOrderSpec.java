@@ -23,11 +23,13 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.compare.CompareHelper;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.text.compare.ComparatorHelper;
 
+@NotThreadSafe
 public class DTOrderSpec
 {
   public static final boolean DEFAULT_COLLATING = true;

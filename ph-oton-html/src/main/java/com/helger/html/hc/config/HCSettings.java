@@ -219,26 +219,27 @@ public final class HCSettings
   {
     ValueEnforcer.notNull (eHTMLVersion, "HTMLVersion");
 
-    // Update the HCSettings
-    final EHTMLVersion eOldVersion = getConversionSettings ().getHTMLVersion ();
-    getMutableConversionSettings ().setHTMLVersion (eHTMLVersion);
+    final EHTMLVersion eOldVersion = RW_LOCK.writeLockedGet (() -> {
+      // Update the HCSettings
+      final EHTMLVersion eOld = s_aConversionSettings.getHTMLVersion ();
+      s_aConversionSettings.setHTMLVersion (eHTMLVersion);
 
-    // Update the XMLWriterSettings
-    getMutableConversionSettings ().setXMLWriterSettings (HCConversionSettings.createDefaultXMLWriterSettings (eHTMLVersion));
+      // Update the XMLWriterSettings
+      s_aConversionSettings.setXMLWriterSettings (HCConversionSettings.createDefaultXMLWriterSettings (eHTMLVersion));
+      return eOld;
+    });
 
     if (!eHTMLVersion.equals (eOldVersion))
       CONDLOG.info (() -> "Default HTML version changed from " + eOldVersion + " to " + eHTMLVersion);
     if (eHTMLVersion.isAtLeastHTML5 ())
     {
       // No need to put anything in a comment
-      if (getScriptInlineMode () != EHCScriptInlineMode.PLAIN_TEXT_NO_ESCAPE)
-        setScriptInlineMode (EHCScriptInlineMode.PLAIN_TEXT_NO_ESCAPE);
+      setScriptInlineMode (EHCScriptInlineMode.PLAIN_TEXT_NO_ESCAPE);
     }
     else
     {
       // Use default mode
-      if (getScriptInlineMode () != DEFAULT_SCRIPT_INLINE_MODE)
-        setScriptInlineMode (DEFAULT_SCRIPT_INLINE_MODE);
+      setScriptInlineMode (DEFAULT_SCRIPT_INLINE_MODE);
     }
   }
 
@@ -299,8 +300,11 @@ public final class HCSettings
   {
     ValueEnforcer.notNull (eMode, "Mode");
 
-    final EHCScriptInlineMode eOld = getScriptInlineMode ();
-    RW_LOCK.writeLocked (() -> s_eScriptInlineMode = eMode);
+    final EHCScriptInlineMode eOld = RW_LOCK.writeLockedGet (() -> {
+      final EHCScriptInlineMode eRet = s_eScriptInlineMode;
+      s_eScriptInlineMode = eMode;
+      return eRet;
+    });
     if (!eMode.equals (eOld))
       CONDLOG.info (() -> "Default <script> mode changed from " + eOld + " to " + eMode);
   }

@@ -19,6 +19,7 @@ package com.helger.photon.connect.sftp;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author philip
  */
+@Immutable
 public abstract class AbstractChannelSftpRunnable implements IChannelSftpRunnable
 {
   private final String m_sDisplayName;

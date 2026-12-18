@@ -21,8 +21,10 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.jscode.JSAssocArray;
 
+@NotThreadSafe
 public class FineUploader extends FineUploaderBasic
 {
   public FineUploader (@NonNull final Locale aDisplayLocale)

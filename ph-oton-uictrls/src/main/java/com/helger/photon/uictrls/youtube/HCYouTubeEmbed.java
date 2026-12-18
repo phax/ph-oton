@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.youtube;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.embedded.AbstractHCObject;
 import com.helger.html.hc.html.embedded.HCEmbed;
 import com.helger.html.hc.html.embedded.HCParam;
@@ -32,6 +33,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCYouTubeEmbed extends AbstractHCObject <HCYouTubeEmbed>
 {
   private static final String PREFIX = "https://www.youtube.com/v/";

@@ -45,6 +45,7 @@ import com.helger.photon.core.execcontext.ILayoutExecutionContext;
  * @param <LECTYPE>
  *        Layout execution context
  */
+@NotThreadSafe
 public abstract class AbstractAjaxExecutorTypeaheadFinder <LECTYPE extends ILayoutExecutionContext> extends
                                                           AbstractAjaxExecutorWithContext <LECTYPE>
 {
@@ -238,6 +239,7 @@ public abstract class AbstractAjaxExecutorTypeaheadFinder <LECTYPE extends ILayo
    * @return A non-<code>null</code> list with all datums to use.
    */
   @NonNull
+  @ReturnsMutableCopy
   protected abstract ICommonsList <? extends TypeaheadDatum> getAllMatchingDatums (@NonNull Finder aFinder,
                                                                                    @NonNull LECTYPE aLEC);
 

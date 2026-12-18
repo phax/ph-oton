@@ -18,6 +18,7 @@ package com.helger.html.jscode.type;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.jscode.JSFieldRef;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.jscode.JSFieldRef;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSTypeRegExp extends JSPrimitiveType
 {
   public JSTypeRegExp ()

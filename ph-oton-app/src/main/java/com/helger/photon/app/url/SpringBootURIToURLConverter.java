@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.URLHelper;
@@ -38,6 +39,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  * @author Philip Helger
  * @since 10.0.1
  */
+@Immutable
 public class SpringBootURIToURLConverter implements IWebURIToURLConverter
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SpringBootURIToURLConverter.class);

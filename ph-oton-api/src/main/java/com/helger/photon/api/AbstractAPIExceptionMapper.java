@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.rt.StackTraceHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.mime.CMimeType;
@@ -32,6 +33,7 @@ import com.helger.servlet.response.UnifiedResponse;
  * @author Philip Helger
  * @since 8.1.3
  */
+@Immutable
 public abstract class AbstractAPIExceptionMapper implements IAPIExceptionMapper
 {
   @NonNull

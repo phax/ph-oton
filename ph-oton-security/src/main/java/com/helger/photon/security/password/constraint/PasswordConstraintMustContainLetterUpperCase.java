@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @author Philip Helger
  * @since 2.7.4
  */
+@Immutable
 public class PasswordConstraintMustContainLetterUpperCase implements IPasswordConstraint
 {
   private static final String ATTR_MIN_LETTERS_UPPERCASE = "minletters_uppercase";

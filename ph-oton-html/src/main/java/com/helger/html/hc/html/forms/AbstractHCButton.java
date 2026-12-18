@@ -19,6 +19,7 @@ package com.helger.html.hc.html.forms;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -45,6 +46,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCButton <IMPLTYPE extends AbstractHCButton <IMPLTYPE>> extends
                                        AbstractHCElementWithChildren <IMPLTYPE> implements
                                        IHCButton <IMPLTYPE>
@@ -185,6 +187,7 @@ public abstract class AbstractHCButton <IMPLTYPE extends AbstractHCButton <IMPLT
     return thisAsT ();
   }
 
+  @Nullable
   public final String getName ()
   {
     return m_sName;
@@ -210,6 +213,7 @@ public abstract class AbstractHCButton <IMPLTYPE extends AbstractHCButton <IMPLT
     return thisAsT ();
   }
 
+  @Nullable
   public final String getValue ()
   {
     return m_sValue;

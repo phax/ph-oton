@@ -18,6 +18,7 @@ package com.helger.html.hc.html;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.html.EHTMLElement;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCMediaElementChild <IMPLTYPE extends AbstractHCMediaElementChild <IMPLTYPE>> extends
                                                   AbstractHCElement <IMPLTYPE> implements
                                                   IHCMediaElementChild <IMPLTYPE>

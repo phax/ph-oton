@@ -19,6 +19,7 @@ package com.helger.html.hc.special;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
@@ -37,6 +38,7 @@ import com.helger.html.resource.css.ICSSCodeProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class InlineCSSList
 {
   @NonNull

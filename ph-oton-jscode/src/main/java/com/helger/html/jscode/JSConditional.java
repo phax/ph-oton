@@ -19,6 +19,7 @@ package com.helger.html.jscode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -32,6 +33,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSConditional extends AbstractJSStatement
 {
   /**

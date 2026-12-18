@@ -18,6 +18,7 @@ package com.helger.html.jscode.type;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.jscode.JSInvocation;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.jscode.JSInvocation;
  *
  * @author Philip Helger
  */
+@Immutable
 public class JSTypeArray extends JSPrimitiveType
 {
   public JSTypeArray ()

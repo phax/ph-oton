@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.css.ECSSUnit;
 import com.helger.html.CHTMLAttributeValues;
 
@@ -28,6 +29,7 @@ import com.helger.html.CHTMLAttributeValues;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCCol extends AbstractHCCol <HCCol>
 {
   public HCCol ()

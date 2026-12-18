@@ -18,6 +18,7 @@ package com.helger.photon.security.auth;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.photon.security.login.ELoginResult;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
@@ -34,6 +35,7 @@ import com.helger.security.authentication.credentials.IAuthCredentials;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class UserTokenAuthCredentialValidatorSPI implements IAuthCredentialValidatorSPI
 {

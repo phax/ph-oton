@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.system.SystemHelper;
 import com.helger.masterdata.address.PostalAddress;
 import com.helger.masterdata.currency.ECurrency;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.MicroElement;
 import com.helger.xml.microdom.MicroQName;
 import com.helger.xml.microdom.convert.MicroTypeConverter;
 
+@Immutable
 public final class AccountingAreaMicroTypeConverter extends AbstractBusinessObjectMicroTypeConverter <AccountingArea>
 {
   private static final IMicroQName ATTR_TENANT_ID = new MicroQName ("clientid");

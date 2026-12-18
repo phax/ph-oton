@@ -18,6 +18,7 @@ package com.helger.html.hc.html.deprecated;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.CHTMLAttributes;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @Deprecated (forRemoval = false)
 public class HCFrameset extends AbstractHCElementWithChildren <HCFrameset>
 {

@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckReturnValue;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.EHTMLElement;
@@ -33,6 +34,7 @@ import com.helger.html.hc.html.AbstractHCElementWithInternalChildren;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCRow extends AbstractHCElementWithInternalChildren <HCRow, IHCCell <?>>
 {
   private final boolean m_bDefaultIsHeader;

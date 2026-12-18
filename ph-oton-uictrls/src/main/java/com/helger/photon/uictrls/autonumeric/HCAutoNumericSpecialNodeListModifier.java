@@ -20,6 +20,7 @@ import java.util.Iterator;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -31,6 +32,7 @@ import com.helger.html.jquery.JQuerySelector;
 import com.helger.html.js.CollectingJSCodeProvider;
 import com.helger.html.jscode.JSAssocArray;
 
+@Immutable
 public final class HCAutoNumericSpecialNodeListModifier implements IHCSpecialNodeListModifier
 {
   @NonNull

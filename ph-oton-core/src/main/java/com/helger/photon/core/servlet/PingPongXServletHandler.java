@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.mime.CMimeType;
 import com.helger.mime.IMimeType;
 import com.helger.servlet.response.UnifiedResponse;
@@ -35,6 +36,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PingPongXServletHandler implements IXServletSimpleHandler
 {
   /** The response string to send. */

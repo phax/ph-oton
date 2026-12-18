@@ -161,6 +161,7 @@ public class BloodhoundDatum implements IHasJson, Comparable <BloodhoundDatum>
    * @return An array of tokens to use. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getTokensFromValue (@NonNull final String sValue)
   {
     return RegExHelper.getSplitToArray (StringHelper.trim (sValue), "\\W+");

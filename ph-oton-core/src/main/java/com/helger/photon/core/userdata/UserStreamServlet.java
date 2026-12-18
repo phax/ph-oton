@@ -16,6 +16,7 @@
  */
 package com.helger.photon.core.userdata;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.xservlet.AbstractXServlet;
 
@@ -24,6 +25,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class UserStreamServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = "user";

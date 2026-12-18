@@ -132,6 +132,7 @@ public interface IMarkdownDecorator
    *        The StringBuilder to write to.
    * @return code element
    */
+  @NonNull
   HCCode openCodeSpan (@NonNull MarkdownHCStack out);
 
   /**

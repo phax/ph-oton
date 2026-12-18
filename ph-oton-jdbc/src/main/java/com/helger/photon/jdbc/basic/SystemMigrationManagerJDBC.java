@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
@@ -47,6 +48,7 @@ import com.helger.photon.mgrs.sysmigration.SystemMigrationResult;
  * @author Philip Helger
  * @since 10.2.0
  */
+@ThreadSafe
 public class SystemMigrationManagerJDBC extends AbstractJDBCEnabledManager implements ISystemMigrationManager
 {
   private final String m_sTableName;

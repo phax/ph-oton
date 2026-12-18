@@ -18,12 +18,16 @@ package com.helger.photon.uicore.html.select;
 
 import java.util.Locale;
 
+import org.jspecify.annotations.NonNull;
+
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.masterdata.trade.EIncoterm;
 
+@NotThreadSafe
 public class HCIncotermSelect extends AbstractHCExtSelect <HCIncotermSelect>
 {
-  public HCIncotermSelect (final IHCRequestField aRF, final Locale aDisplayLocale)
+  public HCIncotermSelect (@NonNull final IHCRequestField aRF, @NonNull final Locale aDisplayLocale)
   {
     super (aRF);
 

@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -29,6 +30,7 @@ import com.helger.html.jscode.JSArray;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class DataTablesOrderColumn
 {
   private final int m_nIndex;

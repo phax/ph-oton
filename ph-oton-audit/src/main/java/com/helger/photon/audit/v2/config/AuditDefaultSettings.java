@@ -22,6 +22,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.datetime.helper.PDTFactory;
 
 /**
@@ -29,21 +30,23 @@ import com.helger.datetime.helper.PDTFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AuditDefaultSettings
 {
-  private static final ILongSupplier ADUIT_EVENT_ID_PROVIDER = UUID.randomUUID ()::getMostSignificantBits;
+  private static final ILongSupplier AUDIT_EVENT_ID_PROVIDER = () -> UUID.randomUUID ().getMostSignificantBits ();
   private static final Supplier <LocalDateTime> AUDIT_EVENT_DT_PROVIDER = PDTFactory::getCurrentLocalDateTime;
 
   private AuditDefaultSettings ()
   {}
 
   /**
-   * @return The default ID provider that uses the most significant bits of a random UUID.
+   * @return The default ID provider that uses the most significant bits of a new random UUID for
+   *         each call.
    */
   @NonNull
   public static ILongSupplier getDefaultAuditEventIDProvider ()
   {
-    return ADUIT_EVENT_ID_PROVIDER;
+    return AUDIT_EVENT_ID_PROVIDER;
   }
 
   /**

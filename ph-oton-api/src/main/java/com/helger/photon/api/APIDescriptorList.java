@@ -22,6 +22,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -38,6 +39,7 @@ import com.helger.photon.api.pathdescriptor.PathMatchingResult;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class APIDescriptorList implements Serializable
 {
   /** Store APIDescriptor per HTTP method for quick access. */

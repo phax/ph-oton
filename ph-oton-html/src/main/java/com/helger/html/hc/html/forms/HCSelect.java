@@ -19,6 +19,7 @@ package com.helger.html.hc.html.forms;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.html.request.IHCRequestFieldMultiValue;
 
@@ -27,6 +28,7 @@ import com.helger.html.request.IHCRequestFieldMultiValue;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCSelect extends AbstractHCSelect <HCSelect>
 {
   public HCSelect ()

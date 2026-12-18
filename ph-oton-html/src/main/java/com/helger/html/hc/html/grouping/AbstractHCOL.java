@@ -18,6 +18,8 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;ol&gt; element using {@link HCLI} as children.
  *
@@ -25,6 +27,7 @@ import org.jspecify.annotations.NonNull;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCOL <IMPLTYPE extends AbstractHCOL <IMPLTYPE>> extends AbstractHCOLBase <IMPLTYPE, HCLI>
                                    implements
                                    IHCOL <IMPLTYPE>

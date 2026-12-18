@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.MicroDocument;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class Feed extends FeedSource
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (Feed.class);

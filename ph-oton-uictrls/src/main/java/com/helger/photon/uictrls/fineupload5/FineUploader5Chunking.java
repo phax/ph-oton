@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.jscode.JSAssocArray;
 import com.helger.url.ISimpleURL;
@@ -30,6 +31,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class FineUploader5Chunking implements IFineUploader5Part
 {
   public static final boolean DEFAULT_CHUNKING_CONCURRENT_ENABLED = false;

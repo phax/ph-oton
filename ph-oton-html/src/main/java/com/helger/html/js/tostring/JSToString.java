@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.html.hc.IHCNode;
@@ -35,6 +36,7 @@ import com.helger.html.js.IHasJSCode;
 import com.helger.html.js.JSMarshaller;
 import com.helger.json.IJson;
 
+@Immutable
 public final class JSToString
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (JSToString.class);

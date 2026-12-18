@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.dao.wal.AbstractWALDAO;
 import com.helger.photon.io.WebFileIO;
 
@@ -31,6 +32,7 @@ import com.helger.photon.io.WebFileIO;
  * @param <DATATYPE>
  *        The data type to be serialized
  */
+@ThreadSafe
 public abstract class AbstractPhotonWALDAO <DATATYPE> extends AbstractWALDAO <DATATYPE>
 {
   protected AbstractPhotonWALDAO (@NonNull final Class <DATATYPE> aDataTypeClass, @Nullable final String sFilename)

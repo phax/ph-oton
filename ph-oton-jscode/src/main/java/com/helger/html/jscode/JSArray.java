@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -40,6 +41,7 @@ import com.helger.json.IJson;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSArray extends AbstractJSExpression implements IHasSize
 {
   private ICommonsList <IJSExpression> m_aExprs;

@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.string.StringHelper;
 import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
@@ -32,6 +33,7 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class LoggingAuditor extends AbstractAuditor
 {
   public static final String VALUE_SUCCESS = "success";

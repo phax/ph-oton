@@ -18,6 +18,7 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.config.HCConsistencyChecker;
@@ -32,6 +33,7 @@ import com.helger.html.hc.html.IHCElement;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCPre <IMPLTYPE extends AbstractHCPre <IMPLTYPE>> extends
                                     AbstractHCElementWithChildren <IMPLTYPE> implements
                                     IHCPre <IMPLTYPE>

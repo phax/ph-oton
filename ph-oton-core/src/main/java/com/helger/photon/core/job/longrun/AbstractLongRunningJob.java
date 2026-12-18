@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.state.ESuccess;
 import com.helger.photon.mgrs.PhotonBasicManager;
 import com.helger.photon.mgrs.longrun.ILongRunningJob;
@@ -37,6 +38,7 @@ import com.helger.scope.mgr.ScopeManager;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public abstract class AbstractLongRunningJob extends AbstractJob implements ILongRunningJob
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AbstractLongRunningJob.class);

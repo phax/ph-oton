@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -46,6 +47,7 @@ import com.helger.url.provider.IHasSimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MenuTree extends DefaultTreeWithGlobalUniqueID <String, IMenuObject> implements IMenuTree
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MenuTree.class);

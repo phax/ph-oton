@@ -33,6 +33,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.EAppend;
 import com.helger.base.io.iface.IHasInputStream;
@@ -56,6 +57,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public class WebSiteResourceBundleSerialized implements IHasInputStream
 {
   public static final String RESOURCE_BUNDLE_PATH = "resource-bundles/";

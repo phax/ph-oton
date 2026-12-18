@@ -48,7 +48,7 @@ public interface IHCScriptInline <IMPLTYPE extends IHCScriptInline <IMPLTYPE>> e
    *         <code>null</code>.
    */
   @Nullable
-  String getJSCode (@NonNull final IJSWriterSettings aSettings);
+  String getJSCode (@Nullable final IJSWriterSettings aSettings);
 
   /**
    * @return The masking mode. Never <code>null</code>.

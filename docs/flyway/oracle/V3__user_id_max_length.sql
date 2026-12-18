@@ -23,7 +23,8 @@
 --
 
 
-ALTER TABLE audit        MODIFY (userid         VARCHAR2(45 CHAR));
+-- 'audit' is an Oracle reserved word, so the table is called 'audit_log', see V1
+ALTER TABLE audit_log    MODIFY (userid         VARCHAR2(45 CHAR));
 ALTER TABLE secrole      MODIFY (creationuserid VARCHAR2(45 CHAR));
 ALTER TABLE secrole      MODIFY (lastmoduserid  VARCHAR2(45 CHAR));
 ALTER TABLE secrole      MODIFY (deleteuserid   VARCHAR2(45 CHAR));

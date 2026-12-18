@@ -18,6 +18,8 @@ package com.helger.html.hc.html.grouping;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;ul&gt; element
  *
@@ -25,6 +27,7 @@ import org.jspecify.annotations.NonNull;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCUL <IMPLTYPE extends AbstractHCUL <IMPLTYPE>> extends AbstractHCULBase <IMPLTYPE, HCLI>
                                    implements
                                    IHCUL <IMPLTYPE>

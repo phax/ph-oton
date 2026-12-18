@@ -20,6 +20,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.enforce.ValueEnforcer;
@@ -39,10 +41,12 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class ConfigurationFileManager extends AbstractGlobalSingleton
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ConfigurationFileManager.class);
 
+  @GuardedBy ("m_aRWLock")
   private final ICommonsOrderedMap <String, ConfigurationFile> m_aMap = new CommonsLinkedHashMap <> ();
 
   @Deprecated (forRemoval = false)
@@ -61,9 +65,11 @@ public final class ConfigurationFileManager extends AbstractGlobalSingleton
     ValueEnforcer.notNull (aConfigurationFile, "ConfigurationFile");
 
     final String sID = aConfigurationFile.getID ();
-    if (m_aMap.containsKey (sID))
-      throw new IllegalArgumentException ("A configuration file " + sID + " is already registered!");
-    m_aMap.put (sID, aConfigurationFile);
+    m_aRWLock.writeLocked (() -> {
+      if (m_aMap.containsKey (sID))
+        throw new IllegalArgumentException ("A configuration file " + sID + " is already registered!");
+      m_aMap.put (sID, aConfigurationFile);
+    });
   }
 
   /**
@@ -94,9 +100,13 @@ public final class ConfigurationFileManager extends AbstractGlobalSingleton
         final ConfigurationFile aCF = new ConfigurationFile (aCVP.getResource ()).setSyntaxHighlightLanguage (eSHL)
                                                                                  .setDescription ("Configuration Source; priority: " +
                                                                                                   aCVP.getPriority ());
-        if (!m_aMap.containsKey (aCF.getID ()))
-          registerConfigurationFile (aCF);
-        else
+        final boolean bAdded = m_aRWLock.writeLockedBoolean (() -> {
+          if (m_aMap.containsKey (aCF.getID ()))
+            return false;
+          m_aMap.put (aCF.getID (), aCF);
+          return true;
+        });
+        if (!bAdded)
         {
           if (LOGGER.isDebugEnabled ())
             LOGGER.debug ("Ignoring Configuration file '" +
@@ -111,7 +121,7 @@ public final class ConfigurationFileManager extends AbstractGlobalSingleton
   @ReturnsMutableCopy
   public ICommonsList <ConfigurationFile> getAllConfigurationFiles ()
   {
-    return m_aMap.copyOfValues ();
+    return m_aRWLock.readLockedGet (m_aMap::copyOfValues);
   }
 
   @Override

@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.photon.ajax.IAjaxInvoker;
@@ -35,6 +36,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LoggingAjaxExceptionCallback implements IAjaxExceptionCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingAjaxExceptionCallback.class);

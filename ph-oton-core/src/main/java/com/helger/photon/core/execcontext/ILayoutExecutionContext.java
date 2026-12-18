@@ -141,7 +141,7 @@ public interface ILayoutExecutionContext extends ISimpleWebExecutionContext
    * provided content.
    *
    * @param aTargetURL
-   *        The target URL to redirect to via GET. May be <code>null</code>.
+   *        The target URL to redirect to via GET. May not be <code>null</code>.
    * @param aContent
    *        The content to be displayed next time the page is rendered via GET. May be
    *        <code>null</code>.
@@ -159,7 +159,7 @@ public interface ILayoutExecutionContext extends ISimpleWebExecutionContext
    * and sends a HTTP redirect to the client.
    *
    * @param aTargetURL
-   *        The target URL to redirect to via GET. May be <code>null</code>.
+   *        The target URL to redirect to via GET. May not be <code>null</code>.
    * @throws ForcedRedirectException
    *         Every time, since this is the P-R-G indicator.
    */
@@ -174,7 +174,7 @@ public interface ILayoutExecutionContext extends ISimpleWebExecutionContext
    * be called explicitly. Instead the "external" or "internal" PRG methods should be called.
    *
    * @param aTargetURL
-   *        The target URL to redirect to via GET. May be <code>null</code>.
+   *        The target URL to redirect to via GET. May not be <code>null</code>.
    * @param aContent
    *        The content to be displayed next time the page is rendered via GET. May be
    *        <code>null</code>.

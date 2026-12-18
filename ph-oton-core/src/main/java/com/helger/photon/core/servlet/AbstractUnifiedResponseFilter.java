@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EContinue;
 import com.helger.http.EHttpMethod;
 import com.helger.http.EHttpVersion;
@@ -39,6 +40,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 3.7.0
  */
+@Immutable
 public abstract class AbstractUnifiedResponseFilter extends AbstractScopeAwareFilter
 {
   protected AbstractUnifiedResponseFilter ()

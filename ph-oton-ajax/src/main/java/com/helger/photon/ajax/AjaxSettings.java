@@ -46,12 +46,12 @@ public final class AjaxSettings
   public static final long DEFAULT_LONG_RUNNING_EXECUTION_LIMIT_MS = CGlobal.MILLISECONDS_PER_SECOND;
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
-  private static final CallbackList <IAjaxExceptionCallback> s_aExceptionCallbacks = new CallbackList <> ();
-  private static final CallbackList <IAjaxBeforeExecutionCallback> s_aBeforeExecutionCallbacks = new CallbackList <> ();
-  private static final CallbackList <IAjaxAfterExecutionCallback> s_aAfterExecutionCallbacks = new CallbackList <> ();
+  private static final CallbackList <IAjaxExceptionCallback> EXCEPTION_CALLBACKS = new CallbackList <> ();
+  private static final CallbackList <IAjaxBeforeExecutionCallback> BEFORE_EXECUTION_CALLBACKS = new CallbackList <> ();
+  private static final CallbackList <IAjaxAfterExecutionCallback> AFTER_EXECUTION_CALLBACKS = new CallbackList <> ();
   @GuardedBy ("RW_LOCK")
   private static long s_nLongRunningExecutionLimitTime = DEFAULT_LONG_RUNNING_EXECUTION_LIMIT_MS;
-  private static final CallbackList <IAjaxLongRunningExecutionCallback> s_aLongRunningExecutionCallbacks = new CallbackList <> ();
+  private static final CallbackList <IAjaxLongRunningExecutionCallback> LONG_RUNNING_EXECUTION_CALLBACKS = new CallbackList <> ();
 
   static
   {
@@ -67,21 +67,21 @@ public final class AjaxSettings
   @ReturnsMutableObject ("design")
   public static CallbackList <IAjaxExceptionCallback> exceptionCallbacks ()
   {
-    return s_aExceptionCallbacks;
+    return EXCEPTION_CALLBACKS;
   }
 
   @NonNull
   @ReturnsMutableObject
   public static CallbackList <IAjaxBeforeExecutionCallback> beforeExecutionCallbacks ()
   {
-    return s_aBeforeExecutionCallbacks;
+    return BEFORE_EXECUTION_CALLBACKS;
   }
 
   @NonNull
   @ReturnsMutableObject
   public static CallbackList <IAjaxAfterExecutionCallback> afterExecutionCallbacks ()
   {
-    return s_aAfterExecutionCallbacks;
+    return AFTER_EXECUTION_CALLBACKS;
   }
 
   @CheckForSigned
@@ -105,6 +105,6 @@ public final class AjaxSettings
   @ReturnsMutableObject
   public static CallbackList <IAjaxLongRunningExecutionCallback> longRunningExecutionCallbacks ()
   {
-    return s_aLongRunningExecutionCallbacks;
+    return LONG_RUNNING_EXECUTION_CALLBACKS;
   }
 }

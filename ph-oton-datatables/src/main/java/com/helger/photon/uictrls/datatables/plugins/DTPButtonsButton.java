@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.datatables.plugins;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
@@ -32,6 +33,7 @@ import com.helger.html.jscode.JSAssocArray;
 import com.helger.html.jscode.JSAtom;
 import com.helger.html.jscode.JSExpr;
 
+@NotThreadSafe
 public class DTPButtonsButton
 {
   public static final boolean DEFAULT_ENABLED = true;

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -33,6 +34,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class JSStatementList extends AbstractJSStatement
 {
   private final ICommonsList <IJSStatement> m_aStatements = new CommonsArrayList <> ();

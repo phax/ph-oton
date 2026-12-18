@@ -18,11 +18,13 @@ package com.helger.photon.core.userdata;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.io.resource.IReadableResource;
 import com.helger.photon.core.servlet.AbstractResourceDeliveryHttpHandler;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@NotThreadSafe
 public class UserDataDeliveryHttpHandler extends AbstractResourceDeliveryHttpHandler
 {
   /**

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.IMicroQName;
 import com.helger.xml.microdom.MicroElement;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * 
  * @author Philip Helger
  */
+@Immutable
 public final class UserDataObjectMicroTypeConverter implements IMicroTypeConverter <UserDataObject>
 {
   private static final IMicroQName ATTR_PATH = new MicroQName ("path");

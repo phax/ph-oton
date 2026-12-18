@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.html.hc.html.sections.HCH1;
 import com.helger.html.hc.impl.HCNodeList;
@@ -40,6 +41,7 @@ import com.helger.text.util.TextHelper;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public class SystemPageNotFound <WPECTYPE extends IWebPageExecutionContext> extends AbstractWebPage <WPECTYPE>
 {
   @Translatable
@@ -56,7 +58,7 @@ public class SystemPageNotFound <WPECTYPE extends IWebPageExecutionContext> exte
     }
 
     @Nullable
-    public String getDisplayText (final Locale aContentLocale)
+    public String getDisplayText (@NonNull final Locale aContentLocale)
     {
       return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);
     }

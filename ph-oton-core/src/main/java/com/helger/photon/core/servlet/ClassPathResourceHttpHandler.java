@@ -18,10 +18,12 @@ package com.helger.photon.core.servlet;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@NotThreadSafe
 public class ClassPathResourceHttpHandler extends AbstractResourceDeliveryHttpHandler
 {
   @Override

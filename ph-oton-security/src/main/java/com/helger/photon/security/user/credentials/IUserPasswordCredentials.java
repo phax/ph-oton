@@ -18,6 +18,7 @@ package com.helger.photon.security.user.credentials;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsCollection;
 import com.helger.photon.security.user.IUser;
 import com.helger.security.authentication.credentials.IAuthCredentials;
@@ -45,5 +46,6 @@ public interface IUserPasswordCredentials extends IAuthCredentials
    * @return A collection of required rules for login. May be <code>null</code> or empty.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsCollection <String> getAllRequiredRoles ();
 }

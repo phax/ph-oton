@@ -19,6 +19,7 @@ package com.helger.html.hc.html.embedded;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.url.ISimpleURL;
 import com.helger.url.SimpleURL;
@@ -28,6 +29,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCArea extends AbstractHCArea <HCArea>
 {
   public HCArea ()

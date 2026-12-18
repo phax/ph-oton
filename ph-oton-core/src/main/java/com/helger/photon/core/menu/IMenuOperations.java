@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
@@ -369,6 +370,7 @@ public interface IMenuOperations extends Serializable
    * @param sDefaultMenuItemID
    *        The default menu item to be set. May be <code>null</code>.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setDefaultMenuItemID (@Nullable String sDefaultMenuItemID);
 
   /**
@@ -379,6 +381,7 @@ public interface IMenuOperations extends Serializable
    *        The default menu items to be set. May be <code>null</code>. This array may not contain
    *        any <code>null</code> entries.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setDefaultMenuItemIDs (@Nullable String... aDefaultMenuItemIDs);
 
   /**
@@ -389,6 +392,7 @@ public interface IMenuOperations extends Serializable
    *        The default menu items to be set. May be <code>null</code>. This list may not contain
    *        any <code>null</code> entries.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void setDefaultMenuItemIDs (@Nullable Iterable <String> aDefaultMenuItemIDs);
 
   /**

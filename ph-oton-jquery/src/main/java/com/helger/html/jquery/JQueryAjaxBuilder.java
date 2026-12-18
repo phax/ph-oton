@@ -21,7 +21,9 @@ import java.io.Serializable;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.base.builder.IBuilder;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -42,7 +44,8 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
-public class JQueryAjaxBuilder implements Serializable, ICloneable <JQueryAjaxBuilder>
+@NotThreadSafe
+public class JQueryAjaxBuilder implements Serializable, ICloneable <JQueryAjaxBuilder>, IBuilder <JQueryInvocation>
 {
   // modifier
   private IJSExpression m_aAsync;

@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -54,6 +55,7 @@ import com.helger.json.IJson;
  * @param <IMPLTYPE>
  *        Real implementation type
  */
+@NotThreadSafe
 @CodingStyleguideUnaware
 public abstract class AbstractJSBlock <IMPLTYPE extends AbstractJSBlock <IMPLTYPE>> implements
                                       IJSFunctionContainer,
@@ -90,7 +92,7 @@ public abstract class AbstractJSBlock <IMPLTYPE extends AbstractJSBlock <IMPLTYP
    * @return Never <code>null</code>.
    */
   @NonNull
-  public EChange removeByName (final String sName)
+  public EChange removeByName (@Nullable final String sName)
   {
     final IJSDeclaration aDecl = m_aDecls.remove (sName);
     if (aDecl == null)

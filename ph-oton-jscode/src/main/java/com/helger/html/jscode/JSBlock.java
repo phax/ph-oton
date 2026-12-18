@@ -19,6 +19,7 @@ package com.helger.html.jscode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,6 +37,7 @@ import com.helger.html.js.IJSWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class JSBlock extends AbstractJSBlock <JSBlock> implements IJSGeneratable, IJSStatement
 {
   public static final boolean DEFAULT_BRACES_REQUIRED = true;

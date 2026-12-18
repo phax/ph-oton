@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.embedded;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;iframe&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCIFrame extends AbstractHCIFrame <HCIFrame>
 {
   public HCIFrame ()

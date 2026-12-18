@@ -18,6 +18,7 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.js.IHasJSCode;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.js.IHasJSCode;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCButton extends AbstractHCButton <HCButton>
 {
   public HCButton ()

@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.concurrent.BasicThreadFactoryBuilder;
 import com.helger.base.concurrent.ExecutorServiceHelper;
@@ -49,6 +50,7 @@ import com.helger.telemetry.Telemetry;
  * @author Philip Helger
  * @since 8.2.6
  */
+@ThreadSafe
 public class PhotonWorkerPool extends AbstractGlobalSingleton
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PhotonWorkerPool.class);

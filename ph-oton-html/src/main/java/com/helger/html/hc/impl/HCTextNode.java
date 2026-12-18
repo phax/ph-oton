@@ -20,12 +20,14 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * Represents a single text node as HC node.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCTextNode extends AbstractHCTextNode <HCTextNode>
 {
   public HCTextNode (@Nullable final String sText)

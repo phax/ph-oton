@@ -6,7 +6,7 @@ that is the responsibility of the application. This folder contains the DDL
 for all tables that `ph-oton-jdbc` reads and writes, ready to be used as
 [Flyway](https://flywaydb.org/) migrations.
 
-The schema matches **ph-oton 10.10.0** after applying all migrations.
+The schema matches **ph-oton 10.11.0** after applying all migrations.
 
 ## Layout
 
@@ -15,6 +15,7 @@ docs/flyway/<dialect>/V1__ph_oton_baseline.sql
 docs/flyway/<dialect>/V2__long_running_job_add_job_type.sql
 docs/flyway/<dialect>/V3__user_id_max_length.sql
 docs/flyway/<dialect>/V4__user_settings.sql
+docs/flyway/<dialect>/V5__sys_tables_add_primary_key.sql
 ```
 
 | Dialect folder | Target |
@@ -31,7 +32,20 @@ Point Flyway at the folder of your database, e.g.
 flyway.locations=filesystem:docs/flyway/postgresql
 ```
 
-## V1 to V4
+On MySQL / MariaDB, create the database with the `utf8mb4` character set, so
+that tables not created by these scripts (e.g. the Flyway history table) use it
+as well:
+
+```sql
+CREATE DATABASE <name> DEFAULT CHARACTER SET utf8mb4;
+```
+
+The scripts create every MySQL table with `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+and without an explicit `COLLATE`, so that all tables get the default collation
+of `utf8mb4` of the server and joins between them never fail with "Illegal mix
+of collations".
+
+## V1 to V5
 
 `V1__ph_oton_baseline.sql` creates the schema of ph-oton 10.3.x.
 `V2__long_running_job_add_job_type.sql` upgrades it to 10.4.0 by adding the
@@ -40,15 +54,19 @@ flyway.locations=filesystem:docs/flyway/postgresql
 that holds a user ID to 45 characters.
 `V4__user_settings.sql` upgrades it to 10.10.0 by adding the new table
 `secusersetting` for the generic per-user settings.
+`V5__sys_tables_add_primary_key.sql` upgrades it to 10.11.0 by adding the
+surrogate primary key column `id` to `sys_migration` and `sys_message`, the
+only tables that had no primary key.
 
 All scripts run in order, so there is nothing to choose:
 
 * **New installation** - point Flyway at the folder and run `flyway migrate`
-  against the empty database. V1 to V4 are applied one after the other.
+  against the empty database. V1 to V5 are applied one after the other.
 * **Existing installation that was never managed by Flyway** - run
   `flyway baseline -baselineVersion=<n>` against the existing schema first,
   where `<n>` is the version it already has: `1` for a ph-oton 10.3.x schema
-  `2` for a 10.4.0 one and `3` for a 10.5.0 to 10.9.x one.
+  `2` for a 10.4.0 one, `3` for a 10.5.0 to 10.9.x one and `4` for a 10.10.x
+  one.
 
 Job results that already exist keep an empty `job_type` and therefore never
 match a job type filter in
@@ -63,14 +81,20 @@ It affects `audit.userid`, the `creationuserid` / `lastmoduserid` /
 would overflow otherwise. `long_running_job.id` is deliberately left at 40: it
 holds a persistent ID from `GlobalIDFactory`, not a user ID.
 
+V5 numbers the existing rows of `sys_migration` and `sys_message`
+automatically. An installation that already added its own key column to one of
+these tables, e.g. an invisible `my_row_id` (MySQL
+`sql_generate_invisible_primary_key`) or a `cluster_pk_id` column, must remove
+it before V5 runs - otherwise V5 fails with "Multiple primary key defined".
+
 ## Tables
 
 | Table | Written by | Notes |
 |---|---|---|
-| `audit` | `AuditorJDBC` | Append only. `id` is a surrogate identity key that the manager never reads |
+| `audit` | `AuditorJDBC` | Append only. `id` is a surrogate identity key that the manager never reads. Called `audit_log` in the Oracle scripts, see below |
 | `long_running_job` | `LongRunningJobResultManagerJDBC` | `id` is the globally unique execution ID, `job_data` the job result as XML |
-| `sys_migration` | `SystemMigrationManagerJDBC` | No primary key - one row per migration attempt |
-| `sys_message` | `SystemMessageManagerJDBC` | Holds at most one row |
+| `sys_migration` | `SystemMigrationManagerJDBC` | One row per migration attempt. `id` is a surrogate identity key that the manager never reads |
+| `sys_message` | `SystemMessageManagerJDBC` | Holds at most one row. `id` is a surrogate identity key that the manager never reads |
 | `secrole` | `RoleManagerJDBC` | |
 | `secusergroup` | `UserGroupManagerJDBC` | `userids` / `roleids` are JSON arrays |
 | `secuser` | `UserManagerJDBC` | |
@@ -118,8 +142,8 @@ phoss-SMP does. A `VARCHAR(255)` would be big enough for the default password
 hashing (a 32 byte salt is 64 characters hex encoded), but it silently breaks
 as soon as an application stores longer first / last names.
 
-The `audit.id`, respectively surrogate key, columns are not derived from the
-code either - see the first caveat below.
+The surrogate key columns `audit.id`, `sys_migration.id` and `sys_message.id`
+are not derived from the code either - see the caveat on `audit.id` below.
 
 `NOT NULL` is only used where the Java side guarantees a value. Everything
 else is nullable, which is the default in all five dialects and therefore
@@ -145,6 +169,9 @@ written without an explicit `NULL` keyword.
   than once within the same timestamp - and because a table without a primary
   key is a problem for MySQL Group Replication / Galera and for DB2
   replication. phoss-SMP has had exactly this column since its SMP 5.2 schema.
+  The same applies to `sys_migration.id` and `sys_message.id` (since V5):
+  `SystemMigrationManagerJDBC` and `SystemMessageManagerJDBC` never insert or
+  read them.
 * **Boolean columns.** SQL Server uses `BIT`, MySQL and PostgreSQL use
   `BOOLEAN`. DB2 uses `SMALLINT` (0 / 1) - `BOOLEAN` would need LUW 11.1+ and
   `SMALLINT` is what phoss-SMP runs in production. Oracle has no native
@@ -204,10 +231,18 @@ written without an explicit `NULL` keyword.
   `V4__user_settings.sql` was run on top of V1 to V3 against containers of all
   five databases (PostgreSQL 18, MySQL 8.4, SQL Server 2022, Oracle Free 23ai
   and DB2), and `UserSettingsManagerJDBC` was exercised against each of them.
-  On Oracle the unprefixed table name `audit` is rejected with
-  `ORA-00903: invalid table name`, so the test ran with a renamed audit table.
-  Use the table name customizer on Oracle (phoss-SMP prefixes all tables with
-  `smp_`) and adapt the scripts accordingly.
+  For 10.11.0 the complete chain V1 to V5 was run against containers of all
+  five databases (MySQL 8.4, PostgreSQL 16, SQL Server 2022, Oracle AI Database
+  26ai Free and DB2 12.1), with rows inserted before V5 and inserts and updates
+  after it.
+* **On Oracle the audit table is called `audit_log`.** `AUDIT` is an Oracle SQL
+  reserved word (in all versions, not only 23ai), so `CREATE TABLE audit` fails
+  with `ORA-00903: invalid table name`. The Oracle scripts therefore create and
+  alter `audit_log` instead, and `AuditorJDBC` needs a table name customizer
+  that maps `audit` to `audit_log` on Oracle, e.g.
+  `s -> "audit".equals (s) ? "audit_log" : s`. An application that prefixes all
+  tables (phoss-SMP uses `smp_`) is not affected and adapts the scripts to its
+  prefix instead.
 
 ## Cross check against phoss-SMP
 

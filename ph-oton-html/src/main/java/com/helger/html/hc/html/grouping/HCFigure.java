@@ -16,9 +16,11 @@
  */
 package com.helger.html.hc.html.grouping;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 
+@NotThreadSafe
 public class HCFigure extends AbstractHCElementWithChildren <HCFigure>
 {
   public HCFigure ()

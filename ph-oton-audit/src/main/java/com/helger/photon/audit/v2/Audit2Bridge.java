@@ -21,6 +21,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
 import com.helger.base.type.ObjectType;
@@ -36,6 +37,7 @@ import com.helger.security.authentication.subject.user.ICurrentUserIDProvider;
  *
  * @author Philip Helger
  */
+@Immutable
 public class Audit2Bridge implements IAuditor
 {
   public static final String AUDIT_FIELD_OBJECT_TYPE = "ObjectType";

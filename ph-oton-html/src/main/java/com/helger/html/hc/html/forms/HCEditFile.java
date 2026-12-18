@@ -18,11 +18,14 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;input&gt; element with type "file"
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCEditFile extends AbstractHCInput <HCEditFile>
 {
   public HCEditFile ()

@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.VisibleForTesting;
@@ -58,6 +59,7 @@ import com.helger.web.scope.mgr.WebScopeSessionManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractLoginManager
 {
   /**

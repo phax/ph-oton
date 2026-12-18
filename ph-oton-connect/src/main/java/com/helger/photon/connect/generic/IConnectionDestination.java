@@ -39,7 +39,7 @@ public interface IConnectionDestination <HANDLETYPE>
    * @return <code>null</code> if connection could not be established, the handle otherwise.
    */
   @Nullable
-  HANDLETYPE openConnection (IAuthCredentials aCredentials);
+  HANDLETYPE openConnection (@NonNull IAuthCredentials aCredentials);
 
   /**
    * Close the connection.
@@ -49,5 +49,5 @@ public interface IConnectionDestination <HANDLETYPE>
    * @return {@link EChange}
    */
   @NonNull
-  EChange closeConnection (HANDLETYPE aHandle);
+  EChange closeConnection (@Nullable HANDLETYPE aHandle);
 }

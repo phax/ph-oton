@@ -19,6 +19,7 @@ package com.helger.html.hc.html.embedded;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.CHTMLAttributes;
 import com.helger.html.EHTMLElement;
@@ -29,6 +30,7 @@ import com.helger.mime.IMimeType;
 import com.helger.url.ISimpleURL;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public class HCSource extends AbstractHCMediaElementChild <HCSource> implements IHCHasMedia <HCSource>
 {
   private ISimpleURL m_aSrc;

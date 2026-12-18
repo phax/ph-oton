@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -36,6 +37,7 @@ import com.helger.html.js.JSMarshaller;
  * @author Philip Helger
  * @since 9.3.0
  */
+@NotThreadSafe
 public abstract class AbstractJSVariable <IMPLTYPE extends AbstractJSVariable <IMPLTYPE>> extends
                                          AbstractJSAssignmentTarget implements
                                          IJSDeclaration,

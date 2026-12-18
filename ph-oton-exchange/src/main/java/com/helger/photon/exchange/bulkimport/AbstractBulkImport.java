@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -38,6 +39,7 @@ import com.helger.text.display.IHasDisplayText;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractBulkImport implements IBulkImport
 {
   private final int m_nHeaderRowsToSkip;
@@ -73,6 +75,7 @@ public abstract class AbstractBulkImport implements IBulkImport
   @Override
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   public final ICommonsList <String> getColumnDescriptions (@NonNull final Locale aContentLocale)
   {
     final ICommonsList <String> ret = new CommonsArrayList <> (getColumnCount ());

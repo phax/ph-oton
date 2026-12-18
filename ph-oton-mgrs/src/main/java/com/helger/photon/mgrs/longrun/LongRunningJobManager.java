@@ -25,6 +25,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -128,7 +129,7 @@ public final class LongRunningJobManager
   }
 
   @NonNull
-  @Nonempty
+  @ReturnsMutableCopy
   public ICommonsCollection <LongRunningJobData> getAllRunningJobs ()
   {
     return m_aRWLock.readLockedGet (m_aRunningJobs::copyOfValues);

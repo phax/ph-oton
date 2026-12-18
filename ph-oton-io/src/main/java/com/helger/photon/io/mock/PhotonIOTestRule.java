@@ -23,6 +23,7 @@ import org.junit.rules.ExternalResource;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.dao.AbstractDAO;
 import com.helger.photon.io.WebFileIO;
@@ -33,6 +34,7 @@ import com.helger.scope.mock.ScopeTestRule;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonIOTestRule extends ExternalResource
 {
   private final File m_aDataPath;

@@ -18,6 +18,8 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents a generic HTML &lt;input&gt; element.<br>
  * For concrete elements see {@link HCCheckBox}, {@link HCEdit}, {@link HCEditFile},
@@ -25,6 +27,7 @@ import org.jspecify.annotations.NonNull;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCInput extends AbstractHCInput <HCInput>
 {
   public HCInput ()

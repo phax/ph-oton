@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.config.IConfig;
@@ -30,6 +31,7 @@ import com.helger.config.IConfig;
  * @author Philip Helger
  * @since 9.2.9
  */
+@Immutable
 public class SftpSettings extends SftpSettingsHost implements ISftpSettings
 {
   public static final String CONFIG_SUFFIX_UPLOAD_DIR = ".uploaddir";

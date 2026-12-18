@@ -26,6 +26,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.exception.InitializationException;
 
 /**
@@ -34,10 +37,13 @@ import com.helger.base.exception.InitializationException;
  * @author Philip Helger
  * @since 7.0.2
  */
+@ThreadSafe
 public class JettyRunner extends JettyStarter
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (JettyRunner.class);
 
+  private final SimpleLock m_aLock = new SimpleLock ();
+  @GuardedBy ("m_aLock")
   private Thread m_aThread;
   private final Semaphore m_aServerStartedSem = new Semaphore (0);
   private final AtomicBoolean m_aServerStartupSuccess = new AtomicBoolean (true);
@@ -70,66 +76,82 @@ public class JettyRunner extends JettyStarter
     m_aServerStartedSem.release ();
   }
 
-  public synchronized void startServer () throws Exception
+  public void startServer () throws Exception
   {
-    if (m_aThread != null)
-      throw new IllegalStateException ("Jetty is already running!");
+    m_aLock.lock ();
+    try
+    {
+      if (m_aThread != null)
+        throw new IllegalStateException ("Jetty is already running!");
 
-    m_aServerStartupSuccess.set (true);
-    // Remove any left-over permit from a previous run
-    m_aServerStartedSem.drainPermits ();
-    m_aServer = null;
-    m_aThread = new Thread (() -> {
-      try
-      {
-        run ();
-      }
-      catch (final Throwable t)
-      {
-        LOGGER.error ("Error running Jetty", t);
-        // Make sure startServer does not wait forever, if the error occurred before the startup
-        // callbacks were invoked
-        m_aServerStartupSuccess.set (false);
-        m_aServerStartedSem.release ();
-      }
-    }, "JettyRunner");
-    m_aThread.setDaemon (true);
-    m_aThread.start ();
+      m_aServerStartupSuccess.set (true);
+      // Remove any left-over permit from a previous run
+      m_aServerStartedSem.drainPermits ();
+      m_aServer = null;
+      m_aThread = new Thread (() -> {
+        try
+        {
+          run ();
+        }
+        catch (final Throwable t)
+        {
+          LOGGER.error ("Error running Jetty", t);
+          // Make sure startServer does not wait forever, if the error occurred before the startup
+          // callbacks were invoked
+          m_aServerStartupSuccess.set (false);
+          m_aServerStartedSem.release ();
+        }
+      }, "JettyRunner");
+      m_aThread.setDaemon (true);
+      m_aThread.start ();
 
-    // Wait until server started
-    m_aServerStartedSem.acquire ();
+      // Wait until server started
+      m_aServerStartedSem.acquire ();
 
-    if (!m_aServerStartupSuccess.get ())
-      throw new InitializationException ("Failed to start Jetty:" +
-                                         getPort () +
-                                         ":" +
-                                         getStopPort () +
-                                         " - see logs for details");
+      if (!m_aServerStartupSuccess.get ())
+        throw new InitializationException ("Failed to start Jetty:" +
+                                           getPort () +
+                                           ":" +
+                                           getStopPort () +
+                                           " - see logs for details");
+    }
+    finally
+    {
+      m_aLock.unlock ();
+    }
   }
 
-  public synchronized void shutDownServer () throws IOException, InterruptedException
+  public void shutDownServer () throws IOException, InterruptedException
   {
-    if (m_aThread != null)
+    m_aLock.lock ();
+    try
     {
-      if (isRunStopMonitor ())
-        new JettyStopper ().setStopPort (getStopPort ()).setStopKey (getStopKey ()).run ();
-      else
+      if (m_aThread != null)
       {
-        // No stop monitor is running - stop the server directly
-        final Server aServer = m_aServer;
-        if (aServer != null)
-          try
-          {
-            aServer.stop ();
-          }
-          catch (final Exception ex)
-          {
-            throw new IOException ("Failed to stop Jetty", ex);
-          }
+        if (isRunStopMonitor ())
+          new JettyStopper ().setStopPort (getStopPort ()).setStopKey (getStopKey ()).run ();
+        else
+        {
+          // No stop monitor is running - stop the server directly
+          final Server aServer = m_aServer;
+          if (aServer != null)
+            try
+            {
+              aServer.stop ();
+            }
+            catch (final Exception ex)
+            {
+              throw new IOException ("Failed to stop Jetty", ex);
+            }
+        }
+        m_aThread.join ();
+        m_aThread = null;
+        m_aServer = null;
       }
-      m_aThread.join ();
-      m_aThread = null;
-      m_aServer = null;
+    }
+    finally
+    {
+      m_aLock.unlock ();
     }
   }
 }

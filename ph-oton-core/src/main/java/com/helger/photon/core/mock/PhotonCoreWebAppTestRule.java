@@ -22,6 +22,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.io.resourceprovider.IReadableResourceProvider;
 import com.helger.servlet.mock.MockServletContext;
 
@@ -32,6 +33,7 @@ import com.helger.servlet.mock.MockServletContext;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonCoreWebAppTestRule extends PhotonCoreTestRule
 {
   @SuppressWarnings ("hiding")

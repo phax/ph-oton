@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.web.scope.IRequestWebScope;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
@@ -31,6 +32,7 @@ import com.helger.xservlet.filter.IXServletHighLevelFilter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XServletFilterAppIDFromSessionID implements IXServletHighLevelFilter
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XServletFilterAppIDFromSessionID.class);

@@ -18,6 +18,7 @@ package com.helger.html.hc.html.forms;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.html.CHTMLAttributes;
@@ -28,6 +29,7 @@ import com.helger.html.hc.html.AbstractHCElementWithChildren;
 import com.helger.html.hc.html.HCHTMLHelper;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public abstract class AbstractHCMeter <IMPLTYPE extends AbstractHCMeter <IMPLTYPE>> extends
                                       AbstractHCElementWithChildren <IMPLTYPE> implements
                                       IHCMeter <IMPLTYPE>

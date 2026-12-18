@@ -33,6 +33,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.CGlobal;
 import com.helger.base.debug.GlobalDebug;
@@ -104,6 +105,7 @@ import jakarta.servlet.http.HttpSessionListener;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class WebAppListener implements ServletContextListener, HttpSessionListener
 {
   static

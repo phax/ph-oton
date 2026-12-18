@@ -18,6 +18,7 @@ package com.helger.html.hc.html.script;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.html.CHTMLAttributes;
 import com.helger.html.EHTMLElement;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractHCCanvas <IMPLTYPE extends AbstractHCCanvas <IMPLTYPE>> extends
                                        AbstractHCElementWithChildren <IMPLTYPE> implements
                                        IHCCanvas <IMPLTYPE>

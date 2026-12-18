@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -33,6 +34,7 @@ import com.helger.css.media.ICSSMediaList;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class ConstantCSSCodeProvider implements ICSSCodeProvider
 {
   private final String m_sCSSCode;

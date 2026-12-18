@@ -20,9 +20,11 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.request.IHCRequestField;
 import com.helger.masterdata.person.EGender;
 
+@NotThreadSafe
 public class HCGenderSelect extends AbstractHCExtSelect <HCGenderSelect>
 {
   public HCGenderSelect (@NonNull final IHCRequestField aRF, @NonNull final Locale aDisplayLocale)

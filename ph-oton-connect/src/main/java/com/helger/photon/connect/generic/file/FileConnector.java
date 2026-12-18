@@ -26,6 +26,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.state.EChange;
@@ -36,6 +37,7 @@ import com.helger.io.file.FileSystemIterator;
 import com.helger.photon.connect.generic.IConnectorFileBased;
 import com.helger.security.authentication.credentials.IAuthCredentials;
 
+@NotThreadSafe
 public class FileConnector implements IConnectorFileBased <File, File>
 {
   private final IFileConnectionDestination m_aDestination;

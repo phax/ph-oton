@@ -18,6 +18,7 @@ package com.helger.html.hc.html.interactive;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.CHTMLAttributeValues;
 import com.helger.html.CHTMLAttributes;
 import com.helger.html.EHTMLElement;
@@ -25,6 +26,7 @@ import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.html.AbstractHCElementWithChildren;
 import com.helger.xml.microdom.IMicroElement;
 
+@NotThreadSafe
 public class HCDetails extends AbstractHCElementWithChildren <HCDetails>
 {
   public static final boolean DEFAULT_OPEN = false;

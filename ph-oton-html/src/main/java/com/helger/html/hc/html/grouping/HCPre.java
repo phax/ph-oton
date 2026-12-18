@@ -16,11 +16,14 @@
  */
 package com.helger.html.hc.html.grouping;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Represents an HTML &lt;PRE&gt; element
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HCPre extends AbstractHCPre <HCPre>
 {
   /**

@@ -19,6 +19,7 @@ package com.helger.html.hc.html.script;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.CHTMLAttributeValues;
 import com.helger.html.CHTMLAttributes;
@@ -35,6 +36,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @see HCScriptInline
  * @see HCScriptInlineOnDocumentReady
  */
+@NotThreadSafe
 @OutOfBandNode
 public class HCScriptFile extends AbstractHCScript <HCScriptFile>
 {

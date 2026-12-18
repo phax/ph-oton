@@ -21,11 +21,13 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
 
+@NotThreadSafe
 public class FeedOutOfLineContent extends AbstractFeedElement implements IFeedContent
 {
   private final String m_sType;
@@ -53,7 +55,8 @@ public class FeedOutOfLineContent extends AbstractFeedElement implements IFeedCo
     return m_sSrc;
   }
 
-  public IMicroElement getAsElement (final String sElementName)
+  @NonNull
+  public IMicroElement getAsElement (@NonNull final String sElementName)
   {
     final IMicroElement aElement = new MicroElement (CFeed.XMLNS_ATOM, sElementName);
     aElement.setAttribute ("type", m_sType);

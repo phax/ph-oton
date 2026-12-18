@@ -16,6 +16,7 @@
  */
 package com.helger.html.hc.html.deprecated;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.hc.html.grouping.AbstractHCListLI;
 
@@ -24,6 +25,7 @@ import com.helger.html.hc.html.grouping.AbstractHCListLI;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @Deprecated (forRemoval = false)
 public class HCDir extends AbstractHCListLI <HCDir>
 {

@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.collection.hierarchy.visit.DefaultHierarchyVisitorCallback;
@@ -48,6 +49,7 @@ import com.helger.tree.withid.DefaultTreeItemWithID;
  * @param <T>
  *        Parent element type
  */
+@NotThreadSafe
 public class MenuRendererCallback <T extends IHCList <?, HCLI>> extends
                                   DefaultHierarchyVisitorCallback <DefaultTreeItemWithID <String, IMenuObject>>
 {

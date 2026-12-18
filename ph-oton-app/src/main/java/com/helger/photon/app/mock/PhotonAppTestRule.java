@@ -21,6 +21,7 @@ import java.io.File;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.stack.NonBlockingStack;
 import com.helger.dao.AbstractDAO;
@@ -34,6 +35,7 @@ import com.helger.servlet.ServletContextPathHolder;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PhotonAppTestRule extends ScopeTestRule
 {
   private final File m_aDataPath;

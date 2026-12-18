@@ -19,6 +19,7 @@ package com.helger.photon.uictrls.autonumeric;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,6 +37,7 @@ import com.helger.html.js.IHasJSCode;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @OutOfBandNode
 @MustImplementEqualsAndHashcode
 @SpecialNodeListModifier (HCAutoNumericSpecialNodeListModifier.class)
