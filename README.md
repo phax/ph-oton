@@ -74,6 +74,12 @@ Note: prior to v8.2.5 the Maven groupId was `com.helger`.
 
 ## News and noteworthy
 
+v10.11.1 - work in progress
+* Requires at least ph-commons 12.9.5 and ph-db 8.5.6
+* Deprecated `ITableColumn`, `SortColumn` and `TableColumnHelper` in `com.helger.photon.core.paging` for removal - they moved to ph-commons `ph-collection` (`com.helger.collection.paging`).
+  The deprecated types extend respectively delegate to the new ones, so existing column enums keep working
+* `DataTablesOnDemandHelper` now uses the new types from ph-commons
+
 v10.11.0 - 2026-12-18
 * Requires at least ph-commons 12.9.2
 * `CPhotonVersion` now reads the version via `BuildVersionInfo` from ph-commons

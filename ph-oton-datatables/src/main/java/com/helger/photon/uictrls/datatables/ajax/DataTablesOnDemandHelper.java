@@ -25,7 +25,9 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.paging.ITableColumn;
 import com.helger.collection.paging.SortField;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.html.hc.html.tabular.HCColGroup;
 import com.helger.html.hc.html.tabular.IHCCol;
 import com.helger.html.hc.html.tabular.IHCTable;
@@ -34,8 +36,6 @@ import com.helger.html.jscode.JSAssocArray;
 import com.helger.photon.ajax.GlobalAjaxInvoker;
 import com.helger.photon.ajax.decl.AjaxFunctionDeclaration;
 import com.helger.photon.ajax.decl.IAjaxFunctionDeclaration;
-import com.helger.photon.core.paging.ITableColumn;
-import com.helger.photon.core.paging.TableColumnHelper;
 import com.helger.photon.uictrls.datatables.DataTables;
 import com.helger.photon.uictrls.datatables.DataTablesOrder;
 import com.helger.photon.uictrls.datatables.EDataTablesServerSideMode;

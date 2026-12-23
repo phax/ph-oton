@@ -16,14 +16,11 @@
  */
 package com.helger.photon.core.paging;
 
-import java.util.Comparator;
-
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.compare.ESortOrder;
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.base.tostring.ToStringGenerator;
+import com.helger.base.reflection.GenericReflection;
 
 /**
  * A single resolved sort instruction: the column to sort by and the sort order to be applied to it.
@@ -32,13 +29,13 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <DATATYPE>
  *        The domain object type this column belongs to
  * @since 10.6.0
+ * @deprecated Moved to ph-commons ph-collection as {@link com.helger.collection.paging.SortColumn}. Use that one instead.
  */
 @Immutable
-public class SortColumn <DATATYPE>
+@Deprecated (forRemoval = true, since = "10.11.1")
+// Qualified, because the old and the new type have the same simple name
+public class SortColumn <DATATYPE> extends com.helger.collection.paging.SortColumn <DATATYPE>
 {
-  private final ITableColumn <DATATYPE> m_aColumn;
-  private final ESortOrder m_eSortOrder;
-
   /**
    * Constructor.
    *
@@ -49,44 +46,14 @@ public class SortColumn <DATATYPE>
    */
   public SortColumn (@NonNull final ITableColumn <DATATYPE> aColumn, @NonNull final ESortOrder eSortOrder)
   {
-    ValueEnforcer.notNull (aColumn, "Column");
-    ValueEnforcer.isTrue (aColumn::isSortable, () -> "The column '" + aColumn.getID () + "' is not sortable");
-    m_aColumn = aColumn;
-    m_eSortOrder = ValueEnforcer.notNull (eSortOrder, "SortOrder");
-  }
-
-  @NonNull
-  public ITableColumn <DATATYPE> getColumn ()
-  {
-    return m_aColumn;
-  }
-
-  @NonNull
-  public ESortOrder getSortOrder ()
-  {
-    return m_eSortOrder;
-  }
-
-  public boolean isAscending ()
-  {
-    return m_eSortOrder.isAscending ();
-  }
-
-  /**
-   * @return The comparator of the contained column, reversed if the sort order is descending. Never
-   *         <code>null</code>.
-   */
-  @NonNull
-  public Comparator <DATATYPE> getComparator ()
-  {
-    // Non-null, because the constructor only accepts sortable columns
-    final Comparator <DATATYPE> ret = m_aColumn.getComparator ();
-    return isAscending () ? ret : ret.reversed ();
+    super (aColumn, eSortOrder);
   }
 
   @Override
-  public String toString ()
+  @NonNull
+  public ITableColumn <DATATYPE> getColumn ()
   {
-    return new ToStringGenerator (this).append ("Column", m_aColumn).append ("SortOrder", m_eSortOrder).getToString ();
+    // The constructor only accepts the old type
+    return GenericReflection.uncheckedCast (super.getColumn ());
   }
 }
