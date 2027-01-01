@@ -79,6 +79,7 @@ v10.11.1 - work in progress
 * Deprecated `ITableColumn`, `SortColumn` and `TableColumnHelper` in `com.helger.photon.core.paging` for removal - they moved to ph-commons `ph-collection` (`com.helger.collection.paging`).
   The deprecated types extend respectively delegate to the new ones, so existing column enums keep working
 * `DataTablesOnDemandHelper` now uses the new types from ph-commons
+* Updated to jQuery 3.8.0
 
 v10.11.0 - 2026-12-18
 * Requires at least ph-commons 12.9.2
